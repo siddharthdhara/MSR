@@ -1,0 +1,212 @@
+{
+  "gate": "F0_F1_pilot",
+  "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "n_pairs": 6,
+  "results": [
+    {
+      "decoy_size_px": 1,
+      "decoy_pos": [
+        450,
+        450
+      ],
+      "original_image_sha256": "72aeb618253ab068b758f9db67963747cb628f9c4347043f143c42b886467f88",
+      "edited_image_sha256": "ed5c1f004f549e128a2d9dc03b90538df76e9ed56994ad1dcf50d623e4ed1302",
+      "images_byte_identical": false,
+      "processor_model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "base_grid_thw": [
+        1,
+        36,
+        36
+      ],
+      "edited_grid_thw": [
+        1,
+        36,
+        36
+      ],
+      "base_pixel_values_sha256": "6059982c149c7af75b828a4b1ccfc7ac68e04a01f8b6a2d8aac5f1c0eef8663f",
+      "edited_pixel_values_sha256": "12537f2df3f619447880e7a1044387fefd00439c922d6fb0ab1b05314ba2b881",
+      "exact_collision_at_Tpre_Ttokens": false,
+      "near_distance": {
+        "comparable": true,
+        "l2": 8.996099472045898,
+        "linf": 2.844013214111328,
+        "mean_abs": 2.4471268261549994e-05,
+        "frac_nonzero": 3.543083948898129e-05
+      },
+      "native_visible_decoy_pixel_count": 3,
+      "human_visibility_claim": "NOT VALIDATED (no human annotators run; pixel-count proxy only)"
+    },
+    {
+      "decoy_size_px": 2,
+      "decoy_pos": [
+        450,
+        450
+      ],
+      "original_image_sha256": "72aeb618253ab068b758f9db67963747cb628f9c4347043f143c42b886467f88",
+      "edited_image_sha256": "53e68aa3cefb1c8ea4f3c5f95f9aa9f530286508de246b097d92fc2ae77f0d15",
+      "images_byte_identical": false,
+      "processor_model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "base_grid_thw": [
+        1,
+        36,
+        36
+      ],
+      "edited_grid_thw": [
+        1,
+        36,
+        36
+      ],
+      "base_pixel_values_sha256": "6059982c149c7af75b828a4b1ccfc7ac68e04a01f8b6a2d8aac5f1c0eef8663f",
+      "edited_pixel_values_sha256": "3f30d7751bb08f00b78458f692da68c55aaeb57255c0f30664af0b79d8e02178",
+      "exact_collision_at_Tpre_Ttokens": false,
+      "near_distance": {
+        "comparable": true,
+        "l2": 18.60639190673828,
+        "linf": 2.8582334518432617,
+        "mean_abs": 0.0001021076095639728,
+        "frac_nonzero": 0.00011416603956604376
+      },
+      "native_visible_decoy_pixel_count": 15,
+      "human_visibility_claim": "NOT VALIDATED (no human annotators run; pixel-count proxy only)"
+    },
+    {
+      "decoy_size_px": 4,
+      "decoy_pos": [
+        450,
+        450
+      ],
+      "original_image_sha256": "72aeb618253ab068b758f9db67963747cb628f9c4347043f143c42b886467f88",
+      "edited_image_sha256": "241df21880751a19ad5977ed26f3595202b26248344e5d3845c1b092dbfecc11",
+      "images_byte_identical": false,
+      "processor_model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "base_grid_thw": [
+        1,
+        36,
+        36
+      ],
+      "edited_grid_thw": [
+        1,
+        36,
+        36
+      ],
+      "base_pixel_values_sha256": "6059982c149c7af75b828a4b1ccfc7ac68e04a01f8b6a2d8aac5f1c0eef8663f",
+      "edited_pixel_values_sha256": "481c02e2b21981e08a6c88b01bd9f6accea8d7287ad54fc9fc237bd307a8eaed",
+      "exact_collision_at_Tpre_Ttokens": false,
+      "near_distance": {
+        "comparable": true,
+        "l2": 31.74650764465332,
+        "linf": 2.872453451156616,
+        "mean_abs": 0.0002966390165966004,
+        "frac_nonzero": 0.0003241265658289194
+      },
+      "native_visible_decoy_pixel_count": 55,
+      "human_visibility_claim": "NOT VALIDATED (no human annotators run; pixel-count proxy only)"
+    },
+    {
+      "decoy_size_px": 8,
+      "decoy_pos": [
+        450,
+        450
+      ],
+      "original_image_sha256": "72aeb618253ab068b758f9db67963747cb628f9c4347043f143c42b886467f88",
+      "edited_image_sha256": "5a598d925c4bf2f44e29af4421e4553683249a0d32ec36b9718465aa662348be",
+      "images_byte_identical": false,
+      "processor_model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "base_grid_thw": [
+        1,
+        36,
+        36
+      ],
+      "edited_grid_thw": [
+        1,
+        36,
+        36
+      ],
+      "base_pixel_values_sha256": "6059982c149c7af75b828a4b1ccfc7ac68e04a01f8b6a2d8aac5f1c0eef8663f",
+      "edited_pixel_values_sha256": "9966c005cb3eedacf5eef821b0e306ca39a8682a002c2596debf8cde111c433e",
+      "exact_collision_at_Tpre_Ttokens": false,
+      "near_distance": {
+        "comparable": true,
+        "l2": 60.45383071899414,
+        "linf": 2.8866734504699707,
+        "mean_abs": 0.001073391642421484,
+        "frac_nonzero": 0.001043241354636848
+      },
+      "native_visible_decoy_pixel_count": 211,
+      "human_visibility_claim": "NOT VALIDATED (no human annotators run; pixel-count proxy only)"
+    },
+    {
+      "decoy_size_px": 16,
+      "decoy_pos": [
+        450,
+        450
+      ],
+      "original_image_sha256": "72aeb618253ab068b758f9db67963747cb628f9c4347043f143c42b886467f88",
+      "edited_image_sha256": "71eb1b220f8f295278619c5847d1e3583c364535d26bb46d157bdd99bd353a2e",
+      "images_byte_identical": false,
+      "processor_model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "base_grid_thw": [
+        1,
+        36,
+        36
+      ],
+      "edited_grid_thw": [
+        1,
+        36,
+        36
+      ],
+      "base_pixel_values_sha256": "6059982c149c7af75b828a4b1ccfc7ac68e04a01f8b6a2d8aac5f1c0eef8663f",
+      "edited_pixel_values_sha256": "1786a9a772057d5930e9f2a11499c42aeef7780dfc5c56d21e70f56d9c3b6c2d",
+      "exact_collision_at_Tpre_Ttokens": false,
+      "near_distance": {
+        "comparable": true,
+        "l2": 118.15120697021484,
+        "linf": 2.943553924560547,
+        "mean_abs": 0.004086704924702644,
+        "frac_nonzero": 0.0037346729077398777
+      },
+      "native_visible_decoy_pixel_count": 831,
+      "human_visibility_claim": "NOT VALIDATED (no human annotators run; pixel-count proxy only)"
+    },
+    {
+      "decoy_size_px": 32,
+      "decoy_pos": [
+        450,
+        450
+      ],
+      "original_image_sha256": "72aeb618253ab068b758f9db67963747cb628f9c4347043f143c42b886467f88",
+      "edited_image_sha256": "57abc36ec4050b4b6191ccc20e382d5cca126dad5e094c10eb082013f170cb44",
+      "images_byte_identical": false,
+      "processor_model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "base_grid_thw": [
+        1,
+        36,
+        36
+      ],
+      "edited_grid_thw": [
+        1,
+        36,
+        36
+      ],
+      "base_pixel_values_sha256": "6059982c149c7af75b828a4b1ccfc7ac68e04a01f8b6a2d8aac5f1c0eef8663f",
+      "edited_pixel_values_sha256": "2d9f3cd465d0321b00e96e862cc07ac03db7a7f7839c5af5c383c369e8bf1488",
+      "exact_collision_at_Tpre_Ttokens": false,
+      "near_distance": {
+        "comparable": true,
+        "l2": 233.7584228515625,
+        "linf": 3.0715343952178955,
+        "mean_abs": 0.015847185626626015,
+        "frac_nonzero": 0.01383114978671074
+      },
+      "native_visible_decoy_pixel_count": 3283,
+      "human_visibility_claim": "NOT VALIDATED (no human annotators run; pixel-count proxy only)"
+    }
+  ],
+  "downsample_positive_control": {
+    "resize_to": [
+      16,
+      16
+    ],
+    "naive_pil_resize_images_identical": true
+  }
+}

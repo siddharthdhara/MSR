@@ -2,6 +2,8 @@
 __pycache__/
 *.pyc
 results/raw/
+!results/raw/pilot_collisions.json
+!results/raw/pilot_forced_minres.json
 datasets/media/
 *.safetensors
 *.bin
