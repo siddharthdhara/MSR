@@ -1,0 +1,11 @@
+[project]
+name = "ads-vlm"
+version = "0.0.1"
+requires-python = ">=3.11"
+dependencies = ["numpy","pillow","scipy","pandas","pyyaml","torch","torchvision","transformers","hypothesis"]
+[project.optional-dependencies]
+dev = ["pytest","ruff","mypy"]
+[tool.setuptools.packages.find]
+include = ["ads*"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
