@@ -50,19 +50,30 @@ Not NO-GO (same reason — no baseline run yet to say existing methods already s
 4. ~19 of 25 seed literature entries not yet spot-checked; no citation-chain search done.
 5. No human visibility/semantic validity study.
 
-## Precise next step
-Implement `ads/models/` + `scripts/run_baseline.py`: load `Qwen2.5-VL-3B-Instruct` **with weights**
-(first real GPU forward pass of this project — budget check VRAM/disk first, see
-`reports/compute_budget.md`), run it on the same pilot scene pairs with a direct prompt ("what shape is
-at position X / how many objects are there"), and record whether the model's *actual answer* changes
-when the undetected-at-processor-level decoy is inserted. This directly tests whether a processor-level
-near-collision (not exact, as measured) still produces a *behavioral* collision (same model answer
-despite scene-graph change) — which is the real quantity of interest per CLAUDE.md sec.3's distinction
-between "model/interface collision phenomena and realized model failures."
+## Update (session 1, continued): real GPU forward pass completed
+`ads/models/qwen25vl_runner.py` + `scripts/run_baseline.py` now exist and were run with real
+`Qwen2.5-VL-3B-Instruct` weights (bf16, cuda:0). Result: a real behavioral floor at 1-4px decoy size
+(model misses/inconsistently reports the inserted object), fully correct from 8px up. See
+`results/raw/pilot_baseline_qwen_direct_prompt.json` and the updated F2 section of `reports/go_no_go.md`.
+Note: this script does NOT yet take `--config/--seed/--output` CLI args (CLAUDE.md sec.6 standard) —
+currently hardcoded decoy sizes/questions/seed=0 scene. Fix this before any sweep expansion.
 
-Exact command once that script exists:
-```
-cd /data/sid/submission-2/AdversarialDecisionSufficiency
-.venv/bin/python scripts/run_baseline.py --config configs/pilot_qwen25vl.yaml --seed 0 --output results/raw/pilot_baseline_qwen.json
-```
-(config file does not exist yet — create alongside the script.)
+Dependency note: had to upgrade `pyOpenSSL` inside `.venv` (not system-wide) to fix an import crash
+triggered by `--system-site-packages` picking up a newer `cryptography` than the system `pyOpenSSL`
+supports. If recreating the venv, run `.venv/bin/pip install -U pyopenssl` after the initial install.
+
+## Precise next step
+1. Refactor `scripts/run_baseline.py` to accept `--config/--seed/--output/--resume` (currently hardcoded).
+2. Implement an adversarial (not arbitrary) decoy-placement search: small grid or CMA-ES over
+   `(cx, cy, size<=4px, color)`, objective = does the model's count/enumerate answer still reflect
+   N+1 objects. This tests whether the 1-4px floor generalizes beyond one arbitrary placement
+   (bottom-right corner, far from existing objects) or is a placement-lucky artifact.
+3. Construct at least one genuine ADS-VLM decision case (not just counting): an edit that changes the
+   *unique answer* to a referential question (e.g. "what color is the leftmost object" before/after
+   inserting a decoy that becomes the new leftmost object) — this is the actual safety-relevant quantity,
+   distinct from object-counting.
+4. Add a second cheap baseline (explicit ambiguity-aware prompt: "Look carefully for small or partially
+   hidden objects before answering") on the same pairs, to test TASK_LIST F2's requirement that a new
+   method must beat the best *simple* baseline, not just the naive direct prompt.
+
+No command exists yet for steps 1-4 — they are the next implementation task, not yet runnable.

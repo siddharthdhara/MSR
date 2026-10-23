@@ -6,17 +6,18 @@
   "tasks_blocked": 0,
   "active_jobs": [],
   "datasets_ready": [],
-  "models_smoke_tested": ["Qwen/Qwen2.5-VL-3B-Instruct (processor/T_pre-T_tokens only, no weights/forward pass)"],
+  "models_smoke_tested": ["Qwen/Qwen2.5-VL-3B-Instruct (processor T_pre/T_tokens AND full bf16 weights on cuda:0, real greedy-decoding forward pass completed)"],
   "results_verified": true,
-  "results_verified_scope": "pilot F0/F1 collision-search results only (results/raw/pilot_collisions.json, results/raw/pilot_forced_minres.json); NOT a claim that main-paper-level results exist",
+  "results_verified_scope": "pilot F0/F1/F2-partial results only (results/raw/pilot_collisions.json, results/raw/pilot_forced_minres.json, results/raw/pilot_baseline_qwen_direct_prompt.json); NOT a claim that main-paper-level results exist",
   "paper_compiled": false,
-  "last_successful_command": ".venv/bin/python scripts/find_collisions.py",
-  "next_command": ".venv/bin/python -m pytest tests/ -q  # then: implement scripts/run_baseline.py for F2 (SAM3 enumeration or direct-prompt VLM baseline) before any further collision-search expansion",
+  "last_successful_command": ".venv/bin/python scripts/run_baseline.py",
+  "next_command": "implement an adversarial (not arbitrary) decoy-placement search against the real model's answer, and/or a second cheap baseline (strong ambiguity prompt) before expanding further",
   "blockers": [
     "P07-P14 not started by explicit user-approved session scope (pilot only), not a technical blocker",
-    "F2 baseline comparison not started: zero baseline methods run this session",
-    "No GPU model forward pass executed yet (processor-only); T_vision/T_projector stages unverified",
+    "F2 baseline comparison only has 1 of ~10 registry methods run (direct-prompt); no tiling/SAM3/ZoomEye/etc.",
+    "Behavioral floor (1-4px) found via real GPU forward pass but with arbitrary (non-adversarial) decoy placement, n=1 scene, n=1 seed -- not yet a robust or statistically supported finding",
     "Literature audit covers 6/~25 seed entries (spot-verified via live fetch), full-text novelty audit NOT STARTED",
-    "No human visibility/semantic validity study run (0 of >=200 pair target)"
+    "No human visibility/semantic validity study run (0 of >=200 pair target)",
+    "T_vision/T_projector internal activations not separately inspected (only final text output)"
   ]
 }

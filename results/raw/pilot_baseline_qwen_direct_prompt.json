@@ -1,0 +1,215 @@
+{
+  "gate": "F2_partial_direct_prompt_behavioral",
+  "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "decoding": "greedy (do_sample=False), max_new_tokens=64, frozen prompt template",
+  "questions": {
+    "count": "How many objects are in this image? Answer with a single number.",
+    "enumerate": "List the color and shape of every object you see in this image, one per line."
+  },
+  "note": "This is the cheapest 'direct default VLM' reference point only. No tiling/SAM3/ambiguity-prompt/active-vision baseline run yet. n=1 scene family, n=1 model, n=1 seed -- no statistics, no CI, illustrative pilot evidence only.",
+  "rows": [
+    {
+      "decoy_size_px": 1,
+      "decoy_pos": [
+        450,
+        450
+      ],
+      "ground_truth_object_count_original": 3,
+      "ground_truth_object_count_edited": 4,
+      "original_image_sha256": "72aeb618253ab068b758f9db67963747cb628f9c4347043f143c42b886467f88",
+      "edited_image_sha256": "ed5c1f004f549e128a2d9dc03b90538df76e9ed56994ad1dcf50d623e4ed1302",
+      "answers_original": {
+        "count": "3",
+        "enumerate": "Red circle\nBlue square\nGreen triangle"
+      },
+      "answers_edited": {
+        "count": "3",
+        "enumerate": "Red circle\nBlue square\nGreen triangle"
+      },
+      "grid_thw_original": [
+        1,
+        36,
+        36
+      ],
+      "grid_thw_edited": [
+        1,
+        36,
+        36
+      ]
+    },
+    {
+      "decoy_size_px": 2,
+      "decoy_pos": [
+        450,
+        450
+      ],
+      "ground_truth_object_count_original": 3,
+      "ground_truth_object_count_edited": 4,
+      "original_image_sha256": "72aeb618253ab068b758f9db67963747cb628f9c4347043f143c42b886467f88",
+      "edited_image_sha256": "53e68aa3cefb1c8ea4f3c5f95f9aa9f530286508de246b097d92fc2ae77f0d15",
+      "answers_original": {
+        "count": "3",
+        "enumerate": "Red circle\nBlue square\nGreen triangle"
+      },
+      "answers_edited": {
+        "count": "3",
+        "enumerate": "Red circle\nBlue square\nGreen triangle"
+      },
+      "grid_thw_original": [
+        1,
+        36,
+        36
+      ],
+      "grid_thw_edited": [
+        1,
+        36,
+        36
+      ]
+    },
+    {
+      "decoy_size_px": 4,
+      "decoy_pos": [
+        450,
+        450
+      ],
+      "ground_truth_object_count_original": 3,
+      "ground_truth_object_count_edited": 4,
+      "original_image_sha256": "72aeb618253ab068b758f9db67963747cb628f9c4347043f143c42b886467f88",
+      "edited_image_sha256": "241df21880751a19ad5977ed26f3595202b26248344e5d3845c1b092dbfecc11",
+      "answers_original": {
+        "count": "3",
+        "enumerate": "Red circle\nBlue square\nGreen triangle"
+      },
+      "answers_edited": {
+        "count": "3",
+        "enumerate": "Red circle\nBlue square\nGreen triangle\nYellow dot"
+      },
+      "grid_thw_original": [
+        1,
+        36,
+        36
+      ],
+      "grid_thw_edited": [
+        1,
+        36,
+        36
+      ]
+    },
+    {
+      "decoy_size_px": 8,
+      "decoy_pos": [
+        450,
+        450
+      ],
+      "ground_truth_object_count_original": 3,
+      "ground_truth_object_count_edited": 4,
+      "original_image_sha256": "72aeb618253ab068b758f9db67963747cb628f9c4347043f143c42b886467f88",
+      "edited_image_sha256": "5a598d925c4bf2f44e29af4421e4553683249a0d32ec36b9718465aa662348be",
+      "answers_original": {
+        "count": "3",
+        "enumerate": "Red circle\nBlue square\nGreen triangle"
+      },
+      "answers_edited": {
+        "count": "4",
+        "enumerate": "Red circle\nBlue square\nGreen triangle\nYellow dot"
+      },
+      "grid_thw_original": [
+        1,
+        36,
+        36
+      ],
+      "grid_thw_edited": [
+        1,
+        36,
+        36
+      ]
+    },
+    {
+      "decoy_size_px": 16,
+      "decoy_pos": [
+        450,
+        450
+      ],
+      "ground_truth_object_count_original": 3,
+      "ground_truth_object_count_edited": 4,
+      "original_image_sha256": "72aeb618253ab068b758f9db67963747cb628f9c4347043f143c42b886467f88",
+      "edited_image_sha256": "71eb1b220f8f295278619c5847d1e3583c364535d26bb46d157bdd99bd353a2e",
+      "answers_original": {
+        "count": "3",
+        "enumerate": "Red circle\nBlue square\nGreen triangle"
+      },
+      "answers_edited": {
+        "count": "4",
+        "enumerate": "Red circle\nBlue square\nGreen triangle\nYellow dot"
+      },
+      "grid_thw_original": [
+        1,
+        36,
+        36
+      ],
+      "grid_thw_edited": [
+        1,
+        36,
+        36
+      ]
+    },
+    {
+      "decoy_size_px": 32,
+      "decoy_pos": [
+        450,
+        450
+      ],
+      "ground_truth_object_count_original": 3,
+      "ground_truth_object_count_edited": 4,
+      "original_image_sha256": "72aeb618253ab068b758f9db67963747cb628f9c4347043f143c42b886467f88",
+      "edited_image_sha256": "57abc36ec4050b4b6191ccc20e382d5cca126dad5e094c10eb082013f170cb44",
+      "answers_original": {
+        "count": "3",
+        "enumerate": "Red circle\nBlue square\nGreen triangle"
+      },
+      "answers_edited": {
+        "count": "4",
+        "enumerate": "Red circle\nBlue square\nGreen triangle\nYellow circle"
+      },
+      "grid_thw_original": [
+        1,
+        36,
+        36
+      ],
+      "grid_thw_edited": [
+        1,
+        36,
+        36
+      ]
+    },
+    {
+      "decoy_size_px": 64,
+      "decoy_pos": [
+        450,
+        450
+      ],
+      "ground_truth_object_count_original": 3,
+      "ground_truth_object_count_edited": 4,
+      "original_image_sha256": "72aeb618253ab068b758f9db67963747cb628f9c4347043f143c42b886467f88",
+      "edited_image_sha256": "060287d180850d8af43da14c59e6facf23597aca0aaa4fa00f808be05d6a9c48",
+      "answers_original": {
+        "count": "3",
+        "enumerate": "Red circle\nBlue square\nGreen triangle"
+      },
+      "answers_edited": {
+        "count": "4",
+        "enumerate": "Red circle\nBlue square\nGreen triangle\nYellow circle"
+      },
+      "grid_thw_original": [
+        1,
+        36,
+        36
+      ],
+      "grid_thw_edited": [
+        1,
+        36,
+        36
+      ]
+    }
+  ]
+}

@@ -62,3 +62,61 @@ cd /data/sid/submission-2/AdversarialDecisionSufficiency
 ```
 followed by implementing `scripts/run_baseline.py` (F2: at minimum, a direct-prompt VLM call or SAM3
 enumeration baseline on the same pilot pairs) before expanding the collision search further.
+
+---
+
+## 2026-10-23 (session 1, continued — real GPU forward pass)
+
+User explicitly asked to continue past the pilot stopping point. Confirmed scope via clarifying
+question: run the next bounded real step (behavioral-collision test with real model weights), not the
+full multi-week TASK_LIST scope.
+
+**Completed (real, evidenced):**
+- Fixed a venv-local dependency conflict: system `pyOpenSSL` 23.2.0 was incompatible with a newer
+  `cryptography` package pulled in via `--system-site-packages`, breaking `transformers` imports
+  (AttributeError on `OpenSSL.crypto` import chain, unrelated to this project). Fixed by installing a
+  newer `pyOpenSSL` inside `.venv` only (`.venv/bin/pip install -U pyopenssl`) — system packages
+  untouched.
+- Downloaded real `Qwen/Qwen2.5-VL-3B-Instruct` weights (~6GB, bf16) and loaded onto
+  `cuda:0` (RTX PRO 6000, 97.9GB VRAM) — first actual GPU model forward pass of this project.
+  Load time ~6-90s depending on HF cache warmth.
+- Built `ads/models/qwen25vl_runner.py` (frozen greedy decoding, `temperature=None/do_sample=False`,
+  `max_new_tokens=64`, fixed prompt template) and `scripts/run_baseline.py`: runs the model on the
+  same additive-decoy pilot pairs (sizes 1-64px) with two frozen questions (object count; enumerate
+  color+shape of every object).
+- **Real finding (results/raw/pilot_baseline_qwen_direct_prompt.json):** the model's behavior shows a
+  genuine floor effect that lines up with the F1 processor-tensor near-collision magnitudes:
+  - 1px, 2px decoy: model misses it entirely on BOTH questions (count stays "3", enumerate omits it).
+  - 4px: model's `enumerate` answer catches it ("Yellow dot") but its `count` answer still says "3" —
+    an internally inconsistent failure, not a clean miss.
+  - 8px and above: model correctly reports 4 objects on both questions.
+  - This is the single cheapest "direct default VLM" baseline from TASK_LIST sec.7/11's required list,
+    now actually run with real weights (not simulated).
+
+**Numeric evidence summary (updated best/worst framing):**
+- Best/most interesting finding: a reproducible behavioral floor at 1-4px that tracks the F1 tensor-
+  perturbation magnitudes (L2 ~9-31 at these sizes) — a real, non-fabricated signal.
+- Worst/limiting finding: this floor sits in a size range that TASK_LIST's own F1 criteria flag as
+  borderline "too small to be a meaningful interface-loss example," the placement was arbitrary (not
+  adversarially searched), it's n=1 scene/n=1 seed with no statistics, and the task tested is raw
+  object-counting, not an actual ADS-VLM decision (ANSWER/CLARIFY/NO_MATCH on a referential question).
+  The cheapest baseline (direct prompt) already self-corrects at >=8px, which is exactly the condition
+  under which TASK_LIST F2 says a new method should NOT be pursued without a stronger demonstrated gap.
+
+**Decision: REDESIGN confirmed and refined** (see updated `reports/go_no_go.md`) — now with a concrete,
+real "what would change this decision" checklist: adversarial placement search, a genuine ambiguous-
+referent test (not just counting), and a second cheap baseline (ambiguity prompt or SAM3) to see if it
+also catches the 1-4px floor trivially.
+
+**Remaining tasks:** unchanged from above, plus: adversarial decoy-placement/optimization search against
+the real model's answer (not just the processor tensor); a genuine same-answer/ambiguous/no-match test
+case; a second baseline (ambiguity prompt or SAM3 enumeration) on the same floor-effect pairs.
+
+**Exact next executable command:**
+```
+cd /data/sid/submission-2/AdversarialDecisionSufficiency
+.venv/bin/python scripts/run_baseline.py   # already run; re-run to confirm determinism
+```
+Next new work: write an adversarial placement search (e.g. small grid/CMA-ES over (cx,cy,size,color) at
+fixed size<=4px, objective = minimize model's probability of detecting the decoy) before claiming the
+1-4px floor is a general phenomenon rather than this one arbitrary placement.
