@@ -94,26 +94,39 @@ failure mode, logged but not yet separately analyzed.
 Full breakdown in `reports/go_no_go.md` Follow-up 4. Decision remains REDESIGN-leaning-GO-narrowed, now
 on firmer (CI-backed, n=80, 4-layout) footing but still single-model/single-scene-family/single-seed.
 
-## Precise next step
-1. Promote the inline ambiguity-prompt test (`ambiguity_prompt_baseline.json`'s generating code is a
-   one-off `python -c` snippet, not committed as a standalone script) into a proper
-   `scripts/ambiguity_prompt_baseline.py` with `--config/--seed/--output` CLI args — still the one gap
-   in CLAUDE.md sec.6 CLI-standard compliance (`batch_ambiguity_sweep.py` DOES have `--limit` and is
-   resumable; the others remain hardcoded).
-2. DONE — see above.
-3. Run the SAME 80-case batch on a second model family (e.g. LLaVA-OneVision or InternVL3, per
-   TASK_LIST sec.7) for cross-model evidence — currently 100% of GPU evidence is from one 3B Qwen2.5-VL
-   checkpoint. `scripts/batch_ambiguity_sweep.py`'s model loading is centralized in
-   `ads/models/qwen25vl_runner.py`; a second model needs its own runner module following that pattern
-   (chat template and image-token handling differ across families — do not assume drop-in compatibility).
-4. Implement a real baseline beyond prompting: SAM3 enumeration (detect all objects, recompute the
-   relational predicate from detections) or ZoomEye, on the same 80 cases, before concluding a new
-   method is warranted. This is the biggest remaining gap for a confident GO — a trivial "detect
-   everything, then recompute the answer symbolically" baseline might already fix the 90% low-contrast
-   failure rate, which would flip this toward NO-GO-on-novelty (TASK_LIST sec.4 F2).
-5. Only after (3)-(4): decide whether to formally flip `reports/state.json` decision field to a clean
-   `GO` (if the rate is high/systematic, cross-model, AND survives a real baseline comparison) or back to
-   `NO-GO`/pure `REDESIGN` (if a cheap detection+recompute baseline already solves it, or the effect is
-   Qwen-specific).
+## Update (session 1, continued yet further still): cross-model + baseline-beyond-prompting DONE
+Steps 3-4 below are now complete with real results, run via two more `tmux` jobs:
+- `ads/models/llava_ov_runner.py` + `scripts/batch_ambiguity_sweep_crossmodel.py` ->
+  `results/raw/batch_ambiguity_sweep_llava_ov.jsonl` (80 rows, LLaVA-OneVision-0.5B, Apache-2.0,
+  ungated). Finding: the pattern REPLICATES and is STRONGER on this model — low-contrast stale rate
+  100% [CI 91.2,100%] vs Qwen's 90%; high-contrast 52.5% [CI 37.5,67.1%] vs Qwen's 15%.
+- `scripts/enumerate_recompute_baseline.py` -> `results/raw/enumerate_recompute_baseline.jsonl` (80
+  rows, Qwen2.5-VL-3B). SAM3 (`facebook/sam3`) is GATED on HF — user explicitly declined to authorize
+  accepting those gated terms this session, so a VLM-enumeration-then-symbolic-recompute approximation
+  was substituted instead (ask the model to list all objects+positions, parse with regex, recompute the
+  relational answer in pure Python — no further model call for the recompute step). Finding: this
+  baseline gets the CORRECT answer only 12.5% of the time [CI 6.9,21.5%] on the same 80 cases, and fails
+  on 100% of low-contrast cases. This rules out the most obvious remaining NO-GO explanation for this
+  VLM-only approximation, but does NOT rule out a real SAM3/dedicated-detector baseline performing
+  better — that gap is still open and requires either (a) the user accepting SAM3's gated HF terms, or
+  (b) finding an ungated alternative instance-segmentation model.
+- `reports/go_no_go.md` fully rewritten (header + Follow-ups 5-6 + F3) with this evidence. Decision
+  remains REDESIGN-leaning-GO-narrowed, now on considerably firmer footing: cross-model-replicated,
+  survives an ambiguity prompt AND an enumerate+recompute baseline.
 
-No command exists yet for steps 1, 3, 4 — they are the next implementation tasks, not yet runnable.
+## Precise next step
+1. Promote the inline ambiguity-prompt test into a proper `scripts/ambiguity_prompt_baseline.py` with
+   `--config/--seed/--output` CLI args — still the one CLAUDE.md sec.6 CLI-standard gap
+   (`batch_ambiguity_sweep.py`, `batch_ambiguity_sweep_crossmodel.py`, `enumerate_recompute_baseline.py`
+   all support `--limit`/are resumable; the single-case scripts remain hardcoded).
+2. Test a 3rd model family (TASK_LIST sec.7 requires >=3) — ideally one meaingfully larger/stronger
+   than the 3B/0.5B tested so far, to see if the effect shrinks with scale or persists.
+3. Resolve the SAM3 access question: either ask the user to accept `facebook/sam3`'s gated HF terms
+   (they declined this specific ask earlier in the session, but that was in the context of "should I
+   substitute something else," not a final no) or find/justify an ungated alternative (e.g. Grounding
+   DINO, OWL-ViT) as a REAL detector baseline, not another VLM-enumeration approximation.
+4. Consider moving the scene generator beyond flat-background axis-aligned primitives (TASK_LIST sec.3.1
+   prefers CLEVR-Ref+-grade rendering) before any claim extends past "this toy synthetic setting."
+5. Only after (2)-(4): consider formally flipping `reports/state.json` decision field to a clean `GO`.
+
+No command exists yet for steps 1-4 — they are the next implementation tasks, not yet runnable.

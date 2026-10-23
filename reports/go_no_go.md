@@ -1,14 +1,20 @@
 # GO / REDESIGN / NO-GO — Pilot Decision (F0–F3)
 
-**Current decision: REDESIGN, leaning toward GO with narrowed scope** (updated after 4 real-model
-follow-ups, the last a real n=80 batch; see F3 below). Primary finding, now with a sample size and
-confidence interval rather than n=1: **low-contrast decoys produce a stale (pre-edit) answer to a
-relational question 90% of the time [CI 76.9-96.0%] across 4 layouts x 4 predicates x 2 sizes x 2
-margins**, even at sizes (8px) the plain counting baseline handles reliably — and a cheap ambiguity/
-carefulness prompt does not fix it in the cases tested. High-contrast decoys of the same size mostly do
-NOT produce this failure (15% stale rate [CI 7.1-29.1%]) — a correction to an earlier n=1 claim (see
-Follow-up 4). Still one model, one toy scene family, one seed, and no comparison against any baseline
-stronger than prompting.
+**Current decision: REDESIGN, leaning toward GO with narrowed scope** (updated after 6 real-model
+follow-ups: n=80 batch, cross-model replication, and an enumerate+recompute baseline; see F3 below).
+
+**Primary finding, now cross-model and baseline-stress-tested:** low-contrast decoys produce a stale
+(pre-edit) answer to a relational question **90% of the time on Qwen2.5-VL-3B [CI 76.9-96.0%] and 100%
+of the time on LLaVA-OneVision-0.5B [CI 91.2-100%]** across 4 layouts x 4 predicates x 2 sizes x 2
+margins — including at 8px, a size the plain counting baseline handles reliably. High-contrast decoys
+of the same size produce the failure less often but non-trivially (15% on Qwen, **52.5% on LLaVA-OV**
+[CI 37.5-67.1%]) — i.e. the effect is real and *stronger*, not weaker, on the smaller/weaker model.
+Neither a cheap ambiguity/carefulness prompt NOR an enumerate-then-symbolically-recompute baseline
+(a VLM-only approximation of "detect everything with SAM3, then recompute") fixes this: the
+enumerate+recompute baseline gets the correct answer only 12.5% of the time [CI 6.9-21.5%] on the same
+80 cases, failing outright on 100% of low-contrast cases. Still one toy scene family, one seed, 2 of
+the required >=3 model families, and no comparison against a REAL dedicated detector (SAM3 itself is
+gated and was not run — see Follow-up 6 for why).
 
 **Date:** 2026-10-23
 **Scope of evidence:** one processor (`Qwen/Qwen2.5-VL-3B-Instruct`, T_pre/T_tokens stage only —
@@ -174,6 +180,60 @@ this sample size. 4/80 rows gave neither the correct nor the stale answer (hallu
 color like "White"/"Gray") — a separate failure mode (pure hallucination), not scored as either outcome,
 flagged for the record rather than silently dropped.
 
+### Follow-up 5: cross-model replication on a second VLM family (LLaVA-OneVision-0.5B)
+`ads/models/llava_ov_runner.py`, `scripts/batch_ambiguity_sweep_crossmodel.py`,
+`results/raw/batch_ambiguity_sweep_llava_ov.jsonl`. Identical 80-case construction (same scenes,
+predicates, sizes, margins, colors) replayed against `llava-hf/llava-onevision-qwen2-0.5b-ov-hf`
+(Apache-2.0, ungated, SigLIP vision encoder + Qwen2 LM with AnyRes tiling — architecturally distinct
+from Qwen2.5-VL's native-resolution ViT). Run via a second detached `tmux` session; completed in full.
+
+**Result: the qualitative pattern replicates across architectures, and the effect is stronger on this
+model, not weaker:**
+
+| | Qwen2.5-VL-3B | LLaVA-OneVision-0.5B |
+|---|---|---|
+| Low-contrast stale rate | 90.0% [76.9,96.0%] | **100.0% [91.2,100%]** |
+| High-contrast stale rate | 15.0% [7.1,29.1%] | **52.5% [37.5,67.1%]** |
+| Overall stale rate | 52.5% [41.7,63.1%] | 76.2% [65.9,84.2%] |
+
+This is real cross-model evidence (TASK_LIST sec.7's "at least 3 different open VLM families"
+requirement — 2 of 3+ now tested, a 3rd remains NOT STARTED) that the CHANGED_UNIQUE staleness failure
+is not an artifact of one checkpoint. The direction (low-contrast >> high-contrast) holds in both models;
+the magnitude is worse on the smaller/weaker LLaVA-OV-0.5B, consistent with (but not proof of) a
+capability-scaling story that would need a 3rd, larger model family to confirm.
+
+### Follow-up 6: enumerate+recompute baseline (approximates "detect everything, then recompute")
+`scripts/enumerate_recompute_baseline.py`, `results/raw/enumerate_recompute_baseline.jsonl`. TASK_LIST
+sec.6.1/F2 calls for a SAM3-all-instance-enumeration baseline before claiming a method gap exists; SAM3
+(`facebook/sam3`) is gated on Hugging Face and the user did not authorize accepting those gated terms
+this session (see HANDOFF.md). As an honest substitute — explicitly NOT a claim of SAM3-equivalent
+detection quality — the same Qwen2.5-VL-3B model was asked to **enumerate** every object with its
+approximate position (not answer the relational question directly), and the relational answer was then
+**symbolically recomputed by string parsing** from that enumeration (pure Python, no further model call).
+This tests whether "detect everything, then compute the answer deterministically" already solves the
+problem using only the model's own enumeration ability.
+
+**Result, on the identical 80 cases, with Wilson 95% CIs:**
+
+| outcome | rate |
+|---|---|
+| Correct (recomputed "yellow") | 12.5% [6.9,21.5%] |
+| Wrong/stale (recomputed "red"/other pre-edit color) | 42.5% [32.3,53.4%] |
+| Honest abstain (ambiguous/no unique candidate in parse) | 45.0% [34.6,55.9%] |
+
+Broken down by contrast: low-contrast cases are caught correctly **0% of the time** (72.5% wrong,
+27.5% abstain) — the model's enumeration itself mostly fails to notice/correctly place the
+low-contrast decoy, so there is nothing for the symbolic recompute to work with. High-contrast cases
+fare better (25% correct, 62.5% abstain, 12.5% wrong) but still far from solving the problem.
+
+**This is evidence AGAINST the "a cheap detection+recompute baseline already fixes it" NO-GO
+explanation**, at least for this VLM-enumeration approximation of that baseline. It does NOT rule out a
+real dedicated detector (SAM3, or any instance-segmentation model) performing better — that remains an
+open, honestly-flagged gap (TASK_LIST's own registry still requires the real SAM3/ReLA comparison before
+a full GO). But the single weakest-link assumption in the original REDESIGN rationale — "maybe just
+asking the model to enumerate and recompute trivially fixes this" — was tested directly and did not
+hold up.
+
 ## F3 — decision
 
 > **REDESIGN, leaning toward GO-with-narrowed-scope** (not NO-GO, not a clean GO).
@@ -202,19 +262,20 @@ Rationale, updated after Follow-ups 1-2:
   track the same detected objects. This is a different (and arguably more interesting) claim than the
   original "adversarial pixel-level collision" framing, and would require redesigning the benchmark and
   theory around relational-answer staleness rather than raw detection/collision rate.
-- Why not GO outright: Follow-up 4 raised the sample from n=1 to n=80 real model calls across 4 layouts
-  x 4 predicates x 2 sizes x 2 margins x 2 colors, and the 90% [CI 76.9-96.0%] low-contrast stale rate
-  is now a real, CI-backed finding, not an anecdote — this is meaningfully stronger evidence than the
-  session started with. But it is still: one model (Qwen2.5-VL-3B only), one toy synthetic scene
-  distribction (axis-aligned shapes on a flat background, not real images or CLEVR-Ref+-grade rendering),
-  one frozen question template family, a coarse grid search rather than a true adversarial optimizer, and
-  no comparison against any baseline beyond prompting (no SAM3/ZoomEye/tiling). TASK_LIST's own
-  completeness bar (sec.4 F2) explicitly requires that comparison before a GO.
-- The next session must (a) run the same probe on a second model family for cross-model evidence
-  (currently 100% of GPU evidence is one 3B checkpoint), (b) run a stronger baseline than prompting
-  (e.g. SAM3 enumeration + recompute, or ZoomEye) on the same 80 cases, and (c) test on more realistic
-  (non-axis-aligned-primitive) scenes before concluding a genuinely new method is warranted versus "use
-  SAM3 and recompute the relational answer from its detections," which might already solve this cheaply.
+- Why not GO outright, even now: Follow-ups 4-6 closed the three biggest gaps from the previous
+  version of this document (sample size, cross-model evidence, a non-prompting baseline) and the
+  finding survived all three — a materially stronger position. What remains open: (a) only 2 of the
+  TASK_LIST sec.7-mandated >=3 model families tested, both relatively small (3B, 0.5B) — no evidence yet
+  on a larger/stronger model or a third distinct architecture family; (b) the "baseline beyond prompting"
+  tested is a VLM-enumeration approximation, not the real SAM3 instance-segmentation model the registry
+  specifies — SAM3 itself might perform meaningfully better than the VLM's own enumeration and has NOT
+  been ruled out; (c) still one toy synthetic scene family (axis-aligned primitives on a flat
+  background), one frozen relational-question template style, and a coarse grid rather than a true
+  adversarial/gradient optimizer per TASK_LIST sec.5.
+- The next session must (a) test a 3rd, ideally larger/stronger model family, (b) get real SAM3 access
+  (requires the user to accept HF's gated terms, or find an ungated alternative detector) to test the
+  actual registry-specified baseline, and (c) move beyond the toy primitive-shape scene generator toward
+  something closer to CLEVR-Ref+ or real images before any claim extends past this synthetic setting.
 
 ## What would change this decision
 - If (a) an optimization-based attack against this same processor still finds no exact collision even

@@ -262,3 +262,77 @@ cd /data/sid/submission-2/AdversarialDecisionSufficiency
 Next new work: a second model runner module (pattern: `ads/models/qwen25vl_runner.py`) to re-run this
 exact batch cross-model, and a SAM3-or-ZoomEye baseline script before any stronger claim than "REDESIGN,
 leaning toward GO, narrowed scope."
+
+---
+
+## 2026-10-23 (session 1, continued yet further still — cross-model + baseline-beyond-prompting)
+
+User said "do it" (file `reports/go_no_go.md` was open in their IDE). Executed the two concrete next
+steps already queued in `HANDOFF.md`: cross-model replication and a real baseline beyond prompting.
+
+**Completed (real, evidenced):**
+- Checked `facebook/sam3` availability: confirmed real and loadable via `transformers`
+  (`Sam3Model`/`Sam3Processor`), but GATED on Hugging Face (requires login + accepting terms). Asked the
+  user how to handle this; they chose to substitute an enumerate+recompute approximation rather than
+  authorize gated access or skip the step.
+- Verified `llava-hf/llava-onevision-qwen2-0.5b-ov-hf` is real, ungated, Apache-2.0, ~0.9B params —
+  selected as the 2nd model family (architecturally distinct: SigLIP+Qwen2, AnyRes tiling, vs
+  Qwen2.5-VL's native-res ViT).
+- Built `ads/models/llava_ov_runner.py` + `scripts/batch_ambiguity_sweep_crossmodel.py`, smoke-tested
+  with `--limit 4`, then ran the full 80-case batch in a second detached `tmux` session
+  (`ads_batch_llava`). **Result: the pattern replicates and is STRONGER on this model** — low-contrast
+  stale rate 100% [CI 91.2,100%] (vs Qwen's 90%); high-contrast stale rate 52.5% [CI 37.5,67.1%]
+  (vs Qwen's 15%). `results/raw/batch_ambiguity_sweep_llava_ov.jsonl`.
+- Built `scripts/enumerate_recompute_baseline.py`: asks Qwen2.5-VL-3B to enumerate all objects with
+  approximate position (not the relational question directly), parses the free-text enumeration with
+  regex (pure Python, no model call), and symbolically recomputes the relational answer. Smoke-tested
+  on one case (worked correctly: parsed "yellow dot - roughly left and bottom", recomputed "yellow" for
+  leftmost). Ran the full 80-case batch in a third detached `tmux` session (`ads_enum_baseline`), used
+  `Monitor` to wait for completion rather than blocking the turn on `sleep`.
+  **Result: this baseline gets the CORRECT answer only 12.5% of the time [CI 6.9,21.5%]** on the
+  identical 80 cases (42.5% wrong/stale, 45% honest abstain). On low-contrast cases specifically: 0%
+  correct. `results/raw/enumerate_recompute_baseline.jsonl`.
+- Rewrote `reports/go_no_go.md` header, added Follow-ups 5 (cross-model) and 6 (enumerate+recompute
+  baseline), and revised the F3 rationale to reflect the now considerably stronger evidentiary position.
+  Updated `reports/state.json`, `reports/HANDOFF.md` accordingly.
+
+**Numeric evidence summary (updated best/worst framing):**
+- Best finding: the central phenomenon (low-contrast decoy -> stale relational answer) now has
+  cross-architecture replication (2 of the >=3 TASK_LIST-mandated model families) AND survived the two
+  most obvious remaining objections: cheap prompting fix (tested earlier) and cheap detect+recompute fix
+  (tested this round, only 12.5% correct). This is a meaningfully stronger evidentiary basis than
+  anything earlier in the session.
+- Worst/limiting finding: the "baseline beyond prompting" tested is a VLM-enumeration approximation of
+  SAM3-style detection, not the real registry-specified SAM3 model (gated, not authorized this session)
+  — a real dedicated detector might do meaningfully better and this gap is explicitly still open. Only
+  2 of >=3 required model families tested, both relatively small (3B, 0.5B). Scene generator remains a
+  toy flat-background primitive-shape setup, not CLEVR-Ref+-grade.
+
+**Decision: unchanged at REDESIGN-leaning-GO-narrowed, now on considerably firmer footing** — cross-model
+replicated, survives 2 baseline stress tests — but a real SAM3/dedicated-detector comparison and a 3rd
+model family remain the explicit conditions for a confident GO (see go_no_go.md F3).
+
+**Remaining tasks:** 3rd model family (ideally larger/stronger); real SAM3 access (gated, needs user
+decision) or an ungated detector alternative (Grounding DINO, OWL-ViT); move the scene generator beyond
+flat-background primitives; everything else in TASK_LIST P07-P14 remains NOT STARTED.
+
+**Novelty/theory GO status:** REDESIGN-leaning-GO-narrowed, now cross-model-replicated and
+baseline-stress-tested (2 of 2 obvious cheap fixes tried did not solve it), still short of the
+TASK_LIST-mandated real detector comparison and 3-model-family bar.
+
+**Baseline status:** 3 of ~10 registry methods tested (direct prompt; ambiguity prompt; enumerate+
+recompute approximation). Real SAM3/ZoomEye/AdaptVision/DeepEyes/ActiveScope remain NOT STARTED.
+
+**What cannot yet be concluded:** whether a REAL SAM3 (or other dedicated detector) baseline would
+solve this more cheaply than the VLM-enumeration approximation did; whether the effect persists on a
+larger/3rd model family; whether it survives a more realistic (non-toy) scene distribution.
+
+**Exact next executable command:**
+```
+cd /data/sid/submission-2/AdversarialDecisionSufficiency
+.venv/bin/python -m pytest tests/ -q   # 5/5 passing, re-verified this session
+```
+Next new work: decide on SAM3 gated access (re-ask the user, since the earlier decline was about this
+specific ask, not a standing policy) or implement an ungated detector baseline (Grounding DINO/OWL-ViT
+via `transformers`), and add a 3rd model family runner before considering a formal decision-field flip
+to GO.

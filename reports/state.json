@@ -6,20 +6,20 @@
   "tasks_blocked": 0,
   "active_jobs": [],
   "datasets_ready": [],
-  "models_smoke_tested": ["Qwen/Qwen2.5-VL-3B-Instruct (processor T_pre/T_tokens AND full bf16 weights on cuda:0, real greedy-decoding forward pass completed)"],
+  "models_smoke_tested": ["Qwen/Qwen2.5-VL-3B-Instruct (full bf16 weights on cuda:0, real forward pass)", "llava-hf/llava-onevision-qwen2-0.5b-ov-hf (full bf16 weights on cuda:0, real forward pass)"],
   "results_verified": true,
-  "results_verified_scope": "pilot F0/F1/F2-partial results only (results/raw/pilot_collisions.json, results/raw/pilot_forced_minres.json, results/raw/pilot_baseline_qwen_direct_prompt.json); NOT a claim that main-paper-level results exist",
+  "results_verified_scope": "pilot F0/F1/F2 results only (results/raw/*.json(l) in this repo); NOT a claim that main-paper-level results exist",
   "paper_compiled": false,
-  "last_successful_command": ".venv/bin/python scripts/batch_ambiguity_sweep.py  (n=80, run via tmux, completed)",
-  "next_command": "run the same 80-case batch on a 2nd model family; implement a real baseline (SAM3 enumeration + recompute, or ZoomEye) on the same cases before any claim that a new method is warranted",
+  "last_successful_command": ".venv/bin/python scripts/enumerate_recompute_baseline.py  (n=80, run via tmux, completed)",
+  "next_command": "test a 3rd model family; obtain SAM3 access (gated, needs user to accept HF terms) or an ungated detector alternative for a real detection baseline; move toward a less toy-like scene generator",
   "blockers": [
     "P07-P14 not started by explicit user-approved session scope (pilot only), not a technical blocker",
-    "F2 baseline comparison has direct-prompt + ambiguity-prompt run (2 of ~10 registry methods); no tiling/SAM3/ZoomEye/etc. yet",
-    "Core finding now has n=80 with CIs (low-contrast 90% [76.9,96.0] stale rate; high-contrast 15% [7.1,29.1]) but is still ONE model (Qwen2.5-VL-3B), one toy scene family, one question-template family, one seed",
+    "F2 baseline comparison has direct-prompt + ambiguity-prompt + enumerate-recompute run (3 of ~10 registry methods); NO real SAM3/ZoomEye/tiling yet (SAM3 is gated, user has not authorized gated access)",
+    "Core finding now cross-model (2 families) and baseline-stress-tested (enumerate+recompute baseline only 12.5% correct [CI 6.9,21.5%] on same 80 cases) -- materially stronger than n=1, but still 2 of required >=3 model families, one toy scene family, one seed",
     "Placement/ambiguity search (adversarial_search.py, batch_ambiguity_sweep.py) are coarse grids, not a gradient/evolutionary optimizer per TASK_LIST sec.5",
     "Literature audit covers 6/~25 seed entries (spot-verified via live fetch), full-text novelty audit NOT STARTED",
     "No human visibility/semantic validity study run beyond 1 manual spot-check of a single decoy image",
     "T_vision/T_projector internal activations not separately inspected (only final text output)",
-    "4/80 batch rows were pure hallucinations (neither correct nor stale answer) -- not yet analyzed as a separate failure mode"
+    "4/80 Qwen batch rows and 0/80 LLaVA rows were pure hallucinations (neither correct nor stale answer) -- logged, not deeply analyzed as a separate failure mode"
   ]
 }
