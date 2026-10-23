@@ -10,15 +10,16 @@
   "results_verified": true,
   "results_verified_scope": "pilot F0/F1/F2-partial results only (results/raw/pilot_collisions.json, results/raw/pilot_forced_minres.json, results/raw/pilot_baseline_qwen_direct_prompt.json); NOT a claim that main-paper-level results exist",
   "paper_compiled": false,
-  "last_successful_command": ".venv/bin/python scripts/ambiguity_case.py  (+ inline ambiguity-prompt baseline script)",
-  "next_command": "scale the CHANGED_UNIQUE referential-decision probe (scripts/ambiguity_case.py) across many positions/colors/question templates and a 2nd model family before treating the single demonstrated case as a rate",
+  "last_successful_command": ".venv/bin/python scripts/batch_ambiguity_sweep.py  (n=80, run via tmux, completed)",
+  "next_command": "run the same 80-case batch on a 2nd model family; implement a real baseline (SAM3 enumeration + recompute, or ZoomEye) on the same cases before any claim that a new method is warranted",
   "blockers": [
     "P07-P14 not started by explicit user-approved session scope (pilot only), not a technical blocker",
     "F2 baseline comparison has direct-prompt + ambiguity-prompt run (2 of ~10 registry methods); no tiling/SAM3/ZoomEye/etc. yet",
-    "Core finding (CHANGED_UNIQUE stale-answer failure) is n=1 case: one scene, one question template, one model, one seed -- real and manually verified, but not yet a rate with a confidence interval",
-    "Placement search (adversarial_search.py) is a coarse 18-point grid, not a gradient/evolutionary optimizer per TASK_LIST sec.5",
+    "Core finding now has n=80 with CIs (low-contrast 90% [76.9,96.0] stale rate; high-contrast 15% [7.1,29.1]) but is still ONE model (Qwen2.5-VL-3B), one toy scene family, one question-template family, one seed",
+    "Placement/ambiguity search (adversarial_search.py, batch_ambiguity_sweep.py) are coarse grids, not a gradient/evolutionary optimizer per TASK_LIST sec.5",
     "Literature audit covers 6/~25 seed entries (spot-verified via live fetch), full-text novelty audit NOT STARTED",
-    "No human visibility/semantic validity study run beyond 1 manual spot-check of the ambiguity_case.py decoy image",
-    "T_vision/T_projector internal activations not separately inspected (only final text output)"
+    "No human visibility/semantic validity study run beyond 1 manual spot-check of a single decoy image",
+    "T_vision/T_projector internal activations not separately inspected (only final text output)",
+    "4/80 batch rows were pure hallucinations (neither correct nor stale answer) -- not yet analyzed as a separate failure mode"
   ]
 }

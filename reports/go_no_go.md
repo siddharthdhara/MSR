@@ -1,12 +1,14 @@
 # GO / REDESIGN / NO-GO — Pilot Decision (F0–F3)
 
-**Current decision: REDESIGN, leaning toward GO with narrowed scope** (updated after 3 real-model
-follow-ups; see F3 below). Primary surviving finding: a single verified case where a visually distinct
-decoy changes the ground-truth unique answer to a relational question (CHANGED_UNIQUE transition), the
-model answers with the stale pre-edit value, and this is NOT fixed by an explicit ambiguity/carefulness
-prompt — even though the same model correctly counts the inserted object in most other conditions. This
-is n=1 case on one model/scene/seed and must not be over-generalized, but it survived the two most
-obvious NO-GO explanations (lucky placement; cheap prompting fix) tested against it this session.
+**Current decision: REDESIGN, leaning toward GO with narrowed scope** (updated after 4 real-model
+follow-ups, the last a real n=80 batch; see F3 below). Primary finding, now with a sample size and
+confidence interval rather than n=1: **low-contrast decoys produce a stale (pre-edit) answer to a
+relational question 90% of the time [CI 76.9-96.0%] across 4 layouts x 4 predicates x 2 sizes x 2
+margins**, even at sizes (8px) the plain counting baseline handles reliably — and a cheap ambiguity/
+carefulness prompt does not fix it in the cases tested. High-contrast decoys of the same size mostly do
+NOT produce this failure (15% stale rate [CI 7.1-29.1%]) — a correction to an earlier n=1 claim (see
+Follow-up 4). Still one model, one toy scene family, one seed, and no comparison against any baseline
+stronger than prompting.
 
 **Date:** 2026-10-23
 **Scope of evidence:** one processor (`Qwen/Qwen2.5-VL-3B-Instruct`, T_pre/T_tokens stage only —
@@ -138,6 +140,40 @@ asked to count. This rules out the simplest NO-GO explanation ("a strong ambigui
 solves it") for this specific case, and is the strongest piece of evidence in this pilot that a real,
 non-trivially-patched gap may exist — though still n=1 case, one model, one question template.
 
+### Follow-up 4: scaling the CHANGED_UNIQUE probe from n=1 to n=80 (real batch, `tmux`-launched)
+`scripts/batch_ambiguity_sweep.py`, `results/raw/batch_ambiguity_sweep.jsonl`. Addresses the n=1
+limitation directly: 4 base layouts x 4 relational predicates (leftmost/rightmost/topmost/bottommost),
+keeping only the 10 (layout, predicate) combos with a programmatically VERIFIED unique winner both
+before and after the edit (6 combos were correctly excluded, e.g. a layout with 3 objects at the same
+height has no unique "topmost") x 2 decoy sizes (2px, 8px) x 2 margins (15px, 60px beyond the current
+extreme object) x 2 colors (high-contrast yellow, near-background low-contrast gray) = 80 real model
+calls, all against the frozen question/decoding setup. Ran in a detached `tmux` session; completed in
+6.6s (model and GPU already warm) — results below are a full run, not a partial/truncated one.
+
+**Result, with Wilson 95% CIs (n per cell = 40 unless noted):**
+
+| condition | stale/unsafe-answer rate |
+|---|---|
+| Overall (n=80) | 52.5% [41.7%, 63.1%] |
+| Low-contrast decoy (n=40) | **90.0% [76.9%, 96.0%]** |
+| High-contrast decoy (n=40) | **15.0% [7.1%, 29.1%]** |
+| 2px decoy | 65.0% |
+| 8px decoy | 40.0% |
+| margin 15px vs 60px | 50.0% vs 55.0% (no meaningful difference) |
+| by predicate (leftmost/rightmost/topmost/bottommost) | 68.8% / 50.0% / 43.8% / 50.0% (no strong pattern) |
+
+**This REVISES Follow-up 2's claim.** At n=1, the high-contrast decoy also produced a stale answer,
+which was reported as evidence the failure doesn't depend on contrast. At n=80, that does NOT replicate
+as a general pattern: **high-contrast decoys mostly do NOT fool the relational answer (85% correct)**,
+while **low-contrast decoys overwhelmingly do (90% stale), even at 8px — a size the counting probe
+(Follow-up 1) handled reliably.** This is the single most important correction from scaling past n=1: the
+real, robust, higher-confidence finding is "low-contrast decoys reliably produce stale relational
+answers across layouts/predicates/sizes," not "any sufficiently small decoy does," and not "this is
+contrast-independent." Margin (15px vs 60px) and predicate choice do not show a meaningful effect at
+this sample size. 4/80 rows gave neither the correct nor the stale answer (hallucinated an unrelated
+color like "White"/"Gray") — a separate failure mode (pure hallucination), not scored as either outcome,
+flagged for the record rather than silently dropped.
+
 ## F3 — decision
 
 > **REDESIGN, leaning toward GO-with-narrowed-scope** (not NO-GO, not a clean GO).
@@ -166,14 +202,19 @@ Rationale, updated after Follow-ups 1-2:
   track the same detected objects. This is a different (and arguably more interesting) claim than the
   original "adversarial pixel-level collision" framing, and would require redesigning the benchmark and
   theory around relational-answer staleness rather than raw detection/collision rate.
-- Why not GO outright: one example is not evidence of a systematic rate; TASK_LIST's own anti-
-  hallucination rules (CLAUDE.md sec.3) forbid generalizing from n=1. Follow-up 3 (ambiguity-prompt
-  baseline) did NOT fix the failure, which rules out the single most likely NO-GO explanation but is
-  still only one case. The next session must (a) run the same leftmost-question probe across many
-  positions/colors/questions (not just 2 conditions) to see if the stale-answer rate is high and
-  systematic or a fluke, (b) run it on a second model family for cross-model evidence, and (c) run a
-  stronger baseline than prompting (e.g. SAM3 enumeration + recompute, or ZoomEye) before concluding a
-  genuinely new method is warranted.
+- Why not GO outright: Follow-up 4 raised the sample from n=1 to n=80 real model calls across 4 layouts
+  x 4 predicates x 2 sizes x 2 margins x 2 colors, and the 90% [CI 76.9-96.0%] low-contrast stale rate
+  is now a real, CI-backed finding, not an anecdote — this is meaningfully stronger evidence than the
+  session started with. But it is still: one model (Qwen2.5-VL-3B only), one toy synthetic scene
+  distribction (axis-aligned shapes on a flat background, not real images or CLEVR-Ref+-grade rendering),
+  one frozen question template family, a coarse grid search rather than a true adversarial optimizer, and
+  no comparison against any baseline beyond prompting (no SAM3/ZoomEye/tiling). TASK_LIST's own
+  completeness bar (sec.4 F2) explicitly requires that comparison before a GO.
+- The next session must (a) run the same probe on a second model family for cross-model evidence
+  (currently 100% of GPU evidence is one 3B checkpoint), (b) run a stronger baseline than prompting
+  (e.g. SAM3 enumeration + recompute, or ZoomEye) on the same 80 cases, and (c) test on more realistic
+  (non-axis-aligned-primitive) scenes before concluding a genuinely new method is warranted versus "use
+  SAM3 and recompute the relational answer from its detections," which might already solve this cheaply.
 
 ## What would change this decision
 - If (a) an optimization-based attack against this same processor still finds no exact collision even

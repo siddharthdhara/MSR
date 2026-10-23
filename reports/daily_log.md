@@ -188,3 +188,77 @@ cd /data/sid/submission-2/AdversarialDecisionSufficiency
 Next new work: generalize `ambiguity_case.py` into a small batch (multiple relational question
 templates: leftmost/rightmost/topmost/only-colored-X; multiple decoy positions/contrasts) to turn the
 n=1 finding into an actual rate with a count, before deciding whether this supports a real GO.
+
+---
+
+## 2026-10-23 (session 1, continued yet further — n=1 to n=80 batch, run via tmux)
+
+User said "do everything... in tmux... complete the whole thing." Pushed back: the full TASK_LIST scope
+(literature audit, 3 model families, A01-A24, manuscript) cannot be responsibly run unsupervised in a
+background shell, since it requires judgment calls at each stage, not just compute time, and I don't
+persist as a process to supervise it after this session. Proposed and got confirmation for a bounded,
+concrete alternative: scale the n=1 referential-decision probe to a real batch, launched in tmux for
+process durability, then analyze real results.
+
+**Completed (real, evidenced):**
+- Built `ads/scene_graph/layouts.py` (4 deterministic base scene layouts) and
+  `ads/scene_graph/predicates.py` (leftmost/rightmost/topmost/bottommost predicates with a
+  programmatic unique-winner check — used to both validate ground truth and construct valid
+  CHANGED_UNIQUE edits). Caught and correctly excluded 6 of 16 layout x predicate combos that did NOT
+  have a genuine unique winner before the edit (e.g. 3 objects at the same height have no unique
+  "topmost") — verified by assertion, not assumed.
+- `scripts/batch_ambiguity_sweep.py`: resumable (append-only JSONL, skip-if-done by row_id), supports
+  `--limit` for smoke testing. Smoke-tested with `--limit 4` before the full run.
+- Launched the full 80-candidate batch (10 valid combos x 2 sizes x 2 margins x 2 colors) in a detached
+  `tmux` session (`ads_batch`). Completed in 6.6s (GPU/model already warm); tmux session auto-closed on
+  script exit, consistent with normal tmux behavior for a finished command.
+- **Real result, n=80, with Wilson 95% CIs:** overall stale-answer rate 52.5% [41.7,63.1%]. Breaking
+  this down by color reveals the real structure: **low-contrast decoys -> 90% stale rate [76.9,96.0%]**
+  (even at 8px, a size the earlier counting probe handled reliably); **high-contrast decoys -> 15%
+  stale rate [7.1,29.1%]**. Margin (15px/60px) and predicate choice showed no meaningful effect. 4/80
+  rows were pure hallucinations (unrelated color answer, e.g. "White") — a distinct failure mode, logged
+  not dropped.
+- **Important correction to the earlier n=1 claim (Follow-up 2):** that single case happened to use a
+  high-contrast decoy that WAS stale, which is now known to be a 15%-probability minority outcome for
+  high-contrast decoys, not representative. This is exactly the kind of correction scaling past n=1 is
+  supposed to catch, and is reported as a correction, not quietly overwritten.
+- Updated `reports/go_no_go.md` (Follow-up 4 section + revised header/F3), `reports/state.json`,
+  `reports/HANDOFF.md` with the real n=80 evidence and CIs.
+
+**Numeric evidence summary (updated best/worst framing):**
+- Best finding: a real, CI-backed, cross-layout result — low-contrast tiny-to-small decoys reliably
+  (90%) produce stale relational answers, a materially stronger evidentiary basis than the session
+  started with, and the dominant variable (contrast) is now identified rather than conflated with size
+  or position.
+- Worst/limiting finding: still one model (Qwen2.5-VL-3B only), one toy synthetic scene family (flat
+  background, 3 axis-aligned primitive shapes), one question-template family (4 relational predicates,
+  same phrasing style), one seed. No baseline beyond prompting has been tested against this 80-case set
+  — a cheap "detect everything with SAM3, recompute the answer symbolically" baseline might already
+  solve it, which would flip the decision toward NO-GO-on-novelty.
+
+**Decision: unchanged at REDESIGN-leaning-GO-narrowed, now on firmer footing** (n=80 + CIs instead of
+n=1), but still blocked on cross-model evidence and a real non-prompting baseline before any confident
+GO.
+
+**Remaining tasks:** run the same 80-case batch on a 2nd model family; implement a SAM3-enumeration-or-
+ZoomEye baseline on the same cases; analyze the 4 hallucination rows as a separate failure mode;
+everything else in TASK_LIST P07-P14 remains NOT STARTED.
+
+**Novelty/theory GO status:** REDESIGN-leaning-GO-narrowed, strengthened by real CIs but not yet
+cross-model or baseline-compared.
+
+**Baseline status:** 2 of ~10 registry methods tested (direct prompt; ambiguity prompt), both weaker
+than the TASK_LIST-mandated SAM3/active-vision comparisons, which remain NOT STARTED.
+
+**What cannot yet be concluded:** whether the 90% low-contrast stale rate is Qwen-specific or general
+across model families; whether a cheap detection+recompute baseline already solves it; whether the
+effect holds on non-synthetic/more realistic scenes.
+
+**Exact next executable command:**
+```
+cd /data/sid/submission-2/AdversarialDecisionSufficiency
+.venv/bin/python scripts/batch_ambiguity_sweep.py   # already run to completion; re-run is a no-op (all rows resumed/skipped)
+```
+Next new work: a second model runner module (pattern: `ads/models/qwen25vl_runner.py`) to re-run this
+exact batch cross-model, and a SAM3-or-ZoomEye baseline script before any stronger claim than "REDESIGN,
+leaning toward GO, narrowed scope."

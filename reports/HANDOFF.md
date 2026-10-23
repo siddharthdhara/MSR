@@ -76,19 +76,44 @@ Steps 2-4 below are now complete with real results:
 - `reports/go_no_go.md` rewritten: decision is now **REDESIGN, leaning toward GO with narrowed scope**
   (not a clean GO — see its F3 section for exact conditions to firm this up).
 
-## Precise next step
-1. Promote the inline ambiguity-prompt test (currently a one-off `python -c` snippet, not committed as
-   a standalone script) into a proper `scripts/ambiguity_prompt_baseline.py` with `--config/--seed/
-   --output` CLI args, for reproducibility (CLAUDE.md sec.6 standard — still not met by any script in
-   this repo; `run_baseline.py`, `adversarial_search.py`, `ambiguity_case.py` are all hardcoded too).
-2. Generalize `ambiguity_case.py` from n=1 to a real sample: multiple relational question templates
-   (leftmost/rightmost/topmost/"only X-colored object"), multiple decoy positions/contrasts/sizes,
-   multiple base scene layouts (currently only seed=0's fixed 3-object layout). Target at least 20-30
-   cases to get a meaningful stale-answer rate with an approximate CI, not just n=1.
-3. Run the SAME probe on a second model family (e.g. LLaVA-OneVision or InternVL3, per TASK_LIST sec.7)
-   for cross-model evidence — currently 100% of GPU evidence is from one 3B Qwen2.5-VL checkpoint.
-4. Only after (2)-(3): decide whether to formally flip `reports/state.json` decision field to a clean
-   `GO` (if the rate is high/systematic and cross-model) or back to `NO-GO`/pure `REDESIGN` (if it turns
-   out to be specific to this one question template or model).
+## Update (session 1, continued yet further): n=1 -> n=80 batch DONE (real, CI-backed)
+Step 2 below is now complete: `scripts/batch_ambiguity_sweep.py` ran 80 real model calls (4 layouts x
+4 predicates, filtered to 10 combos with a VERIFIED unique pre/post-edit winner, x 2 sizes x 2 margins x
+2 colors) in a detached `tmux` session (`ads_batch`, completed in 6.6s, session auto-closed on exit —
+log at the time of this session was captured to the scratchpad, not preserved long-term; the durable
+record is `results/raw/batch_ambiguity_sweep.jsonl`, resumable/idempotent by `row_id`).
 
-No command exists yet for steps 1-4 — they are the next implementation task, not yet runnable.
+**Key correction to the earlier n=1 finding:** at n=80, contrast is the dominant variable, not
+"any small decoy." Low-contrast decoy stale-answer rate: 90% [Wilson 95% CI 76.9-96.0%]. High-contrast:
+15% [CI 7.1-29.1%]. The original n=1 case (Follow-up 2) happened to use a high-contrast decoy that WAS
+stale — now known to be in the minority (15%) of high-contrast cases, not representative. Margin
+(15px/60px) and predicate choice (leftmost/rightmost/topmost/bottommost) show no meaningful effect.
+4/80 rows were pure hallucinations (answered an unrelated color, e.g. "White"/"Gray") — a distinct
+failure mode, logged but not yet separately analyzed.
+
+Full breakdown in `reports/go_no_go.md` Follow-up 4. Decision remains REDESIGN-leaning-GO-narrowed, now
+on firmer (CI-backed, n=80, 4-layout) footing but still single-model/single-scene-family/single-seed.
+
+## Precise next step
+1. Promote the inline ambiguity-prompt test (`ambiguity_prompt_baseline.json`'s generating code is a
+   one-off `python -c` snippet, not committed as a standalone script) into a proper
+   `scripts/ambiguity_prompt_baseline.py` with `--config/--seed/--output` CLI args — still the one gap
+   in CLAUDE.md sec.6 CLI-standard compliance (`batch_ambiguity_sweep.py` DOES have `--limit` and is
+   resumable; the others remain hardcoded).
+2. DONE — see above.
+3. Run the SAME 80-case batch on a second model family (e.g. LLaVA-OneVision or InternVL3, per
+   TASK_LIST sec.7) for cross-model evidence — currently 100% of GPU evidence is from one 3B Qwen2.5-VL
+   checkpoint. `scripts/batch_ambiguity_sweep.py`'s model loading is centralized in
+   `ads/models/qwen25vl_runner.py`; a second model needs its own runner module following that pattern
+   (chat template and image-token handling differ across families — do not assume drop-in compatibility).
+4. Implement a real baseline beyond prompting: SAM3 enumeration (detect all objects, recompute the
+   relational predicate from detections) or ZoomEye, on the same 80 cases, before concluding a new
+   method is warranted. This is the biggest remaining gap for a confident GO — a trivial "detect
+   everything, then recompute the answer symbolically" baseline might already fix the 90% low-contrast
+   failure rate, which would flip this toward NO-GO-on-novelty (TASK_LIST sec.4 F2).
+5. Only after (3)-(4): decide whether to formally flip `reports/state.json` decision field to a clean
+   `GO` (if the rate is high/systematic, cross-model, AND survives a real baseline comparison) or back to
+   `NO-GO`/pure `REDESIGN` (if a cheap detection+recompute baseline already solves it, or the effect is
+   Qwen-specific).
+
+No command exists yet for steps 1, 3, 4 — they are the next implementation tasks, not yet runnable.
