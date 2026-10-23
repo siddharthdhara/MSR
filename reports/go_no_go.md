@@ -9,12 +9,14 @@ of the time on LLaVA-OneVision-0.5B [CI 91.2-100%]** across 4 layouts x 4 predic
 margins — including at 8px, a size the plain counting baseline handles reliably. High-contrast decoys
 of the same size produce the failure less often but non-trivially (15% on Qwen, **52.5% on LLaVA-OV**
 [CI 37.5-67.1%]) — i.e. the effect is real and *stronger*, not weaker, on the smaller/weaker model.
-Neither a cheap ambiguity/carefulness prompt NOR an enumerate-then-symbolically-recompute baseline
-(a VLM-only approximation of "detect everything with SAM3, then recompute") fixes this: the
-enumerate+recompute baseline gets the correct answer only 12.5% of the time [CI 6.9-21.5%] on the same
-80 cases, failing outright on 100% of low-contrast cases. Still one toy scene family, one seed, 2 of
-the required >=3 model families, and no comparison against a REAL dedicated detector (SAM3 itself is
-gated and was not run — see Follow-up 6 for why).
+Neither a cheap ambiguity/carefulness prompt, NOR an enumerate-then-symbolically-recompute VLM-only
+baseline (12.5% correct [CI 6.9-21.5%]), NOR a REAL open-vocabulary detector (Florence-2-large-ft,
+0/80 correct [CI 0.0-4.6%], never once detecting the decoy across the full sweep) fixes this. Still one
+toy scene family, one seed, 2 of the required >=3 model families. SAM3 access has been requested by the
+user through HF's proper gated-access flow and is pending approval — that remains the one comparison
+that could still meaningfully change this picture (Florence-2's natural-photo training distribution is
+a poor match for this synthetic scene domain, so its failure is suggestive but not definitive — see
+Follow-up 7's caveat).
 
 **Date:** 2026-10-23
 **Scope of evidence:** one processor (`Qwen/Qwen2.5-VL-3B-Instruct`, T_pre/T_tokens stage only —
@@ -234,6 +236,43 @@ a full GO). But the single weakest-link assumption in the original REDESIGN rati
 asking the model to enumerate and recompute trivially fixes this" — was tested directly and did not
 hold up.
 
+### Follow-up 7: a REAL open-vocabulary detector baseline (Florence-2-large-ft), not a VLM approximation
+`ads/models/florence2_detector.py`, `scripts/florence2_detect_recompute_baseline.py`,
+`results/raw/florence2_detect_recompute_baseline.jsonl`. SAM3 (`facebook/sam3`) remains gated — the
+user has now submitted the gated-access request through HF's own flow and asked to wait for approval
+before using it (the correct, verifiable path; see HANDOFF.md). In the meantime, `microsoft/Florence-2`
+(MIT license, open-vocabulary detection/grounding, a real trained vision model, NOT a VLM asked to
+enumerate in free text) was used as an available real-detector baseline. Note: the original
+`microsoft/Florence-2-large` checkpoint's custom remote code had multiple undocumented incompatibilities
+with the installed `transformers` 5.16.1 (missing `forced_bos_token_id`/`_supports_sdpa` attributes, and
+beyond that, MISSING embed_tokens/lm_head weights at load — a deeper problem, not just an attribute
+rename); rather than keep patching third-party remote code blind, switched to
+`florence-community/Florence-2-large-ft`, which is natively integrated into `transformers` 5.16.1 itself
+(`Florence2ForConditionalGeneration`, no `trust_remote_code`, no patching, clean weight load).
+
+**Sanity check (not part of the 80-case scoring):** on the clean, no-decoy base scene, Florence-2
+correctly detects **3 of 3** ground-truth objects via `<CAPTION_TO_PHRASE_GROUNDING>` with a generic
+"colored shapes" prompt. This establishes it as a working detector on this scene domain before using it
+as a baseline.
+
+**Result on the identical 80 CHANGED_UNIQUE cases: 0/80 correct [Wilson 95% CI 0.0-4.6%].** Florence-2
+detected **exactly 3 boxes — always the 3 original objects, never the decoy — in all 80 cases**,
+including every 8px/high-contrast case (the condition where the Qwen direct-prompt baseline's counting
+succeeded reliably). This is a cleaner, stronger-evidence version of Follow-up 6's finding: a REAL
+open-vocabulary detector, not a VLM-enumeration proxy, also fails to find the decoy across the entire
+sweep, and — notably — performs WORSE than the VLM-enumeration approximation (0% vs 12.5% correct).
+
+**Important caveat, stated plainly:** this is likely in part a domain-mismatch artifact, not necessarily
+evidence that detectors in general cannot find small/low-contrast decoys. Florence-2 is trained on
+natural photographs; this toy scene domain (flat-color primitive shapes on a flat background) is far
+from its training distribution, and `<CAPTION_TO_PHRASE_GROUNDING>` with a generic caption may cap out
+at a small fixed number of "most salient" regions regardless of decoy visibility, rather than genuinely
+failing to perceive the decoy the way a VLM might. This result should NOT be read as "no detector could
+find this decoy" — only as "this specific available, real, ungated detector did not, on this specific
+task formulation." The SAM3 comparison (pending user's gated-access approval) is the one that would
+actually settle whether a stronger/more relevant detector changes this picture, and remains the
+load-bearing open question.
+
 ## F3 — decision
 
 > **REDESIGN, leaning toward GO-with-narrowed-scope** (not NO-GO, not a clean GO).
@@ -262,20 +301,21 @@ Rationale, updated after Follow-ups 1-2:
   track the same detected objects. This is a different (and arguably more interesting) claim than the
   original "adversarial pixel-level collision" framing, and would require redesigning the benchmark and
   theory around relational-answer staleness rather than raw detection/collision rate.
-- Why not GO outright, even now: Follow-ups 4-6 closed the three biggest gaps from the previous
-  version of this document (sample size, cross-model evidence, a non-prompting baseline) and the
-  finding survived all three — a materially stronger position. What remains open: (a) only 2 of the
-  TASK_LIST sec.7-mandated >=3 model families tested, both relatively small (3B, 0.5B) — no evidence yet
-  on a larger/stronger model or a third distinct architecture family; (b) the "baseline beyond prompting"
-  tested is a VLM-enumeration approximation, not the real SAM3 instance-segmentation model the registry
-  specifies — SAM3 itself might perform meaningfully better than the VLM's own enumeration and has NOT
-  been ruled out; (c) still one toy synthetic scene family (axis-aligned primitives on a flat
-  background), one frozen relational-question template style, and a coarse grid rather than a true
-  adversarial/gradient optimizer per TASK_LIST sec.5.
-- The next session must (a) test a 3rd, ideally larger/stronger model family, (b) get real SAM3 access
-  (requires the user to accept HF's gated terms, or find an ungated alternative detector) to test the
-  actual registry-specified baseline, and (c) move beyond the toy primitive-shape scene generator toward
-  something closer to CLEVR-Ref+ or real images before any claim extends past this synthetic setting.
+- Why not GO outright, even now: Follow-ups 4-7 closed four gaps from earlier versions of this document
+  (sample size, cross-model evidence, a VLM-based non-prompting baseline, AND a real non-VLM detector
+  baseline) and the finding survived all four — a materially stronger position than the session started
+  with. What remains open: (a) only 2 of the TASK_LIST sec.7-mandated >=3 model families tested, both
+  relatively small (3B, 0.5B); (b) the real detector tested (Florence-2) is domain-mismatched (natural-
+  photo training vs. this toy synthetic scene distribution), so its 0/80 result, while real, is
+  suggestive rather than definitive — SAM3 (pending the user's gated-access approval) is specifically
+  trained for broader concept-level segmentation and might behave differently; (c) still one toy
+  synthetic scene family (axis-aligned primitives on a flat background), one frozen relational-question
+  template style, and a coarse grid rather than a true adversarial/gradient optimizer per TASK_LIST
+  sec.5.
+- The next session must (a) test a 3rd, ideally larger/stronger model family, (b) re-run the detector
+  baseline with SAM3 once gated access is approved (request submitted, pending), and (c) move beyond the
+  toy primitive-shape scene generator toward something closer to CLEVR-Ref+ or real images, partly to
+  also give Florence-2/SAM3 a more in-domain test, before any claim extends past this synthetic setting.
 
 ## What would change this decision
 - If (a) an optimization-based attack against this same processor still finds no exact collision even

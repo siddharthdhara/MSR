@@ -8,3 +8,9 @@ datasets/media/
 *.safetensors
 *.bin
 .cache/
+# Never commit credentials. reports/creds.txt appeared unexplained mid-session
+# (2026-10-23) -- deliberately never read/used; see reports/HANDOFF.md.
+creds.txt
+**/creds.txt
+.env
+*.env
