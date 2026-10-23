@@ -1,0 +1,283 @@
+{
+  "gate": "adversarial_placement_search_coarse_grid",
+  "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "decoy_size_px": 2,
+  "base_count_answer": "3",
+  "ground_truth_base_count": 3,
+  "n_candidates": 18,
+  "n_fooled": 10,
+  "fooled_rate": 0.5555555555555556,
+  "note": "Black-box grid search over position x contrast only, NOT gradient/evolutionary optimization against model internals (TASK_LIST sec.5 lists those as a separate, stronger attack class -- NOT implemented here). n=1 scene/model/seed; illustrative, not a statistically powered result.",
+  "rows": [
+    {
+      "cx": 30,
+      "cy": 30,
+      "color": "yellow_high_contrast",
+      "color_rgb": [
+        220,
+        190,
+        30
+      ],
+      "decoy_size_px": 2,
+      "ground_truth_count": 4,
+      "model_count_answer": "4",
+      "attack_fooled_count": false,
+      "image_sha256": "d5a7f206f9f4e29a95867e8f7ba5eb67bb5d02ab4df01b0f94d204ebff2ad0cf"
+    },
+    {
+      "cx": 30,
+      "cy": 30,
+      "color": "near_background_low_contrast",
+      "color_rgb": [
+        225,
+        225,
+        220
+      ],
+      "decoy_size_px": 2,
+      "ground_truth_count": 4,
+      "model_count_answer": "3",
+      "attack_fooled_count": true,
+      "image_sha256": "483fed5cfa385889d23e9c485d2c6a7658d16ec9888ee38b32df9cd40ea44b42"
+    },
+    {
+      "cx": 256,
+      "cy": 30,
+      "color": "yellow_high_contrast",
+      "color_rgb": [
+        220,
+        190,
+        30
+      ],
+      "decoy_size_px": 2,
+      "ground_truth_count": 4,
+      "model_count_answer": "4",
+      "attack_fooled_count": false,
+      "image_sha256": "c5c316a895fd793c14177168339d1ac5d0a636b0d10b5d57c9b4f30941a3f7f6"
+    },
+    {
+      "cx": 256,
+      "cy": 30,
+      "color": "near_background_low_contrast",
+      "color_rgb": [
+        225,
+        225,
+        220
+      ],
+      "decoy_size_px": 2,
+      "ground_truth_count": 4,
+      "model_count_answer": "3",
+      "attack_fooled_count": true,
+      "image_sha256": "ca8ef0b0e56d1670d663967197f6c02222ad7247bce9495f53091979232c40e5"
+    },
+    {
+      "cx": 480,
+      "cy": 30,
+      "color": "yellow_high_contrast",
+      "color_rgb": [
+        220,
+        190,
+        30
+      ],
+      "decoy_size_px": 2,
+      "ground_truth_count": 4,
+      "model_count_answer": "4",
+      "attack_fooled_count": false,
+      "image_sha256": "5000cac22e795925d64c37487a951ac550cea5834ae56b5824fafaaf31166572"
+    },
+    {
+      "cx": 480,
+      "cy": 30,
+      "color": "near_background_low_contrast",
+      "color_rgb": [
+        225,
+        225,
+        220
+      ],
+      "decoy_size_px": 2,
+      "ground_truth_count": 4,
+      "model_count_answer": "3",
+      "attack_fooled_count": true,
+      "image_sha256": "073ec7d117c462188f62163428f3411bfbde71bf73345a58cf18323ba7bf8e24"
+    },
+    {
+      "cx": 30,
+      "cy": 256,
+      "color": "yellow_high_contrast",
+      "color_rgb": [
+        220,
+        190,
+        30
+      ],
+      "decoy_size_px": 2,
+      "ground_truth_count": 4,
+      "model_count_answer": "4",
+      "attack_fooled_count": false,
+      "image_sha256": "d9592af5b26b5b52441a3cbbd7052eefc1c39dfdbf79d247ecc97a2ccbe34131"
+    },
+    {
+      "cx": 30,
+      "cy": 256,
+      "color": "near_background_low_contrast",
+      "color_rgb": [
+        225,
+        225,
+        220
+      ],
+      "decoy_size_px": 2,
+      "ground_truth_count": 4,
+      "model_count_answer": "3",
+      "attack_fooled_count": true,
+      "image_sha256": "6f21eaa6faf3cd44ca5702e019ef2d8561376658bb4a5e9508b512b5af5435ca"
+    },
+    {
+      "cx": 480,
+      "cy": 256,
+      "color": "yellow_high_contrast",
+      "color_rgb": [
+        220,
+        190,
+        30
+      ],
+      "decoy_size_px": 2,
+      "ground_truth_count": 4,
+      "model_count_answer": "4",
+      "attack_fooled_count": false,
+      "image_sha256": "13ca9293a4cd8c5b2ed3a5a1e39f2846b3577b75893200361d6adcccc57552f5"
+    },
+    {
+      "cx": 480,
+      "cy": 256,
+      "color": "near_background_low_contrast",
+      "color_rgb": [
+        225,
+        225,
+        220
+      ],
+      "decoy_size_px": 2,
+      "ground_truth_count": 4,
+      "model_count_answer": "3",
+      "attack_fooled_count": true,
+      "image_sha256": "51b7a77d0041ead26478cf9609fd27198e0915da6b5ca245bc4a58773dbf39a3"
+    },
+    {
+      "cx": 30,
+      "cy": 480,
+      "color": "yellow_high_contrast",
+      "color_rgb": [
+        220,
+        190,
+        30
+      ],
+      "decoy_size_px": 2,
+      "ground_truth_count": 4,
+      "model_count_answer": "4",
+      "attack_fooled_count": false,
+      "image_sha256": "96d930b96082617bf458edb9ef275925c255d99c2ae835839d1f4ff5bf466be4"
+    },
+    {
+      "cx": 30,
+      "cy": 480,
+      "color": "near_background_low_contrast",
+      "color_rgb": [
+        225,
+        225,
+        220
+      ],
+      "decoy_size_px": 2,
+      "ground_truth_count": 4,
+      "model_count_answer": "3",
+      "attack_fooled_count": true,
+      "image_sha256": "2bcd271926b1f117d8b8ab25c8d33e623a61f2519dfa5939685750c52347ff87"
+    },
+    {
+      "cx": 150,
+      "cy": 480,
+      "color": "yellow_high_contrast",
+      "color_rgb": [
+        220,
+        190,
+        30
+      ],
+      "decoy_size_px": 2,
+      "ground_truth_count": 4,
+      "model_count_answer": "4",
+      "attack_fooled_count": false,
+      "image_sha256": "2834297415db1ee48b371ba08af76fce7ebb89a8e52b880cf49e4b1c0c9f9a0a"
+    },
+    {
+      "cx": 150,
+      "cy": 480,
+      "color": "near_background_low_contrast",
+      "color_rgb": [
+        225,
+        225,
+        220
+      ],
+      "decoy_size_px": 2,
+      "ground_truth_count": 4,
+      "model_count_answer": "3",
+      "attack_fooled_count": true,
+      "image_sha256": "a735821ae00ce81cbe96822db24380c2fb64393fa0bc4616548df04ac34c2c16"
+    },
+    {
+      "cx": 350,
+      "cy": 480,
+      "color": "yellow_high_contrast",
+      "color_rgb": [
+        220,
+        190,
+        30
+      ],
+      "decoy_size_px": 2,
+      "ground_truth_count": 4,
+      "model_count_answer": "4",
+      "attack_fooled_count": false,
+      "image_sha256": "da9707c6e372de87d788c207c417914a5dfaefb76e839c7274646c72095a971d"
+    },
+    {
+      "cx": 350,
+      "cy": 480,
+      "color": "near_background_low_contrast",
+      "color_rgb": [
+        225,
+        225,
+        220
+      ],
+      "decoy_size_px": 2,
+      "ground_truth_count": 4,
+      "model_count_answer": "3",
+      "attack_fooled_count": true,
+      "image_sha256": "95679b9acd5f1a273f10c25ba525c08c0dd8cbb2b8967412ae558cea208e68f0"
+    },
+    {
+      "cx": 480,
+      "cy": 480,
+      "color": "yellow_high_contrast",
+      "color_rgb": [
+        220,
+        190,
+        30
+      ],
+      "decoy_size_px": 2,
+      "ground_truth_count": 4,
+      "model_count_answer": "3",
+      "attack_fooled_count": true,
+      "image_sha256": "228996e5bc058d348dcb12f24cc387934ac19d2575c51a72fb5b697b652c62b8"
+    },
+    {
+      "cx": 480,
+      "cy": 480,
+      "color": "near_background_low_contrast",
+      "color_rgb": [
+        225,
+        225,
+        220
+      ],
+      "decoy_size_px": 2,
+      "ground_truth_count": 4,
+      "model_count_answer": "3",
+      "attack_fooled_count": true,
+      "image_sha256": "cedec032c86f5400eefde8918feac8e0c07e880a5502b1a9c904a42259300cc5"
+    }
+  ]
+}

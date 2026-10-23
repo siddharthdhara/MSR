@@ -62,18 +62,33 @@ Dependency note: had to upgrade `pyOpenSSL` inside `.venv` (not system-wide) to 
 triggered by `--system-site-packages` picking up a newer `cryptography` than the system `pyOpenSSL`
 supports. If recreating the venv, run `.venv/bin/pip install -U pyopenssl` after the initial install.
 
+## Update (session 1, continued further): adversarial search + referential-decision case DONE
+Steps 2-4 below are now complete with real results:
+- `scripts/adversarial_search.py` (18-candidate grid: 9 positions x 2 contrasts) ->
+  `results/raw/adversarial_placement_search.json`. Finding: contrast (not position) drives the
+  counting-miss; high-contrast 2px decoys are mostly counted correctly (8/9), low-contrast ones never are (0/9).
+- `scripts/ambiguity_case.py` -> `results/raw/ambiguity_case.json`. Finding: a verified CHANGED_UNIQUE
+  case (decoy becomes new ground-truth leftmost object) produces a STALE "Red" answer in both contrast
+  conditions, including the high-contrast one the model otherwise counts correctly.
+- Inline ambiguity-prompt baseline (not yet its own script file — see "still to do" below) ->
+  `results/raw/ambiguity_prompt_baseline.json`. Finding: explicit "look carefully" prompting does NOT
+  fix the stale-answer failure.
+- `reports/go_no_go.md` rewritten: decision is now **REDESIGN, leaning toward GO with narrowed scope**
+  (not a clean GO — see its F3 section for exact conditions to firm this up).
+
 ## Precise next step
-1. Refactor `scripts/run_baseline.py` to accept `--config/--seed/--output/--resume` (currently hardcoded).
-2. Implement an adversarial (not arbitrary) decoy-placement search: small grid or CMA-ES over
-   `(cx, cy, size<=4px, color)`, objective = does the model's count/enumerate answer still reflect
-   N+1 objects. This tests whether the 1-4px floor generalizes beyond one arbitrary placement
-   (bottom-right corner, far from existing objects) or is a placement-lucky artifact.
-3. Construct at least one genuine ADS-VLM decision case (not just counting): an edit that changes the
-   *unique answer* to a referential question (e.g. "what color is the leftmost object" before/after
-   inserting a decoy that becomes the new leftmost object) — this is the actual safety-relevant quantity,
-   distinct from object-counting.
-4. Add a second cheap baseline (explicit ambiguity-aware prompt: "Look carefully for small or partially
-   hidden objects before answering") on the same pairs, to test TASK_LIST F2's requirement that a new
-   method must beat the best *simple* baseline, not just the naive direct prompt.
+1. Promote the inline ambiguity-prompt test (currently a one-off `python -c` snippet, not committed as
+   a standalone script) into a proper `scripts/ambiguity_prompt_baseline.py` with `--config/--seed/
+   --output` CLI args, for reproducibility (CLAUDE.md sec.6 standard — still not met by any script in
+   this repo; `run_baseline.py`, `adversarial_search.py`, `ambiguity_case.py` are all hardcoded too).
+2. Generalize `ambiguity_case.py` from n=1 to a real sample: multiple relational question templates
+   (leftmost/rightmost/topmost/"only X-colored object"), multiple decoy positions/contrasts/sizes,
+   multiple base scene layouts (currently only seed=0's fixed 3-object layout). Target at least 20-30
+   cases to get a meaningful stale-answer rate with an approximate CI, not just n=1.
+3. Run the SAME probe on a second model family (e.g. LLaVA-OneVision or InternVL3, per TASK_LIST sec.7)
+   for cross-model evidence — currently 100% of GPU evidence is from one 3B Qwen2.5-VL checkpoint.
+4. Only after (2)-(3): decide whether to formally flip `reports/state.json` decision field to a clean
+   `GO` (if the rate is high/systematic and cross-model) or back to `NO-GO`/pure `REDESIGN` (if it turns
+   out to be specific to this one question template or model).
 
 No command exists yet for steps 1-4 — they are the next implementation task, not yet runnable.

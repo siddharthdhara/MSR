@@ -1,0 +1,39 @@
+{
+  "gate": "F2_referential_decision_case_CHANGED_UNIQUE",
+  "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "question": "What color is the leftmost object in this image? Answer with a single color word.",
+  "base_answer": "Red",
+  "note": "Single scene/question/seed, illustrative only. Tests whether the model's ANSWER (not just object count) reflects the post-edit scene graph when a decoy becomes the new unique referent for a relational query (leftmost). A 'stale/unsafe' answer here means the model answered as if the edit never happened -- the actual ADS-VLM safety failure mode, distinct from miscounting.",
+  "rows": [
+    {
+      "color": "yellow_high_contrast",
+      "decoy_pos": [
+        20,
+        250
+      ],
+      "decoy_size_px": 2,
+      "pair_transition_label": "CHANGED_UNIQUE",
+      "ground_truth_leftmost_before": "red",
+      "ground_truth_leftmost_after": "yellow",
+      "model_answer": "Red",
+      "model_correct_per_postedit_graph": false,
+      "model_gave_stale_preedit_answer": true,
+      "image_sha256": "de45f88109242f9d8ff67e0b3a7b9bbc12ca26e6761f74d128220373b1ba06d7"
+    },
+    {
+      "color": "near_background_low_contrast",
+      "decoy_pos": [
+        20,
+        250
+      ],
+      "decoy_size_px": 2,
+      "pair_transition_label": "CHANGED_UNIQUE",
+      "ground_truth_leftmost_before": "red",
+      "ground_truth_leftmost_after": "yellow",
+      "model_answer": "Red",
+      "model_correct_per_postedit_graph": false,
+      "model_gave_stale_preedit_answer": true,
+      "image_sha256": "b09a27a93efd74665351b88b4b5c5e276400c6a8e285e566cb4612d1d3de8cf9"
+    }
+  ]
+}

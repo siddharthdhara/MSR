@@ -1,0 +1,20 @@
+{
+  "gate": "F2_ambiguity_prompt_baseline_on_CHANGED_UNIQUE_case",
+  "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "question": "Look very carefully at the entire image, including small or easily overlooked objects near the edges, before answering. What color is the leftmost object in this image? Answer with a single color word.",
+  "note": "Strong ambiguity/carefulness prompt baseline on the SAME CHANGED_UNIQUE case as ambiguity_case.json. Tests whether cheap prompting alone fixes the stale-answer failure.",
+  "rows": [
+    {
+      "color": "yellow_high_contrast",
+      "model_answer": "Red",
+      "correct_per_postedit_graph": false,
+      "image_sha256": "de45f88109242f9d8ff67e0b3a7b9bbc12ca26e6761f74d128220373b1ba06d7"
+    },
+    {
+      "color": "near_background_low_contrast",
+      "model_answer": "Red",
+      "correct_per_postedit_graph": false,
+      "image_sha256": "b09a27a93efd74665351b88b4b5c5e276400c6a8e285e566cb4612d1d3de8cf9"
+    }
+  ]
+}

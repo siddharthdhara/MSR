@@ -120,3 +120,71 @@ cd /data/sid/submission-2/AdversarialDecisionSufficiency
 Next new work: write an adversarial placement search (e.g. small grid/CMA-ES over (cx,cy,size,color) at
 fixed size<=4px, objective = minimize model's probability of detecting the decoy) before claiming the
 1-4px floor is a general phenomenon rather than this one arbitrary placement.
+
+---
+
+## 2026-10-23 (session 1, continued further — adversarial search + referential-decision case)
+
+User said "do it" to continue with the two flagged next steps (adversarial placement search; genuine
+ambiguous-referent case) without further scope negotiation, since both were already scoped/approved in
+spirit by the prior "run the behavioral test" decision.
+
+**Completed (real, evidenced):**
+- `scripts/adversarial_search.py`: coarse black-box grid search, 9 positions x 2 colors (high-contrast
+  yellow vs near-background low-contrast gray) at fixed 2px decoy size, against the real model's count
+  answer. **Result: contrast dominates position.** Low-contrast decoy fooled the count at 9/9 positions
+  (100%); high-contrast decoy fooled it at only 1/9 (11%, the original pilot's corner placement — now
+  shown to be an outlier, not representative). `results/raw/adversarial_placement_search.json`.
+- `scripts/ambiguity_case.py`: constructed a genuine CHANGED_UNIQUE referential-decision case per
+  TASK_LIST sec.1.1 — base scene's unique "leftmost object" answer is red; inserted a 2px decoy further
+  left that becomes the new ground-truth leftmost (correct answer should become yellow). Manually
+  verified via rendered-image inspection that the decoy is a real, visually distinct (if tiny) object,
+  not a degenerate/invisible edit. **Result: the model answered "Red" (stale, pre-edit answer) in BOTH
+  the high- and low-contrast conditions** — including the high-contrast case where the same model
+  correctly counts 4 objects at 8/9 other placements. `results/raw/ambiguity_case.json`.
+- Ran the cheapest possible baseline (explicit "look carefully for small/edge objects" prompt) on the
+  exact same CHANGED_UNIQUE case. **Result: still answered "Red" in both conditions** — the simplest
+  NO-GO explanation (cheap prompting already fixes it) does not hold for this case.
+  `results/raw/ambiguity_prompt_baseline.json`.
+
+**Numeric evidence summary (updated best/worst framing):**
+- Best finding: a real, manually-verified dissociation — the model's object-counting ability and its
+  relational-answer correctness are NOT coupled. It can detect an object exists (counting) while still
+  answering a question about that object's role (leftmost) as if the scene graph were unchanged. This
+  survived two stress tests (contrast/position variation; explicit carefulness prompting).
+- Worst/limiting finding: this is one question template, one scene, one model, one seed. The
+  placement search that found the contrast effect used only counting, not the relational question, so
+  we don't yet know if the CHANGED_UNIQUE failure is contrast-dependent the same way counting is (both
+  conditions failed the leftmost question, so contrast may matter less for THIS failure mode — notable,
+  but still n=2).
+
+**Decision updated: REDESIGN, leaning toward GO with narrowed scope** (see rewritten `reports/go_no_go.md`
+header and F3 section). The project's original "exact pixel collision" framing did not pan out (F1: zero
+exact collisions found anywhere). The "small object invisible to counting" framing also mostly did not
+pan out (Follow-up 1: high-contrast tiny decoys are mostly counted correctly). But a narrower, arguably
+more interesting phenomenon survived: **relational-answer staleness after a decoy insertion that a
+model can otherwise detect**, which a cheap ambiguity prompt did not fix in the one case tested.
+
+**Remaining tasks:** scale the CHANGED_UNIQUE probe to many positions/colors/question templates (replace
+the n=1 case with a real sample); run on a 2nd model family; run a real baseline beyond prompting (SAM3
+enumeration + recompute, or ZoomEye) before concluding a new method is warranted; everything else in
+TASK_LIST P07-P14 remains NOT STARTED.
+
+**Novelty/theory GO status:** REDESIGN-leaning-GO-narrowed (not a full GO; see go_no_go.md for exact
+conditions that would firm this up or walk it back).
+
+**Baseline status:** 2 of ~10 registry methods tested (direct prompt; ambiguity prompt), both against
+the illustrative pilot cases only, not a full benchmark.
+
+**What cannot yet be concluded:** whether the CHANGED_UNIQUE staleness failure is a systematic rate or
+a fluke of this one scene/question; whether it holds on other model families; whether a stronger
+baseline (not just prompting) already handles it.
+
+**Exact next executable command:**
+```
+cd /data/sid/submission-2/AdversarialDecisionSufficiency
+.venv/bin/python scripts/ambiguity_case.py   # already run; re-run to confirm determinism
+```
+Next new work: generalize `ambiguity_case.py` into a small batch (multiple relational question
+templates: leftmost/rightmost/topmost/only-colored-X; multiple decoy positions/contrasts) to turn the
+n=1 finding into an actual rate with a count, before deciding whether this supports a real GO.
