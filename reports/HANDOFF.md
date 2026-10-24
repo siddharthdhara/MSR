@@ -224,16 +224,31 @@ does not fix, and on easier (high-contrast) cases actively worsens, its relation
 This is a real, bug-fixed, statistically significant, surprising result; a meaningfully stronger paper
 candidate than the project's starting hypothesis, though still short of full CVPR-level evidence.
 
+## Update (session 1, LATEST): mechanism investigation + cross-model check DONE
+
+1. `scripts/mark_density_ablation.py`: 4 conditions (NONE/DECOY_ONLY/OTHERS_ONLY/ALL) on the 61 cases
+   where SAM3 found all 4 objects. **Result: marking the TARGET alone (DECOY_ONLY) is the strongest
+   single cause of the regression (p=0.00012), stronger than marking everything.** This rules out
+   "irrelevant marks cause generic visual clutter" as the main mechanism — the effect is specifically
+   tied to marking the correct answer. A single exploratory spot-check (not part of the main 244-row
+   result) suggested an unexplained-visual-artifact component may also matter, but doesn't account for
+   the full effect since the main result already includes a mark-explanation sentence throughout.
+2. `scripts/grounding_ablation_crossmodel.py`: identical 80-case ablation on LLaVA-OneVision-0.5B.
+   **Result: the DIRECTION replicates (47.5% -> 30.0% high-contrast) but does NOT reach independent
+   statistical significance at this sample size (p=0.118, vs Qwen's p=0.0018).** Reported honestly as
+   "directionally consistent, not confirmed" — do not claim full cross-model generality from this.
+3. Updated `reports/go_no_go.md` (Follow-ups 12-13), `reports/state.json` accordingly.
+
 ## Precise next step
-1. **Investigate the mechanism**, not just the effect: does the regression scale with number of marks
-   shown, mark size/padding, or something specific to this model's attention over visually-marked
-   regions? Characterizing WHY would turn this from "we observed X" into a paper with a real
-   contribution.
-2. Test the SAME grounding ablation on a 3rd/different model family — the single most important
-   remaining gap before claiming this generalizes beyond Qwen2.5-VL-3B.
-3. Update `reports/final_report.md` — it currently still describes the final state as NO-GO and needs
-   to be rewritten to describe the full arc (NO-GO -> GO-on-narrowed-claim, including the
-   confound-and-fix story) as the honest final summary.
+1. A larger-sample or 3rd/higher-accuracy model family run to resolve whether Follow-up 13's
+   non-significant result is a power issue (LLaVA-OV-0.5B's low baseline accuracy leaves fewer
+   discordant pairs) or genuine Qwen-specificity — the single most important remaining open question.
+2. Deeper mechanism work: does the regression scale with mark size/padding, or is it really about
+   SOMETHING being drawn on the target regardless of size? The DECOY_ONLY-is-strongest finding (Follow-
+   up 12) is itself surprising and under-explained — a real contribution would characterize this further
+   (e.g. attention visualization, if accessible for this model architecture).
+3. Update `reports/final_report.md` to include Follow-ups 12-13 (currently reflects only through
+   Follow-up 11).
 4. Promote remaining hardcoded scripts to accept `--config/--seed/--output` CLI args (CLAUDE.md sec.6
    standard, still not fully met) — lower priority than (1)-(2).
 

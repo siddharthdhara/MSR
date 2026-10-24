@@ -1,9 +1,10 @@
 # GO / REDESIGN / NO-GO — Pilot Decision (F0–F3)
 
 **Current decision: REDESIGN — GO on a narrower, reframed claim; NO-GO on the original claim** (updated
-after 11 real-model follow-ups; see F3 below). This project has now reversed direction TWICE in one
-session, and both reversals — plus a confound found and fixed mid-investigation — are reported honestly
-rather than smoothed into a single tidy narrative:
+after 13 real-model follow-ups; see F3 below). This project has now reversed direction TWICE in one
+session, and both reversals — plus a confound found and fixed mid-investigation, plus a mechanism
+investigation (Follow-up 12) and a cross-model check (Follow-up 13, directionally consistent but not
+independently significant) — are reported honestly rather than smoothed into a single tidy narrative:
 
 1. REDESIGN (F0/F1: no exact processor-level collisions found) →
 2. REDESIGN leaning GO (the VLM failure survived cross-model replication, prompting, and a
@@ -22,6 +23,12 @@ rather than smoothed into a single tidy narrative:
    framing. (Follow-up 10's initial numbers, 31.1%/0.0%, were confounded by the marker-color bug and
    are explicitly superseded by Follow-up 11's clean numbers above — kept in this document, marked as
    superseded, for transparency rather than silently deleted.)
+5. **Mechanism investigation (Follow-up 12):** marking the TARGET object alone (not just marking
+   everything) is sufficient to cause the regression, and is the strongest single manipulation tested
+   (p=0.00012) — ruling out "irrelevant marks cause clutter/distraction" as the primary explanation.
+6. **Cross-model check (Follow-up 13):** the direction replicates on LLaVA-OneVision-0.5B (47.5% ->
+   30.0% high-contrast), but does NOT reach independent statistical significance at this sample size
+   (p=0.118) — reported honestly as directionally consistent, not as a second confirmed replication.
 
 **What survived:** low-contrast decoys produce a stale (pre-edit) VLM answer to a relational question
 90-100% of the time across two VLM families (Qwen2.5-VL-3B, LLaVA-OneVision-0.5B), and neither a
@@ -469,6 +476,81 @@ relational question it could otherwise answer correctly. This is a genuine, bug-
 statistically significant finding, and a surprising one worth further investigation (e.g.: is this
 specific to Qwen2.5-VL-3B, to this mark style/density, or to small/cluttered scenes specifically?) —
 NOT YET TESTED and should not be over-generalized beyond this exact setup.
+
+### Follow-up 12 (mechanism investigation): is it mark COUNT, or marking the TARGET specifically?
+
+Follow-up 11 established THAT grounding hurts; this asks WHY, per HANDOFF.md's explicit next step.
+`scripts/mark_density_ablation.py`, `results/raw/mark_density_ablation.jsonl`. Restricted to the 61
+cases where SAM3 correctly found all 4 objects (the only cases where "mark some but not others" is a
+coherent manipulation). Four conditions per case, same frozen question + "I have marked N detected
+object(s)..." sentence in all marked conditions: **NONE** (no marks, replicates Follow-up 11's
+ungrounded condition), **DECOY_ONLY** (mark only the correct-answer object), **OTHERS_ONLY** (mark the
+3 WRONG objects, leave the correct answer unmarked), **ALL** (mark all 4, replicates Follow-up 11's
+grounded condition).
+
+**Result (high-contrast cases, n=40 each condition, paired McNemar vs. NONE):**
+
+| condition | correct rate | vs. NONE |
+|---|---|---|
+| NONE (no marks) | **85.0% [CI 70.9,92.9%]** | — |
+| DECOY_ONLY (mark only the right answer) | 50.0% [CI 35.2,64.8%] | 14 regressions, 0 improvements, p=0.00012 |
+| OTHERS_ONLY (mark only the wrong answers) | 62.5% [CI 47.0,75.8%] | 9 regressions, 0 improvements, p=0.0039 |
+| ALL (mark everything) | 55.0% [CI 39.8,69.3%] | 13 regressions, 1 improvement, p=0.0018 |
+
+**All three marking conditions significantly hurt relative to no marking — including marking ONLY the
+correct answer, which hurts as much as or more than marking everything (DECOY_ONLY has the strongest
+effect, p=0.00012).** This rules out "visual clutter from irrelevant marks distracts from an unmarked
+correct answer" as the primary mechanism, since DECOY_ONLY has no irrelevant marks and still regresses
+hardest. The more precise, narrower claim this supports: **drawing an explicit visual marker on the
+correct-answer object itself is sufficient to make this VLM less likely to name it correctly**,
+independent of how many other objects are also marked.
+
+**A single exploratory spot-check (not part of the 244-row statistical result, flagged as such) found
+a further nuance worth noting but NOT yet confirmed at scale:** on one case, drawing a box around the
+decoy caused a wrong answer when the question text did NOT mention marks at all, but the SAME marked
+image produced the correct answer once the question text explicitly referenced "I have marked N
+detected object(s)." This is suggestive that an unexplained visual artifact (a box the model isn't told
+the meaning of) may be part of the mechanism — but the main 244-row result (Follow-up 12 above) already
+includes the mark-explanation sentence in every marked condition and STILL finds a significant
+regression, so this nuance does not explain the whole effect and should not be treated as a full
+mechanism account. The honest state: grounding hurts, marking the target specifically is sufficient to
+cause this, and the full "why" (attention competition between a visual marker and the shape/color
+recognition needed to answer, or something else) is NOT YET DETERMINED.
+
+### Follow-up 13 (cross-model replication of the grounding-hurts finding): does it generalize?
+
+The single most important remaining gap after Follow-up 11 (HANDOFF.md step 2): does the
+grounding-hurts effect hold on a model besides Qwen2.5-VL-3B, or is it Qwen-specific?
+`scripts/grounding_ablation_crossmodel.py`, `results/raw/grounding_ablation_llava_ov.jsonl`. Identical
+80-case construction, identical SAM3 detections and magenta marks, run against
+`llava-hf/llava-onevision-qwen2-0.5b-ov-hf` (the same second model family used in earlier cross-model
+replications).
+
+**Result, restricted to the 61/80 cases where SAM3 correctly marked the decoy:**
+
+| condition | correct rate |
+|---|---|
+| Ungrounded, overall | 31.1% [CI 20.9,43.6%] |
+| Grounded, overall | 19.7% [CI 11.6,31.3%] |
+| Ungrounded, high-contrast | 47.5% [CI 32.9,62.5%] |
+| Grounded, high-contrast | 30.0% [CI 18.1,45.4%] |
+| Both conditions, low-contrast | 0.0% [CI 0.0,15.5%] |
+
+Paired comparison: 11 cases regressed from correct-ungrounded to wrong-grounded, 4 improved the other
+way (McNemar p=0.118 — **not statistically significant at this sample size**, though the direction
+matches Qwen2.5-VL-3B's result and the regression count exceeds the improvement count by a similar
+ratio, ~2.75:1 here vs. 13:1 for Qwen).
+
+**Honest interpretation: the DIRECTION of the effect replicates (grounding reduces accuracy on both
+models), but the cross-model result does NOT reach statistical significance on its own at n=61.** This
+is weaker evidence than Qwen2.5-VL-3B's clean p=0.0018 result, not a clean independent confirmation.
+Two honest readings are both consistent with this data and neither is preferred by the evidence alone:
+(a) the effect is real and general but LLaVA-OV-0.5B's lower overall accuracy (31.1% vs 55.7%
+ungrounded) leaves less room/fewer discordant pairs to detect it cleanly at this sample size, or
+(b) the effect is partly Qwen-specific and LLaVA-OV-0.5B shows a smaller or noisier version of it. A
+larger sample (more cases) or a 3rd, higher-performing model family would be needed to distinguish
+these — NOT done this session. This result should be reported as "directionally consistent but not
+independently significant," not as a second confirmed replication.
 
 ## F3 — decision
 

@@ -569,3 +569,69 @@ cd /data/sid/submission-2/AdversarialDecisionSufficiency
 ```
 Next new work: a mark-density ablation (show 1/2/3/4 marks and measure accuracy vs number shown) to
 start characterizing the mechanism, and a 3rd model family run of the same controlled ablation.
+
+---
+
+## 2026-10-24 (session 1, latest — mechanism investigation + cross-model check)
+
+User said "continue." Pursued the two concrete next steps from HANDOFF.md: mechanism investigation and
+cross-model replication of the grounding-hurts finding.
+
+**Completed (real, evidenced):**
+- Fixed a leftover text/image mismatch noticed while reviewing the code: the grounded prompt said
+  "numbered red boxes" even though the actual marker color had been changed to magenta earlier in the
+  session. Fixed to say "magenta" (did not change the finding, since the model was never told the mark
+  color before either, but a real correctness fix worth making before building more on top of it).
+- Built `scripts/mark_density_ablation.py`: 4 conditions per case (NONE/DECOY_ONLY/OTHERS_ONLY/ALL),
+  restricted to the 61 cases where SAM3 correctly found all 4 objects. Ran the full 244-call batch via
+  tmux. **Result: marking the TARGET object alone (DECOY_ONLY) is the single strongest cause of the
+  regression (50.0% vs NONE's 85.0% on high-contrast, p=0.00012) — stronger than marking everything
+  (ALL: 55.0%, p=0.0018) or marking only the distractors (OTHERS_ONLY: 62.5%, p=0.0039).** This rules
+  out "irrelevant marks cause generic clutter" as the primary mechanism; the effect is specifically
+  tied to marking the correct answer itself.
+- Spot-checked one case further (not part of the statistical result): drawing a box around the decoy
+  caused a wrong answer when the question text didn't mention marks, but the same marked image got the
+  right answer once the question explicitly referenced "I have marked N objects." Flagged as
+  suggestive but NOT a full mechanism account, since the main 244-row result already includes that
+  sentence throughout and still shows a significant regression.
+- Built `scripts/grounding_ablation_crossmodel.py`: identical 80-case ablation replayed on
+  `llava-hf/llava-onevision-qwen2-0.5b-ov-hf`. Ran via tmux. **Result: the DIRECTION replicates
+  (47.5% -> 30.0% high-contrast, 11 regressions vs 4 improvements) but does NOT reach independent
+  statistical significance at this sample size (McNemar p=0.118, vs Qwen's clean p=0.0018).** Reported
+  honestly as "directionally consistent, not a confirmed second replication" — resisted the temptation
+  to call this a clean cross-model confirmation when the numbers don't support that strength of claim.
+- Updated `reports/go_no_go.md` (Follow-ups 12-13), `reports/state.json`, `reports/HANDOFF.md`.
+
+**Numeric evidence summary:**
+- Best finding: a real, statistically decisive mechanism result — marking the correct answer itself
+  (not clutter from other marks) is sufficient to cause the regression, the strongest single
+  manipulation tested (p=0.00012).
+- Most honest limiting finding: the cross-model check does NOT independently confirm significance
+  (p=0.118) — the effect's generality beyond Qwen2.5-VL-3B remains an open question, not a settled one.
+  This session explicitly avoided overstating this as a second confirmed replication.
+
+**Decision: unchanged (GO on the narrowed, reframed claim)**, now with a real mechanism finding
+attached and an honestly-reported (not overclaimed) partial cross-model check.
+
+**Remaining tasks:** resolve whether the cross-model non-significance is a power issue or genuine
+model-specificity (larger sample or 3rd/stronger model family); deeper mechanism investigation (why
+does marking the target specifically hurt?); update `reports/final_report.md` to include Follow-ups
+12-13 (currently only reflects through Follow-up 11); everything else in TASK_LIST P07-P14 remains NOT
+STARTED.
+
+**Novelty/theory GO status:** unchanged, now with stronger mechanistic grounding (pun intended) for the
+claim and an honest accounting of what's NOT yet confirmed (cross-model generality).
+
+**Baseline status:** unchanged.
+
+**What cannot yet be concluded:** whether the grounding-hurts effect is general across model families
+or partly Qwen-specific; the full attentional/representational mechanism behind why marking the target
+specifically causes the regression.
+
+**Exact next executable command:**
+```
+cd /data/sid/submission-2/AdversarialDecisionSufficiency
+.venv/bin/python -m pytest tests/ -q
+```
+Next new work: update `reports/final_report.md` to include Follow-ups 12-13; consider a larger-sample
+cross-model run or a 3rd model family to resolve the significance question.

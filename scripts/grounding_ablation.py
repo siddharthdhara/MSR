@@ -111,7 +111,7 @@ def main():
                         marked_img = draw_marks(img, det.bboxes)
                         grounded_q = (
                             f"{base_q} I have marked {len(det.bboxes)} detected object(s) with "
-                            f"numbered red boxes."
+                            f"numbered magenta boxes."
                         )
                         ans_grounded = ask(marked_img, grounded_q, max_new_tokens=32)
 
