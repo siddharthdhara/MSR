@@ -635,3 +635,68 @@ cd /data/sid/submission-2/AdversarialDecisionSufficiency
 ```
 Next new work: update `reports/final_report.md` to include Follow-ups 12-13; consider a larger-sample
 cross-model run or a 3rd model family to resolve the significance question.
+
+---
+
+## 2026-10-24 (session 1, latest — both open questions resolved: cross-model + mechanism)
+
+User said "do it" to both of the previous entry's open next steps. Resolved both with real, decisive
+results rather than partial progress.
+
+**Completed (real, evidenced):**
+- Added 4 genuinely new base scene layouts (`ads/scene_graph/layouts.py` L4-L7 — real new object
+  arrangements, verified `make_layout_scene` does not vary position by seed so re-seeding L0-L3 would
+  not have produced new data). Verified all 16 new (layout, predicate) combos pass the pre/post-edit
+  unique-winner construction check (26 valid combos total, up from 10). Reran `pytest` to confirm
+  nothing broke.
+- Reran `scripts/grounding_ablation.py` and `scripts/grounding_ablation_crossmodel.py` (both resumable,
+  computed only the new 128 rows each) to expand the SAM3-found-decoy subset from n=61 to n=157 per
+  model. Backed up the original n=80 result files first (`*_n80_original.jsonl`).
+  **Result: LLaVA-OneVision-0.5B now reaches independent statistical significance (p=3.4e-5 on
+  high-contrast), resolving the open question from the previous session entry.** Qwen2.5-VL-3B:
+  p=3.7e-8 on the same expanded sample. The grounding-hurts-relational-reasoning effect is now
+  confirmed, with strong statistical support, on two architecturally distinct VLM families.
+- Built `scripts/mark_style_ablation.py`: 5 marker styles (none; box+label; box, unlabeled; thin box;
+  non-overlapping arrow), marking only the decoy, 305 real model calls via tmux.
+  **Result: all overlapping-box styles hurt by nearly identical amounts (47.5-52.5% vs NONE's 85.0%,
+  p<0.0003 each); the non-overlapping arrow pointer is statistically indistinguishable from no marker
+  (77.5%, p=0.375) and significantly better than the overlapping box in a direct paired comparison
+  (p=0.00098).** This pins down the mechanism: the effect is caused by the marker OVERLAPPING the
+  object's visual boundary, not proximity, labeling, or "this is relevant" signaling.
+- Updated `reports/go_no_go.md` (Follow-ups 14-15, revised header/F3), `reports/state.json`,
+  `reports/HANDOFF.md`.
+
+**Numeric evidence summary:**
+- Best finding: BOTH open questions from the prior session entry are now resolved with real,
+  decisive, statistically clean answers — not "still uncertain" or partial progress. Cross-model
+  generality: confirmed. Mechanism: overlap-not-proximity, confirmed.
+- Most important remaining limitation: this is still 2 of the TASK_LIST-mandated >=3 model families,
+  and the mechanism finding is behavioral (WHAT causes it) not representational (WHY, at the level of
+  the vision encoder/attention) — a real paper would ideally go one level deeper, though the current
+  result already stands on its own as a legitimate, falsifiable claim.
+
+**Decision: unchanged (GO on the narrowed, reframed claim), now substantially more complete** — cross-
+model confirmed with strong stats on 2 families, and a clean, specific, falsifiable mechanism finding
+(overlap causes it; non-overlapping pointers largely avoid it) that gives the paper a real contribution
+beyond "we observed an effect."
+
+**Remaining tasks:** update `reports/final_report.md` to include Follow-ups 14-15; consider a 3rd model
+family or activation-level mechanism work if pursuing a more complete manuscript; everything else in
+TASK_LIST P07-P14 remains NOT STARTED.
+
+**Novelty/theory GO status:** GO on the narrowed, reframed, cross-model-confirmed, mechanism-resolved
+claim. The strongest evidentiary position reached in this project.
+
+**Baseline status:** unchanged.
+
+**What cannot yet be concluded:** the representational/attentional reason WHY marker-object overlap
+specifically disrupts recognition (only that it does, cleanly and reproducibly); whether this holds on
+a 3rd model family or non-toy scenes.
+
+**Exact next executable command:**
+```
+cd /data/sid/submission-2/AdversarialDecisionSufficiency
+.venv/bin/python -m pytest tests/ -q
+```
+Next new work: update `reports/final_report.md` to include Follow-ups 14-15 as the session's final
+state.

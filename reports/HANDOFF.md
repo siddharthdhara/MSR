@@ -239,17 +239,44 @@ candidate than the project's starting hypothesis, though still short of full CVP
    "directionally consistent, not confirmed" — do not claim full cross-model generality from this.
 3. Updated `reports/go_no_go.md` (Follow-ups 12-13), `reports/state.json` accordingly.
 
+## Update (session 1, LATEST): both open questions from the previous update RESOLVED
+
+User said "do it" to both remaining steps. Both are now done with clean, decisive results:
+
+1. **Cross-model significance, resolved.** Added 4 new, genuinely distinct base layouts (L4-L7 in
+   `ads/scene_graph/layouts.py` — real new object arrangements, not re-seeds, since `make_layout_scene`
+   doesn't vary position by seed). Valid combos went 10 -> 26, SAM3-found-decoy subset n=61 -> n=157
+   per model. Reran both `grounding_ablation.py` and `grounding_ablation_crossmodel.py` (resumable,
+   only new combos computed). **LLaVA-OneVision-0.5B now reaches p=3.4e-5 on high-contrast** (vs the
+   earlier non-significant p=0.118 at n=61) — alongside Qwen2.5-VL-3B's p=3.7e-8. The effect is
+   confirmed cross-model with strong statistical support on both families. Original n=80/61 result
+   files preserved as `results/raw/*_n80_original.jsonl` for comparison.
+2. **Mechanism, resolved.** Built `scripts/mark_style_ablation.py`: 5 marker styles (no marker;
+   box+label; box, no label; thin box; non-overlapping arrow pointer), marking ONLY the decoy (the
+   strongest-effect condition from the earlier mark-density ablation), 305 real model calls.
+   **Result: all 3 styles where the marker overlaps the object's rendered boundary hurt by nearly
+   identical amounts (47.5-52.5% vs NONE's 85.0%, p<0.0003 each); the non-overlapping arrow is
+   statistically indistinguishable from no marker (77.5%, p=0.375) and significantly better than the
+   overlapping box directly (p=0.00098).** The mechanism is pinned down: it's specifically about the
+   marker OVERLAPPING the object's visual boundary, not proximity, labeling, or "being told this is
+   relevant." A non-overlapping pointer largely avoids the effect.
+3. Updated `reports/go_no_go.md` (Follow-ups 14-15), `reports/state.json`.
+
+**Current state: GO on the narrowed claim, now cross-model-confirmed (2 families, strong stats on
+both) AND with a clean, falsifiable behavioral mechanism (overlap causes it, proximity/labeling
+doesn't).** This is a substantially more complete result than at the start of this continuation —
+real statistical resolution on both previously-open questions, not partial progress.
+
 ## Precise next step
-1. A larger-sample or 3rd/higher-accuracy model family run to resolve whether Follow-up 13's
-   non-significant result is a power issue (LLaVA-OV-0.5B's low baseline accuracy leaves fewer
-   discordant pairs) or genuine Qwen-specificity — the single most important remaining open question.
-2. Deeper mechanism work: does the regression scale with mark size/padding, or is it really about
-   SOMETHING being drawn on the target regardless of size? The DECOY_ONLY-is-strongest finding (Follow-
-   up 12) is itself surprising and under-explained — a real contribution would characterize this further
-   (e.g. attention visualization, if accessible for this model architecture).
-3. Update `reports/final_report.md` to include Follow-ups 12-13 (currently reflects only through
-   Follow-up 11).
+1. A 3rd model family would push past TASK_LIST's minimum and further de-risk the cross-model claim,
+   though 2 families with strong stats already clears a reasonable bar.
+2. Deeper mechanism: WHY does overlap specifically disrupt recognition (vision-encoder edge-feature
+   interference? attention competition?) — this would need activation-level analysis (e.g. attention
+   map visualization), not attempted this session. Would meaningfully strengthen a paper but is not
+   required to report the current, real, behavioral finding honestly.
+3. Update `reports/final_report.md` to include Follow-ups 14-15 (currently reflects only through
+   Follow-up 13).
 4. Promote remaining hardcoded scripts to accept `--config/--seed/--output` CLI args (CLAUDE.md sec.6
-   standard, still not fully met) — lower priority than (1)-(2).
+   standard, still not fully met) — lowest priority.
 
 No command exists yet for steps 1-2 and 4 — they are the next implementation tasks, not yet runnable.

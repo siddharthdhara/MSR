@@ -38,6 +38,29 @@ LAYOUTS = {
         ("square", "blue", 360, 150, 35),
         ("triangle", "green", 150, 360, 35),
     ],
+    # Added for a larger, genuinely independent sample (session 1, continued: cross-model
+    # significance recheck) -- new object arrangements, not re-seeds of L0-L3 (make_layout_scene
+    # ignores `seed` for position, so re-seeding L0-L3 would not have produced new combos).
+    "L4_diagonal_reversed": [
+        ("circle", "red", 380, 380, 40),
+        ("square", "blue", 150, 350, 45),
+        ("triangle", "green", 260, 130, 50),
+    ],
+    "L5_tight_cluster_offcenter": [
+        ("circle", "red", 160, 200, 30),
+        ("square", "blue", 240, 190, 35),
+        ("triangle", "green", 200, 290, 30),
+    ],
+    "L6_wide_diagonal": [
+        ("circle", "red", 60, 80, 30),
+        ("square", "blue", 452, 100, 40),
+        ("triangle", "green", 256, 432, 45),
+    ],
+    "L7_asymmetric_spread": [
+        ("circle", "red", 420, 60, 30),
+        ("square", "blue", 90, 220, 40),
+        ("triangle", "green", 300, 410, 35),
+    ],
 }
 
 

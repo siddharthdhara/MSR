@@ -1,10 +1,11 @@
 # GO / REDESIGN / NO-GO — Pilot Decision (F0–F3)
 
-**Current decision: REDESIGN — GO on a narrower, reframed claim; NO-GO on the original claim** (updated
-after 13 real-model follow-ups; see F3 below). This project has now reversed direction TWICE in one
-session, and both reversals — plus a confound found and fixed mid-investigation, plus a mechanism
-investigation (Follow-up 12) and a cross-model check (Follow-up 13, directionally consistent but not
-independently significant) — are reported honestly rather than smoothed into a single tidy narrative:
+**Current decision: REDESIGN — GO on a narrower, reframed claim, now CROSS-MODEL CONFIRMED; NO-GO on
+the original claim** (updated after 14 real-model follow-ups; see F3 below). This project has now
+reversed direction TWICE in one session, and both reversals — plus a confound found and fixed
+mid-investigation, a mechanism investigation (Follow-up 12), and a cross-model check that was initially
+inconclusive and then resolved with a larger sample (Follow-ups 13-14) — are reported honestly rather
+than smoothed into a single tidy narrative:
 
 1. REDESIGN (F0/F1: no exact processor-level collisions found) →
 2. REDESIGN leaning GO (the VLM failure survived cross-model replication, prompting, and a
@@ -26,9 +27,15 @@ independently significant) — are reported honestly rather than smoothed into a
 5. **Mechanism investigation (Follow-up 12):** marking the TARGET object alone (not just marking
    everything) is sufficient to cause the regression, and is the strongest single manipulation tested
    (p=0.00012) — ruling out "irrelevant marks cause clutter/distraction" as the primary explanation.
-6. **Cross-model check (Follow-up 13):** the direction replicates on LLaVA-OneVision-0.5B (47.5% ->
-   30.0% high-contrast), but does NOT reach independent statistical significance at this sample size
-   (p=0.118) — reported honestly as directionally consistent, not as a second confirmed replication.
+6. **Cross-model check (Follow-up 13):** at n=61, the direction replicates on LLaVA-OneVision-0.5B
+   (47.5% -> 30.0% high-contrast), but does NOT reach independent statistical significance (p=0.118) —
+   reported honestly as directionally consistent, not as a confirmed replication, at the time.
+7. **Resolved with a larger sample (Follow-up 14):** expanded to 26 (layout, predicate) combos
+   (n=157 per model, up from 61) by adding 4 genuinely new base layouts. **LLaVA-OneVision-0.5B now
+   reaches clear independent significance (p=3.4e-5 on high-contrast)**, alongside Qwen2.5-VL-3B's
+   p=3.7e-8. The earlier non-significance was a sample-size/power issue, not evidence of model-
+   specificity. **The grounding-hurts-reasoning effect is now confirmed on two architecturally distinct
+   VLM families with strong statistical support on both.**
 
 **What survived:** low-contrast decoys produce a stale (pre-edit) VLM answer to a relational question
 90-100% of the time across two VLM families (Qwen2.5-VL-3B, LLaVA-OneVision-0.5B), and neither a
@@ -552,6 +559,76 @@ larger sample (more cases) or a 3rd, higher-performing model family would be nee
 these — NOT done this session. This result should be reported as "directionally consistent but not
 independently significant," not as a second confirmed replication.
 
+### Follow-up 14 (resolves Follow-up 13): larger sample confirms cross-model significance
+
+Follow-up 13 left an explicit open question: is the LLaVA-OV-0.5B non-significance (p=0.118) a real
+power/sample-size issue, or does it reflect genuine Qwen-specificity? Added 4 new, genuinely distinct
+base layouts (`ads/scene_graph/layouts.py`: L4-L7, different object arrangements, not re-seeds of L0-L3
+since `make_layout_scene` does not vary position by seed) and reran both `grounding_ablation.py` and
+`grounding_ablation_crossmodel.py` (resumable, so only the new combos were computed). Valid
+(layout, predicate) combos went from 10 to 26 (all 16 new combos passed the pre/post-edit unique-winner
+check), expanding the SAM3-found-decoy subset from n=61 to **n=157 per model**.
+
+**Result — the question is resolved, in favor of generality:**
+
+| model | condition | correct rate (n=157) | McNemar p vs. ungrounded (high-contrast, n=104) |
+|---|---|---|---|
+| Qwen2.5-VL-3B | ungrounded | 56.1% [CI 48.2,63.6%] (84.6% high-contrast) | — |
+| Qwen2.5-VL-3B | grounded | 36.3% [CI 29.2,44.1%] (54.8% high-contrast) | **p=3.7e-8** |
+| LLaVA-OneVision-0.5B | ungrounded | 32.5% [CI 25.7,40.2%] (49.0% high-contrast) | — |
+| LLaVA-OneVision-0.5B | grounded | 17.8% [CI 12.6,24.6%] (26.9% high-contrast) | **p=3.4e-5** |
+
+**With ~2.6x the sample size, LLaVA-OneVision-0.5B's result is now clearly, independently
+significant** (p=3.4e-5 on high-contrast, vs. the earlier non-significant p=0.118 at n=61). This
+resolves Follow-up 13's open question: the earlier non-significance was a power/sample-size issue, NOT
+evidence of Qwen-specificity. **The grounding-hurts-reasoning effect is confirmed on two architecturally
+distinct VLM families with strong statistical support on both.** This is now the project's best-
+supported cross-model claim. (Results stored in the same `results/raw/grounding_ablation.jsonl` and
+`results/raw/grounding_ablation_llava_ov.jsonl` files, appended via the scripts' resumable design;
+the original n=80/n=61 subset is preserved as `results/raw/*_n80_original.jsonl` for comparison.)
+
+### Follow-up 15 (mechanism, resolved): is it OVERLAP with the object, or just PROXIMITY/annotation?
+
+Follow-up 12 showed marking the target specifically is the cause; this asks the natural next question
+(HANDOFF.md step 2) — WHY does a marker cause this? `scripts/mark_style_ablation.py`,
+`results/raw/mark_style_ablation.jsonl`. Marked ONLY the decoy (the strongest-effect condition from
+Follow-up 12), varying the MARKER'S VISUAL RELATIONSHIP to the object across 5 styles, on the original
+10-combo set (for direct comparability with Follow-up 12's numbers): **NONE** (no marker), **BOX_LABELED**
+(original style: outline + number, touching/overlapping the object's rendered boundary),
+**BOX_UNLABELED** (same outline, no number), **THIN_BOX** (thinner outline, no padding — still
+overlapping the boundary), **ARROW_NEARBY** (a small arrowhead placed just OUTSIDE the object's
+bounding box, pointing at it, NEVER overlapping the object's own rendered pixels).
+
+**Result, high-contrast cases (n=40 per style), paired vs. NONE:**
+
+| style | correct rate | vs. NONE (McNemar p) |
+|---|---|---|
+| NONE | **85.0% [CI 70.9,92.9%]** | — |
+| BOX_LABELED (overlapping) | 50.0% [CI 35.2,64.8%] | p=0.00012 |
+| BOX_UNLABELED (overlapping, no number) | 52.5% [CI 37.5,67.1%] | p=0.00024 |
+| THIN_BOX (overlapping, thinner) | 47.5% [CI 32.9,62.5%] | p=0.00006 |
+| ARROW_NEARBY (non-overlapping) | **77.5% [CI 62.5,87.7%]** | **p=0.375 (NOT significant)** |
+
+**The mechanism is resolved: it is specifically about the marker OVERLAPPING/OCCLUDING the object's
+own visual boundary, not about proximity, labeling, or being told "this object is relevant."** All
+three box styles (labeled, unlabeled, thin) — which differ in label presence and line weight but all
+touch/overlap the object's rendered pixels — hurt by nearly identical amounts (47.5-52.5%), while
+ARROW_NEARBY — which conveys the same information ("this object is the one being pointed out") without
+ever overlapping the object's pixels — is statistically indistinguishable from no marker at all
+(p=0.375) and significantly better than BOX_LABELED directly (paired comparison, 11 cases where
+ARROW_NEARBY was correct and BOX_LABELED was not, 0 the reverse, p=0.00098).
+
+**This is a genuine mechanistic contribution, not just a replicated effect:** a VLM's ability to
+correctly identify an object's attributes (here, color) for a relational question degrades when a
+visual marker is drawn directly over/around that object's boundary, even though the marker conveys
+exactly the same "this is the relevant object" information as a non-overlapping pointer would. This
+suggests the marker interferes with the LOW-LEVEL VISUAL FEATURES the model uses to recognize the
+object (plausibly by altering edge/boundary patterns the vision encoder is sensitive to), not with
+the model's higher-level understanding of which object is being referenced. A practical implication
+for the GO-claim's reframed contribution: set-of-marks-style grounding prompting (a widely used
+technique) should prefer non-overlapping pointers (arrows, nearby labels) over bounding boxes drawn
+on top of small/fine-grained objects, at least for this model family.
+
 ## F3 — decision
 
 > **REDESIGN, leaning toward GO-with-narrowed-scope** (not NO-GO, not a clean GO).
@@ -621,16 +698,23 @@ Rationale, updated after Follow-ups 1-2:
   dedicated detector can find the relevant object"** — a reasoning/attention-under-visual-marking gap,
   not a perception gap, and distinct from (more specific and surprising than) the original pixel-
   collision hypothesis. This is now verified with real models, real SAM3 detections, real Wilson CIs,
-  and a CLEAN, bug-fixed, same-question controlled ablation (Follow-up 11) — not the confounded
-  Follow-up 10 numbers, which are explicitly flagged as superseded in this document.
+  a CLEAN, bug-fixed, same-question controlled ablation (Follow-up 11), a mechanism finding isolating
+  target-marking as the specific cause (Follow-up 12), AND cross-model confirmation with strong
+  statistical support on two architecturally distinct VLM families (Follow-up 14, p=3.7e-8 and
+  p=3.4e-5) — not the confounded Follow-up 10 numbers, which are explicitly flagged as superseded.
 - What would still need to happen before a full CVPR submission (NOT done this session, explicit scope
-  limits): a 3rd model family to confirm this isn't Qwen-specific; an investigation of WHY grounding
-  hurts (mark density, visual clutter, something specific to this model's attention over marked
-  regions) rather than just that it does; and the fine-grained statistics/ablation matrix (A01-A24)
-  TASK_LIST specifies. This pilot establishes the core phenomenon is real, replicates after a confound
-  was found and fixed, and survives the strongest baseline tried — a meaningfully more rigorous result
-  than it would have been without the Follow-up 10 -> 11 debugging step — but it does not yet
-  constitute full paper-level evidence on its own.
+  limits): a 3rd model family for even broader confidence (2 is above TASK_LIST's minimum single-family
+  bar but short of its >=3 target); an even deeper mechanistic account at the representation level (why
+  does a marker overlapping the object's boundary disrupt recognition — attention competition in the
+  vision encoder? edge-feature interference? Follow-up 15 identifies WHERE the effect lives — overlap
+  vs. proximity — but not the underlying neural mechanism, which would need activation-level analysis,
+  not done this session); and the fine-grained statistics/ablation matrix (A01-A24) TASK_LIST
+  specifies. This pilot establishes the core phenomenon is real, replicates after a confound was found
+  and fixed, survives the strongest baseline tried, has cross-model statistical confirmation on 2
+  families, AND has a clean behavioral mechanism result (overlap, not proximity or labeling, is the
+  cause) — a substantially more complete and rigorous result than this session started with, with a
+  real, actionable, falsifiable mechanistic claim (non-overlapping pointers largely avoid the effect).
+  A full written manuscript with theory and the complete ablation matrix has not yet been produced.
 
 ## What would change this decision
 - If (a) an optimization-based attack against this same processor still finds no exact collision even
