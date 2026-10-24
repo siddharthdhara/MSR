@@ -440,6 +440,51 @@ def table_activescope():
     (TABLES / "table_activescope.tex").write_text("\n".join(tex) + "\n")
     return out
 
+
+# ---------------------------------------------------------------------------
+# Table: DeepEyes-7B (RL-trained "thinking with images", Apache-2.0) on the 208 cases. 7B Qwen2.5-VL-based:
+# NOT the same backbone/size as the 3B direct baseline; the paired comparison is descriptive only.
+# ---------------------------------------------------------------------------
+def table_deepeyes():
+    path = RAW / "deepeyes_baseline.jsonl"
+    if not path.exists():
+        return None
+    df = load_jsonl(path)
+    n_err = int((df.status == "ERROR").sum())
+    df = df[df.status == "OK"]
+    if len(df) == 0:
+        return None
+    base = load_jsonl(RAW / "grounding_ablation.jsonl")
+    base = base[base.status == "OK"][["row_id", "outcome_ungrounded"]]
+    m = df.merge(base, on="row_id", how="inner")
+    def block(d):
+        n = len(d)
+        k = (d.outcome == "CORRECT").sum()
+        kb = (d.outcome_ungrounded == "CORRECT").sum()
+        only_de = ((d.outcome_ungrounded != "CORRECT") & (d.outcome == "CORRECT")).sum()
+        only_b = ((d.outcome_ungrounded == "CORRECT") & (d.outcome != "CORRECT")).sum()
+        return {"n": n, "k_deepeyes": int(k), "k_qwen3b_direct": int(kb),
+                "ci_deepeyes": wilson_ci(k, n), "ci_qwen3b_direct": wilson_ci(kb, n),
+                "only_deepeyes_correct": int(only_de), "only_qwen3b_correct": int(only_b),
+                "mcnemar_p": mcnemar_p(only_de, only_b)}
+    hc = m[m.color == "yellow_high_contrast"]; lc = m[m.color == "near_background_low_contrast"]
+    out = {"n_errors": n_err, "overall": block(m), "high_contrast": block(hc), "low_contrast": block(lc),
+           "tool_call_rate": float((df.n_tool_calls > 0).mean()),
+           "no_answer_rate": float((df.outcome == "NO_ANSWER").mean())}
+    (AGG / "table_deepeyes.json").write_text(json.dumps(out, indent=2, default=str))
+    tex = [r"\begin{tabular}{lcccc}", r"\toprule",
+           r"Method & $n$ & Overall & High-contrast & Low-contrast \\", r"\midrule"]
+    for label, k, ci_ in [("Qwen2.5-VL-3B direct", "k_qwen3b_direct", "ci_qwen3b_direct"),
+                          ("DeepEyes-7B~\\cite{deepeyes}", "k_deepeyes", "ci_deepeyes")]:
+        cells = []
+        for key in ["overall", "high_contrast", "low_contrast"]:
+            b = out[key]; lo, hi = b[ci_]
+            cells.append(f"{pct_tex(b[k]/b['n'])} {fmt_ci(lo,hi)}")
+        tex.append(f"{label} & {out['overall']['n']} & " + " & ".join(cells) + r" \\")
+    tex += [r"\bottomrule", r"\end{tabular}"]
+    (TABLES / "table_deepeyes.tex").write_text("\n".join(tex) + "\n")
+    return out
+
 # ---------------------------------------------------------------------------
 # Main summary
 # ---------------------------------------------------------------------------
@@ -453,6 +498,7 @@ def main():
         "sam3_boundary": table_sam3_boundary(),
         "zoomeye": table_zoomeye(),
         "activescope": table_activescope(),
+        "deepeyes": table_deepeyes(),
     }
     (AGG / "summary.json").write_text(json.dumps(summary, indent=2, default=str))
     print("Wrote:")

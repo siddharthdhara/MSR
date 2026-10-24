@@ -1,0 +1,53 @@
+{
+  "n_errors": 0,
+  "overall": {
+    "n": 208,
+    "k_deepeyes": 91,
+    "k_qwen3b_direct": 88,
+    "ci_deepeyes": [
+      0.3718212107860971,
+      0.5054454954349604
+    ],
+    "ci_qwen3b_direct": [
+      0.3579281608030589,
+      0.491015477622858
+    ],
+    "only_deepeyes_correct": 10,
+    "only_qwen3b_correct": 7,
+    "mcnemar_p": 0.629058837890625
+  },
+  "high_contrast": {
+    "n": 104,
+    "k_deepeyes": 91,
+    "k_qwen3b_direct": 88,
+    "ci_deepeyes": [
+      0.7978100094584702,
+      0.9254739747621908
+    ],
+    "ci_qwen3b_direct": [
+      0.7646197658147564,
+      0.9030269888504692
+    ],
+    "only_deepeyes_correct": 10,
+    "only_qwen3b_correct": 7,
+    "mcnemar_p": 0.629058837890625
+  },
+  "low_contrast": {
+    "n": 104,
+    "k_deepeyes": 0,
+    "k_qwen3b_direct": 0,
+    "ci_deepeyes": [
+      0.0,
+      0.03562135437245191
+    ],
+    "ci_qwen3b_direct": [
+      0.0,
+      0.03562135437245191
+    ],
+    "only_deepeyes_correct": 0,
+    "only_qwen3b_correct": 0,
+    "mcnemar_p": NaN
+  },
+  "tool_call_rate": 0.5048076923076923,
+  "no_answer_rate": 0.0
+}

@@ -126,13 +126,42 @@ as ``leftmost object'', and offer no mechanism claim. This matches the direction
 Section~\ref{sec:grounding} (adding localized visual evidence can reduce accuracy here) but is a
 different method and backbone, so we do not treat it as a replication of the marker-overlap effect.
 
+\paragraph{A third published method, DeepEyes, with an RL-trained zoom tool.} DeepEyes~\cite{deepeyes}
+(ICLR 2026) is trained with reinforcement learning to call an \texttt{image\_zoom\_in\_tool} inside its
+reasoning. We run the released DeepEyes-7B checkpoint (Apache-2.0; Qwen2.5-VL-7B-based) on the same $208$
+cases using a re-implementation of the repository's rollout loop (same system prompt, user suffix, bbox
+validation and tool-response format; HF greedy generation instead of vLLM; generation stopped at
+\texttt{</tool\_call>} and \texttt{</answer>} because, without a stop, the model emitted repeated tool-call
+text and junk tokens instead of ending its turn). It is a 7B model, so the comparison with the 3B direct
+baseline is descriptive only, not a matched-backbone test. Zero errors; the model called the zoom tool on
+$50.5\%$ of cases and always produced an answer.
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\linewidth}{!}{%
+\input{../results/tables/table_deepeyes.tex}%
+}
+\caption{DeepEyes-7B vs.\ Qwen2.5-VL-3B direct answering on the same $208$ cases (different model
+sizes; descriptive). Source: \texttt{results/raw/deepeyes\_baseline.jsonl}.}
+\label{tab:deepeyes}
+\end{table}
+
+\textbf{Result: DeepEyes-7B is not distinguishable from the 3B direct baseline, and is again at $0.0\%$
+on low-contrast cases} ($87.5\%$ vs.\ $84.6\%$ on high-contrast; $10$ cases only DeepEyes correct vs.\ $7$
+only the 3B model, paired McNemar $p{=}0.63$; Table~\ref{tab:deepeyes}). Its high-contrast accuracy is
+$100\%$ ($52/52$) for $8$\,px decoys and $75\%$ ($39/52$) for $2$\,px decoys. We note, from the released
+tool code, that its zoom tool rejects any requested crop whose shorter side is $30$\,px or less before
+applying its minimum-size enlargement; the $2$\,px and $8$\,px decoys here are far below that, but we did
+not test whether this rule explains the $2$\,px errors, so we offer it as context, not a finding.
+
 \paragraph{Conclusion for the original hypothesis: negative.} A real, previously-gated, off-the-shelf
 detector, combined with a trivial symbolic recompute (no training, no search, no active vision), already
 resolves this benchmark's \textsc{changed\_unique} cases to a large majority, and a dedicated search for a
 broader adversarial gap found none -- the residual is a narrow, smoothly-bounded, ordinary
-detection-sensitivity limit. Two published training-free methods (ZoomEye, and ActiveScope on a matched
-Qwen3-VL backbone) run independently on the same benchmark do not change this picture: neither
-outperforms direct answering, and neither solves the low-contrast regime. Per the standard principle that a hypothesis
+detection-sensitivity limit. Three published methods (ZoomEye; ActiveScope on a matched Qwen3-VL backbone; and the
+RL-trained DeepEyes-7B) run independently on the same benchmark do not change this picture: none
+outperforms direct answering, and none solves the low-contrast regime. Per the standard principle that a hypothesis
 should be abandoned once a strong existing baseline already explains the data, we conclude the original
 exact-collision / general-small-decoy-blind-spot hypothesis is \textbf{not supported}: building a new
 acquisition method to chase the residual $2$\,px/low-contrast gap, when SAM3 plus a trivial recompute

@@ -674,6 +674,9 @@ low-contrast 0%/0%. 73/208 cases had no extracted target (no crop), 135 localize
 No mechanism analysis done. Reinforces the NO-GO on a new acquisition method for the original
 hypothesis; does not change the GO on the marker-overlap finding.
 
+### Follow-up 18: DeepEyes-7B (ICLR 2026) on the 208 cases
+`scripts/deepeyes_baseline.py`; 0 errors. High-contrast 87.5% vs 3B direct 84.6% (McNemar p=0.63, descriptive: 7B vs 3B); low-contrast 0%; tool used on 50.5% of cases. Another published method that does not beat direct answering or touch the low-contrast floor; NO-GO on a new acquisition method for the original hypothesis is unchanged.
+
 ## F3 — decision
 
 > **REDESIGN, leaning toward GO-with-narrowed-scope** (not NO-GO, not a clean GO).

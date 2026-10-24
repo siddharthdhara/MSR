@@ -750,3 +750,19 @@ Then follow `reports/HANDOFF.md`'s prioritized list.
 - Caveat to fix: ActiveScope result is on a different backbone than the main Qwen2.5-VL experiments; the
   marker-overlap ablations were NOT rerun on Qwen3-VL. A natural next step is running grounding_ablation
   on Qwen3-VL-4B (a 3rd VLM family for the main finding) using .venv_as.
+
+---
+
+## Update (2026-10-24 ~16:55 UTC): DeepEyes-7B baseline DONE
+- `ads/models/deepeyes_runner.py` re-implements the DeepEyes visual_toolbox_v2 rollout (system/user prompts copied to
+  `ads/models/deepeyes_prompts.json`, Apache-2.0) with HF greedy generation; stop strings `</tool_call>`, `</answer>`
+  (without them the model emits junk after the tool call). Checkpoint ChenShawn/DeepEyes-7B (16.7 GB) in HF cache.
+- `scripts/deepeyes_baseline.py` -> `results/raw/deepeyes_baseline.jsonl` (208 rows, 0 errors, main .venv).
+- Result: high-contrast 87.5% vs Qwen2.5-VL-3B direct 84.6% (10 vs 7 discordant, McNemar p=0.63); low-contrast 0%;
+  tool-call rate 50.5%; 8px 52/52, 2px 39/52. 7B vs 3B so descriptive only. Paper Sec.6 Table 5.
+- Bib: DeepEyes authors taken from the ICLR 2026 proceedings page (arXiv lists one extra author); my first
+  draft from memory had a wrong first name ("Michael"), caught by checking the primary source.
+- Baselines now in paper: direct, ambiguity (n=2), VLM-enumerate, Florence-2, SAM3, ZoomEye, ActiveScope, DeepEyes.
+- NOT done: V* (blocked, needs porting), AdaptVision (Apache-2.0, pins transformers 4.51; needs model download),
+  Q-Zoom, BCEA, LensVLM, Entropy-Gradient Grounding (github.com/merci00001/entropy-gradient-grounding, no license),
+  3rd VLM family for the marker-overlap finding, A01-A24, activation-level mechanism.
