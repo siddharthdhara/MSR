@@ -1,0 +1,61 @@
+\section{Introduction}
+\label{sec:intro}
+
+Vision--language models (VLMs) are increasingly deployed to answer referential and relational questions
+about images -- ``what color is the leftmost object,'' ``is there a sign that says X,'' ``which object is
+closest to the door.'' A natural safety question is whether an adversary who can lightly edit a scene --
+inserting a small, additive object -- can make the edited and original scenes \emph{indistinguishable} to
+the model's actual deployed visual input pipeline, thereby forcing an unsafe or stale answer. This
+question matters because post-edit referential correctness is not just a perception problem: inserting an
+object can change which referent is unique (Section~\ref{sec:problem}), and a model confident in a
+now-stale unique referent has no local incentive to look again.
+
+\paragraph{Starting hypothesis and its falsification.} We set out to construct \emph{exact} collisions at
+a named, verifiable stage of a real VLM's image processor -- byte-identical tensors despite a
+semantically different, human-visible scene -- and to show that this collision class explains a
+broader small-object detection blind spot that existing tools do not already handle. A systematic,
+falsification-first protocol (Sections~\ref{sec:f1}--\ref{sec:sam3}) finds this hypothesis does
+\emph{not} hold under the conditions we tested: (i) no exact collisions were found across a 14-point
+decoy-size$\times$resolution sweep, including at the processor's most aggressive supported downscale;
+(ii) a real, off-the-shelf detector (SAM3) with a trivial symbolic recompute already resolves the large
+majority of a referential-decision benchmark we constructed, with the residual cleanly explained by an
+ordinary detection-sensitivity floor rather than an adversarial phenomenon. We report this as a genuine
+negative result (Section~\ref{sec:sam3}), consistent with the principle that a hypothesis should be
+abandoned, not rescued, once a strong existing baseline already explains the data
+(cf.\ discussion of null results in grounding and active-vision literature,
+Section~\ref{sec:related}).
+
+\paragraph{A narrower, confirmed finding.} Rather than stop at a negative result, we asked a more
+specific question that the detection-level analysis leaves open: \emph{does a VLM's own answer improve
+when it is shown correct, explicit visual evidence of where the relevant objects are?} This is the
+practically relevant question, because a deployed system must use the VLM's own output, not a symbolic
+bypass. Using real SAM3 detections rendered as set-of-marks-style annotations~\cite{som}, we find that
+grounding does \emph{not} reliably help, and on easier cases \emph{significantly hurts}, a VLM's accuracy
+on simple relational questions -- confirmed with strong statistical support on two architecturally
+distinct VLM families (Section~\ref{sec:grounding}). A controlled marker-style ablation
+(Section~\ref{sec:mechanism}) isolates the mechanism precisely: the effect is caused by the marker
+\emph{overlapping} the target's rendered pixels, not by proximity, labeling, or the information that an
+object is relevant. A pointer placed near but not touching the object avoids the effect almost entirely.
+
+\paragraph{Contributions.}
+\begin{itemize}
+  \item A falsification-first empirical study of exact VLM processor-level collisions under additive
+        decoy insertion, finding no exact collisions across a systematic sweep, and a baseline audit
+        showing a real detector (SAM3) already resolves 76--87.5\% of a constructed referential-decision
+        benchmark -- a negative result for the original hypothesis, reported honestly rather than
+        reframed to appear positive.
+  \item A cross-model-confirmed finding that explicit, \emph{correct} visual grounding (set-of-marks
+        prompting with real detections) does not reliably improve, and can significantly worsen, a VLM's
+        relational-question accuracy, on two architecturally distinct open VLMs
+        (Qwen2.5-VL-3B-Instruct~\cite{qwen25vl} and LLaVA-OneVision-0.5B~\cite{llavaov}).
+  \item A controlled mechanism ablation isolating marker--object \emph{boundary overlap}, rather than
+        marker presence or count, as the specific cause, with a practical mitigation (non-overlapping
+        pointers).
+  \item A fully reproducible artifact: synthetic benchmark generator, all model/detector runner code,
+        every raw result file, and the aggregation/figure-generation scripts used to produce every
+        number and figure in this paper.
+\end{itemize}
+
+We emphasize throughout which claims are classical/known versus newly measured, and we do not claim
+generality beyond the model families, detector, and scene distribution actually tested
+(Section~\ref{sec:limitations}).

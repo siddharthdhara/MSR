@@ -1,0 +1,11 @@
+\begin{tabular}{p{4.4cm}ccc}
+\toprule
+Method & $n$ & Correct rate & 95\% CI \\
+\midrule
+Direct prompt (Qwen2.5-VL-3B) & 80 & 42.5\% & [32.3\%,53.4\%] \\
+Ambiguity-prompt baseline (illustrative only, $n=2$) & 2 & 0.0\% & [0.0\%,65.8\%] \\
+VLM-enumerate + symbolic recompute & 80 & 12.5\% & [6.9\%,21.5\%] \\
+Florence-2 detect + symbolic recompute & 80 & 0.0\% & [0.0\%,4.6\%] \\
+SAM3 detect + symbolic recompute & 80 & 76.2\% & [65.9\%,84.2\%] \\
+\bottomrule
+\end{tabular}

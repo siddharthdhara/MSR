@@ -1,0 +1,46 @@
+% ADS-VLM paper. Built from the official CVPR 2026 author-kit template
+% (https://github.com/cvpr-org/author-kit, tag CVPR2026-v1(latex)).
+
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[review]{cvpr}      % review version; switch to \usepackage{cvpr} for camera-ready
+
+\input{preamble}
+
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+\def\paperID{*****}
+\def\confName{CVPR}
+\def\confYear{2026}
+
+\title{Visual Grounding Does Not Fix, and Can Worsen, Relational Reasoning in Vision--Language Models:\\
+A Falsification-First Study of Adversarial Decision Sufficiency}
+
+\author{Anonymous Authors\\
+Institution\\
+{\tt\small anon@anon.org}
+}
+
+\begin{document}
+\maketitle
+
+\input{sec/0_abstract}
+\input{sec/1_intro}
+\input{sec/2_related}
+\input{sec/3_problem}
+\input{sec/4_benchmark}
+\input{sec/5_f1}
+\input{sec/6_sam3}
+\input{sec/7_grounding}
+\input{sec/8_mechanism}
+\input{sec/9_limitations}
+\input{sec/10_conclusion}
+
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{main}
+}
+
+\end{document}

@@ -1,0 +1,21 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We set out to test whether small additive scene edits could produce exact, adversarially-exploitable
+collisions at a VLM's image-processing stage. A systematic, falsification-first investigation finds this
+hypothesis unsupported: no exact collisions occur across a thorough resolution/decoy-size sweep, and a
+real, previously-gated open-vocabulary detector (SAM3), combined with a trivial symbolic recompute,
+already resolves the large majority of a constructed referential-decision benchmark, with the residual
+explained by an ordinary, smoothly-bounded detection-sensitivity floor rather than an adversarial
+phenomenon. We report this plainly as a negative result, rather than reframing the project to appear
+positive.
+
+Pushing further, at the natural follow-up question of whether a VLM's \emph{own} reasoning benefits from
+being shown correct detections, we find a genuine, cross-model-confirmed, mechanistically-isolated
+phenomenon: grounding a VLM with explicit, correct object detections does not reliably improve, and on
+easier cases significantly worsens, its accuracy on simple relational questions, specifically when the
+visual marker overlaps the target object's own rendered boundary. A non-overlapping pointer avoids the
+effect almost entirely. We view this combination -- an honestly reported negative result alongside a
+narrower, rigorously isolated positive one -- as a more useful contribution than either a inflated
+positive claim unsupported by the baseline audit, or silence about the mechanism finding that emerged
+from continuing to investigate after the original hypothesis failed.

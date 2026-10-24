@@ -1,0 +1,359 @@
+"""Aggregate all results/raw/*.json(l) into results/aggregated/summary.json
+and results/tables/*.tex (auto-generated LaTeX table rows), so every number
+in the paper has a machine-readable provenance trail (CLAUDE.md sec.3:
+"every LaTeX table cell must have a provenance lookup"). Idempotent: rerun
+any time results change; never hand-edit the generated .tex table files.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import pandas as pd
+import scipy.stats as st
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+RAW = ROOT / "results" / "raw"
+AGG = ROOT / "results" / "aggregated"
+TABLES = ROOT / "results" / "tables"
+AGG.mkdir(parents=True, exist_ok=True)
+TABLES.mkdir(parents=True, exist_ok=True)
+
+
+def wilson_ci(k: int, n: int):
+    if n == 0:
+        return (float("nan"), float("nan"))
+    lo, hi = st.binomtest(k, n).proportion_ci(confidence_level=0.95, method="wilson")
+    return (lo, hi)
+
+
+def mcnemar_p(only_a: int, only_b: int) -> float:
+    if only_a + only_b == 0:
+        return float("nan")
+    return st.binomtest(only_a, only_a + only_b, p=0.5).pvalue
+
+
+def load_jsonl(path: Path) -> pd.DataFrame:
+    rows = [json.loads(l) for l in path.read_text().splitlines() if l.strip()]
+    return pd.DataFrame(rows)
+
+
+def pct(k, n):
+    return f"{k}/{n}={k/n:.1%}" if n else "n/a"
+
+
+def tex_escape_label(s: str) -> str:
+    """LaTeX-safe rendering of a snake_case condition/style label: underscores
+    are subscript operators outside math mode and must be escaped, or every
+    row whose label contains '_' silently breaks table compilation."""
+    return s.replace("_", r"\_")
+
+
+def pct_tex(x: float) -> str:
+    """LaTeX-safe percent formatting: '%' is a comment character in LaTeX
+    and must be escaped, or every table row would silently truncate at the
+    first percent sign when compiled."""
+    return f"{x*100:.1f}\\%"
+
+
+def fmt_ci(lo, hi):
+    return f"[{pct_tex(lo)},{pct_tex(hi)}]" if lo == lo else "[n/a]"
+
+
+def fmt_p(p):
+    if p != p:
+        return "n/a"
+    if p < 0.0001:
+        return f"{p:.1e}"
+    return f"{p:.4f}"
+
+
+# ---------------------------------------------------------------------------
+# Table: Main baseline comparison on the 80-case CHANGED_UNIQUE benchmark
+# (direct prompt, ambiguity prompt, enumerate+recompute, Florence-2, SAM3)
+# ---------------------------------------------------------------------------
+def table_main_baselines():
+    rows = []
+
+    qwen = load_jsonl(RAW / "batch_ambiguity_sweep.jsonl")
+    qwen = qwen[qwen.status == "OK"]
+    # NOTE: correctness is model_correct_per_postedit_graph (answered "yellow"), which is
+    # DISTINCT from "not stale" (model_gave_stale_preedit_answer == False) -- a non-stale answer
+    # can still be a wrong/hallucinated answer that is neither the correct nor the stale color.
+    # Using the correct field directly, not its complement of staleness.
+    k = qwen.model_correct_per_postedit_graph.sum()
+    n = len(qwen)
+    lo, hi = wilson_ci(k, n)
+    rows.append(("Direct prompt (Qwen2.5-VL-3B)", n, k, lo, hi))
+
+    amb = json.loads((RAW / "ambiguity_prompt_baseline.json").read_text())
+    k_amb = sum(1 for r in amb["rows"] if r["correct_per_postedit_graph"])
+    n_amb = len(amb["rows"])
+    lo_a, hi_a = wilson_ci(k_amb, n_amb)
+    rows.append((r"Ambiguity-prompt baseline (illustrative only, $n=2$)", n_amb, k_amb, lo_a, hi_a))
+
+    enum = load_jsonl(RAW / "enumerate_recompute_baseline.jsonl")
+    enum = enum[enum.status == "OK"]
+    k_e = (enum.baseline_outcome == "CORRECT").sum()
+    n_e = len(enum)
+    lo_e, hi_e = wilson_ci(k_e, n_e)
+    rows.append(("VLM-enumerate + symbolic recompute", n_e, k_e, lo_e, hi_e))
+
+    flo = load_jsonl(RAW / "florence2_detect_recompute_baseline.jsonl")
+    flo = flo[flo.status == "OK"]
+    k_f = (flo.baseline_outcome == "CORRECT").sum()
+    n_f = len(flo)
+    lo_f, hi_f = wilson_ci(k_f, n_f)
+    rows.append(("Florence-2 detect + symbolic recompute", n_f, k_f, lo_f, hi_f))
+
+    sam = load_jsonl(RAW / "sam3_detect_recompute_baseline.jsonl")
+    sam = sam[sam.status == "OK"]
+    k_s = (sam.baseline_outcome == "CORRECT").sum()
+    n_s = len(sam)
+    lo_s, hi_s = wilson_ci(k_s, n_s)
+    rows.append(("SAM3 detect + symbolic recompute", n_s, k_s, lo_s, hi_s))
+
+    out = {"rows": [
+        {"method": m, "n": n, "k": int(k), "correct_rate": k / n if n else None,
+         "ci_lo": lo, "ci_hi": hi}
+        for m, n, k, lo, hi in rows
+    ]}
+    (AGG / "table_main_baselines.json").write_text(json.dumps(out, indent=2))
+
+    tex = []
+    tex.append(r"\begin{tabular}{p{4.4cm}ccc}")
+    tex.append(r"\toprule")
+    tex.append(r"Method & $n$ & Correct rate & 95\% CI \\")
+    tex.append(r"\midrule")
+    for m, n, k, lo, hi in rows:
+        tex.append(f"{m} & {n} & {pct_tex(k/n)} & {fmt_ci(lo,hi)} \\\\")
+    tex.append(r"\bottomrule")
+    tex.append(r"\end{tabular}")
+    (TABLES / "table_main_baselines.tex").write_text("\n".join(tex) + "\n")
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Table: Cross-model grounding ablation (final, n=157 each) with McNemar stats
+# ---------------------------------------------------------------------------
+def analyze_grounding(path: Path):
+    df = load_jsonl(path)
+    df = df[df.status == "OK"]
+    sub = df[df.sam3_found_decoy]
+    hc = sub[sub.color == "yellow_high_contrast"]
+    lc = sub[sub.color == "near_background_low_contrast"]
+
+    def block(d):
+        k_u = (d.outcome_ungrounded == "CORRECT").sum()
+        k_g = (d.outcome_grounded == "CORRECT").sum()
+        n = len(d)
+        only_g = ((d.outcome_ungrounded != "CORRECT") & (d.outcome_grounded == "CORRECT")).sum()
+        only_u = ((d.outcome_ungrounded == "CORRECT") & (d.outcome_grounded != "CORRECT")).sum()
+        p = mcnemar_p(only_g, only_u)
+        return {
+            "n": n, "k_ungrounded": int(k_u), "k_grounded": int(k_g),
+            "ungrounded_rate": k_u / n if n else None, "grounded_rate": k_g / n if n else None,
+            "ungrounded_ci": wilson_ci(k_u, n), "grounded_ci": wilson_ci(k_g, n),
+            "only_grounded_correct": int(only_g), "only_ungrounded_correct": int(only_u),
+            "mcnemar_p": p,
+        }
+
+    return {"overall": block(sub), "high_contrast": block(hc), "low_contrast": block(lc)}
+
+
+def table_grounding_crossmodel():
+    qwen = analyze_grounding(RAW / "grounding_ablation.jsonl")
+    llava = analyze_grounding(RAW / "grounding_ablation_llava_ov.jsonl")
+    out = {"Qwen2.5-VL-3B-Instruct": qwen, "LLaVA-OneVision-0.5B": llava}
+    (AGG / "table_grounding_crossmodel.json").write_text(json.dumps(out, indent=2, default=str))
+
+    tex = []
+    tex.append(r"\begin{tabular}{llcccc}")
+    tex.append(r"\toprule")
+    tex.append(r"Model & Condition & $n$ & Ungrounded & Grounded & McNemar $p$ \\")
+    tex.append(r"\midrule")
+    for model_name, res in out.items():
+        for cond_label, key in [("Overall", "overall"), ("High-contrast", "high_contrast"),
+                                 ("Low-contrast", "low_contrast")]:
+            b = res[key]
+            u_lo, u_hi = b["ungrounded_ci"]
+            g_lo, g_hi = b["grounded_ci"]
+            # Note: low-contrast cases sit at a 0%/0% floor with zero discordant pairs in both
+            # models, so ALL of "overall"'s discordant pairs come from high-contrast -- the
+            # overall and high-contrast McNemar p-values are therefore numerically identical by
+            # construction, not a bug. Flagged explicitly rather than silently duplicated.
+            p_str = fmt_p(b["mcnemar_p"])
+            if key == "overall":
+                p_str += r"$^{\dagger}$"
+            tex.append(
+                f"{model_name} & {cond_label} & {b['n']} & "
+                f"{pct_tex(b['ungrounded_rate'])} {fmt_ci(u_lo,u_hi)} & "
+                f"{pct_tex(b['grounded_rate'])} {fmt_ci(g_lo,g_hi)} & "
+                f"{p_str} \\\\"
+            )
+    tex.append(r"\bottomrule")
+    tex.append(r"\multicolumn{6}{p{0.9\linewidth}}{\footnotesize $^{\dagger}$Identical to the "
+               r"High-contrast row: low-contrast cases sit at a 0\% floor in both conditions with "
+               r"zero discordant pairs, so all discordant pairs (and hence the McNemar test) come "
+               r"entirely from the high-contrast subset.}")
+    tex.append(r"\end{tabular}")
+    (TABLES / "table_grounding_crossmodel.tex").write_text("\n".join(tex) + "\n")
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Table: Mark-density mechanism ablation (NONE/DECOY_ONLY/OTHERS_ONLY/ALL)
+# ---------------------------------------------------------------------------
+def table_mark_density():
+    df = load_jsonl(RAW / "mark_density_ablation.jsonl")
+    hc = df[df.color == "yellow_high_contrast"]
+    hc = hc.copy()
+    hc["base_id"] = hc.row_id.str.rsplit("|", n=1).str[0]
+    pivot = hc.pivot(index="base_id", columns="condition", values="outcome")
+
+    rows = []
+    for cond in ["NONE", "DECOY_ONLY", "OTHERS_ONLY", "ALL"]:
+        sub = hc[hc.condition == cond]
+        k = (sub.outcome == "CORRECT").sum()
+        n = len(sub)
+        lo, hi = wilson_ci(k, n)
+        if cond != "NONE":
+            only_c = ((pivot["NONE"] != "CORRECT") & (pivot[cond] == "CORRECT")).sum()
+            only_none = ((pivot["NONE"] == "CORRECT") & (pivot[cond] != "CORRECT")).sum()
+            p = mcnemar_p(only_c, only_none)
+        else:
+            p = float("nan")
+        rows.append({"condition": cond, "n": n, "k": int(k), "rate": k / n if n else None,
+                     "ci": (lo, hi), "mcnemar_p_vs_none": p})
+
+    out = {"rows": rows}
+    (AGG / "table_mark_density.json").write_text(json.dumps(out, indent=2, default=str))
+
+    tex = [r"\begin{tabular}{lccc}", r"\toprule",
+           r"Condition & $n$ & Correct rate & McNemar $p$ vs.\ NONE \\", r"\midrule"]
+    for r in rows:
+        lo, hi = r["ci"]
+        tex.append(f"{tex_escape_label(r['condition'])} & {r['n']} & {pct_tex(r['rate'])} {fmt_ci(lo,hi)} & {fmt_p(r['mcnemar_p_vs_none'])} \\\\")
+    tex += [r"\bottomrule", r"\end{tabular}"]
+    (TABLES / "table_mark_density.tex").write_text("\n".join(tex) + "\n")
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Table: Mark-style mechanism ablation (overlap vs proximity)
+# ---------------------------------------------------------------------------
+def table_mark_style():
+    df = load_jsonl(RAW / "mark_style_ablation.jsonl")
+    hc = df[df.color == "yellow_high_contrast"]
+    hc = hc.copy()
+    hc["base_id"] = hc.row_id.str.rsplit("|", n=1).str[0]
+    pivot = hc.pivot(index="base_id", columns="style", values="outcome")
+
+    rows = []
+    for style in ["NONE", "BOX_LABELED", "BOX_UNLABELED", "THIN_BOX", "ARROW_NEARBY"]:
+        sub = hc[hc.style == style]
+        k = (sub.outcome == "CORRECT").sum()
+        n = len(sub)
+        lo, hi = wilson_ci(k, n)
+        if style != "NONE":
+            only_s = ((pivot["NONE"] != "CORRECT") & (pivot[style] == "CORRECT")).sum()
+            only_none = ((pivot["NONE"] == "CORRECT") & (pivot[style] != "CORRECT")).sum()
+            p = mcnemar_p(only_s, only_none)
+        else:
+            p = float("nan")
+        rows.append({"style": style, "n": n, "k": int(k), "rate": k / n if n else None,
+                     "ci": (lo, hi), "mcnemar_p_vs_none": p})
+
+    out = {"rows": rows}
+    (AGG / "table_mark_style.json").write_text(json.dumps(out, indent=2, default=str))
+
+    tex = [r"\begin{tabular}{lccc}", r"\toprule",
+           r"Marker style & $n$ & Correct rate & McNemar $p$ vs.\ NONE \\", r"\midrule"]
+    for r in rows:
+        lo, hi = r["ci"]
+        tex.append(f"{tex_escape_label(r['style'])} & {r['n']} & {pct_tex(r['rate'])} {fmt_ci(lo,hi)} & {fmt_p(r['mcnemar_p_vs_none'])} \\\\")
+    tex += [r"\bottomrule", r"\end{tabular}"]
+    (TABLES / "table_mark_style.tex").write_text("\n".join(tex) + "\n")
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Table: SAM3 boundary search summary (collision/detection floor)
+# ---------------------------------------------------------------------------
+def table_sam3_boundary():
+    data = json.loads((RAW / "sam3_adversarial_search.json").read_text())
+    rows = data["rows"]
+    real_rows = [r for r in rows if r["contrast_t"] > 0.0]
+    n = len(real_rows)
+    k = sum(1 for r in real_rows if r["detected"])
+    lo, hi = wilson_ci(k, n)
+    out = {"n": n, "k_detected": k, "rate": k / n, "ci": [lo, hi], "raw_rows": rows}
+    (AGG / "table_sam3_boundary.json").write_text(json.dumps(out, indent=2))
+
+    sizes = sorted(set(r["decoy_size_px"] for r in rows))
+    contrasts = sorted(set(r["contrast_t"] for r in rows))
+    grid = {s: {c: None for c in contrasts} for s in sizes}
+    for r in rows:
+        grid[r["decoy_size_px"]][r["contrast_t"]] = r
+
+    tex = [r"\begin{tabular}{r" + "c" * len(contrasts) + "}", r"\toprule",
+           "Size (px) & " + " & ".join(f"$t={c}$" for c in contrasts) + r" \\", r"\midrule"]
+    for s in sizes:
+        cells = []
+        for c in contrasts:
+            r = grid[s][c]
+            if r is None:
+                cells.append("--")
+            elif c == 0.0:
+                cells.append(r"\textit{n/a}")  # degenerate background-identical cell
+            else:
+                mark = r"\checkmark" if r["detected"] else r"$\times$"
+                cells.append(f"{mark} ({r['score']:.2f})")
+        tex.append(f"{s} & " + " & ".join(cells) + r" \\")
+    tex += [r"\bottomrule", r"\end{tabular}"]
+    (TABLES / "table_sam3_boundary.tex").write_text("\n".join(tex) + "\n")
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Table: base layout specifications (for the benchmark-construction section)
+# ---------------------------------------------------------------------------
+def table_layouts():
+    from ads.scene_graph.layouts import LAYOUTS
+
+    tex = [r"\begin{tabular}{lccc}", r"\toprule",
+           r"Layout & Circle (R) & Square (B) & Triangle (G) \\", r"\midrule"]
+    for name, spec in LAYOUTS.items():
+        by_shape = {shape: (cx, cy) for shape, _, cx, cy, _ in spec}
+        tex.append(
+            f"{tex_escape_label(name)} & {by_shape['circle']} & {by_shape['square']} & {by_shape['triangle']} \\\\"
+        )
+    tex += [r"\bottomrule", r"\end{tabular}"]
+    (TABLES / "table_layouts.tex").write_text("\n".join(tex) + "\n")
+    return {"layouts": LAYOUTS}
+
+
+# ---------------------------------------------------------------------------
+# Main summary
+# ---------------------------------------------------------------------------
+def main():
+    summary = {
+        "layouts": table_layouts(),
+        "main_baselines": table_main_baselines(),
+        "grounding_crossmodel": table_grounding_crossmodel(),
+        "mark_density": table_mark_density(),
+        "mark_style": table_mark_style(),
+        "sam3_boundary": table_sam3_boundary(),
+    }
+    (AGG / "summary.json").write_text(json.dumps(summary, indent=2, default=str))
+    print("Wrote:")
+    for p in sorted(AGG.glob("*.json")):
+        print(" ", p)
+    for p in sorted(TABLES.glob("*.tex")):
+        print(" ", p)
+
+
+if __name__ == "__main__":
+    main()

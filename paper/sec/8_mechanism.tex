@@ -1,0 +1,81 @@
+\section{Mechanism: marker--object boundary overlap, not count or proximity}
+\label{sec:mechanism}
+
+Section~\ref{sec:grounding} establishes \emph{that} grounding hurts; this section asks \emph{why},
+through two controlled ablations on Qwen2.5-VL-3B-Instruct, restricted to the $61$-case
+(original-layout) subset where SAM3 detected all four objects, for direct comparability across
+ablations.
+
+\paragraph{Is it the number of marks, or marking the target specifically?} We compare four conditions,
+all using the identical frozen question plus mark-count sentence: \textsc{none} (no marks),
+\textsc{decoy\_only} (mark only the correct-answer object), \textsc{others\_only} (mark only the three
+\emph{wrong} objects, leaving the correct answer unmarked), and \textsc{all} (mark every object).
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\linewidth}{!}{%
+\input{../results/tables/table_mark_density.tex}%
+}
+\caption{Mark-density ablation, high-contrast cases ($n{=}40$ per condition, $61$-case original-layout
+subset). Marking only the target (\textsc{decoy\_only}) is the strongest single cause of the
+regression. Source: \texttt{results/aggregated/table\_mark\_density.json}.}
+\label{tab:mark-density}
+\end{table}
+
+Table~\ref{tab:mark-density} shows that \emph{all three} marking conditions significantly reduce
+accuracy relative to no marking, and \textsc{decoy\_only} -- marking \emph{only} the correct answer, with
+zero irrelevant marks -- produces the single strongest effect ($p{=}0.00012$), stronger than marking
+everything ($p{=}0.0018$) or marking only the wrong objects ($p{=}0.0039$). This rules out ``visual
+clutter from irrelevant marks distracts from an unmarked correct answer'' as the primary mechanism: there
+is no clutter in \textsc{decoy\_only}, yet it hurts the most.
+
+\paragraph{Is it overlap with the object, or proximity/labeling?} We then vary the \emph{visual
+relationship} between a single marker and the decoy (always marking only the decoy, the strongest-effect
+condition above), across five styles: \textsc{none}; \textsc{box\_labeled} (the original style: a
+padded rectangle outline plus a number, overlapping the object's rendered pixels); \textsc{box\_unlabeled}
+(same rectangle, no number); \textsc{thin\_box} (a thinner, unpadded rectangle, still overlapping);
+and \textsc{arrow\_nearby} (a small arrowhead placed just outside the object's bounding box, pointing at
+it, \emph{never} overlapping the object's own rendered pixels).
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\linewidth}{!}{%
+\input{../results/tables/table_mark_style.tex}%
+}
+\caption{Marker-style ablation, high-contrast cases ($n{=}40$ per style). Overlapping styles
+(\textsc{box\_labeled}, \textsc{box\_unlabeled}, \textsc{thin\_box}) all hurt significantly; the
+non-overlapping \textsc{arrow\_nearby} does not. Source:
+\texttt{results/aggregated/table\_mark\_style.json}.}
+\label{tab:mark-style}
+\end{table}
+
+\paragraph{Result: overlap is the cause (Table~\ref{tab:mark-style}, Figure~\ref{fig:mark-style}).} All
+three styles that overlap the object's boundary -- regardless of whether they carry a number label or
+how thick the outline is -- reduce accuracy by nearly identical amounts ($47.5$--$52.5\%$ versus
+\textsc{none}'s $85.0\%$, each $p<0.0003$). The non-overlapping arrow is statistically indistinguishable
+from no marker at all ($77.5\%$, $p{=}0.375$) and, in a direct paired comparison against
+\textsc{box\_labeled}, significantly better ($11$ cases where the arrow was correct and the box was not,
+$0$ the reverse, $p{=}0.00098$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_mark_style.pdf}
+\caption{Marker-style ablation, marking only the decoy, high-contrast cases ($n{=}40$ per style).
+Overlapping styles (red) hurt accuracy by nearly identical amounts regardless of labeling or line
+weight; a non-overlapping pointer (blue) is statistically indistinguishable from no marker (gray,
+dashed line at \textsc{none}'s rate). Source: \texttt{results/raw/mark\_style\_ablation.jsonl}.}
+\label{fig:mark-style}
+\end{figure}
+
+\paragraph{Interpretation.} The effect is specifically caused by the marker \emph{overlapping} the
+target object's own rendered visual boundary, not by proximity to the object, the presence of a number
+label, or conveying ``this object is relevant.'' This is consistent with the marker interfering with
+low-level visual features the model's vision encoder uses to recognize the object's own shape/color
+boundary, rather than with any higher-level symbolic confusion about which object is being referenced;
+we did not perform activation- or attention-level analysis to confirm this interpretation directly, and
+flag the deeper representational mechanism as unresolved (Section~\ref{sec:limitations}). A practical,
+immediately actionable implication for practitioners using Set-of-Mark-style~\cite{som} visual prompting
+on small or fine-grained objects: prefer non-overlapping pointers (arrows, nearby labels) to bounding
+boxes drawn directly on the object, at least for the model family and object scale studied here.

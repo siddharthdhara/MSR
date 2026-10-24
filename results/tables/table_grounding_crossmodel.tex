@@ -1,0 +1,13 @@
+\begin{tabular}{llcccc}
+\toprule
+Model & Condition & $n$ & Ungrounded & Grounded & McNemar $p$ \\
+\midrule
+Qwen2.5-VL-3B-Instruct & Overall & 157 & 56.1\% [48.2\%,63.6\%] & 36.3\% [29.2\%,44.1\%] & 3.7e-08$^{\dagger}$ \\
+Qwen2.5-VL-3B-Instruct & High-contrast & 104 & 84.6\% [76.5\%,90.3\%] & 54.8\% [45.2\%,64.0\%] & 3.7e-08 \\
+Qwen2.5-VL-3B-Instruct & Low-contrast & 53 & 0.0\% [0.0\%,6.8\%] & 0.0\% [0.0\%,6.8\%] & n/a \\
+LLaVA-OneVision-0.5B & Overall & 157 & 32.5\% [25.7\%,40.2\%] & 17.8\% [12.6\%,24.6\%] & 3.4e-05$^{\dagger}$ \\
+LLaVA-OneVision-0.5B & High-contrast & 104 & 49.0\% [39.6\%,58.5\%] & 26.9\% [19.3\%,36.2\%] & 3.4e-05 \\
+LLaVA-OneVision-0.5B & Low-contrast & 53 & 0.0\% [0.0\%,6.8\%] & 0.0\% [0.0\%,6.8\%] & n/a \\
+\bottomrule
+\multicolumn{6}{p{0.9\linewidth}}{\footnotesize $^{\dagger}$Identical to the High-contrast row: low-contrast cases sit at a 0\% floor in both conditions with zero discordant pairs, so all discordant pairs (and hence the McNemar test) come entirely from the high-contrast subset.}
+\end{tabular}

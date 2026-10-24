@@ -1,0 +1,44 @@
+{
+  "rows": [
+    {
+      "method": "Direct prompt (Qwen2.5-VL-3B)",
+      "n": 80,
+      "k": 34,
+      "correct_rate": 0.425,
+      "ci_lo": 0.32256561789601773,
+      "ci_hi": 0.5343071015343114
+    },
+    {
+      "method": "Ambiguity-prompt baseline (illustrative only, $n=2$)",
+      "n": 2,
+      "k": 0,
+      "correct_rate": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.6576197724933469
+    },
+    {
+      "method": "VLM-enumerate + symbolic recompute",
+      "n": 80,
+      "k": 10,
+      "correct_rate": 0.125,
+      "ci_lo": 0.06933557616004862,
+      "ci_hi": 0.2150280209915967
+    },
+    {
+      "method": "Florence-2 detect + symbolic recompute",
+      "n": 80,
+      "k": 0,
+      "correct_rate": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.04581812953552711
+    },
+    {
+      "method": "SAM3 detect + symbolic recompute",
+      "n": 80,
+      "k": 61,
+      "correct_rate": 0.7625,
+      "ci_lo": 0.6585922106615945,
+      "ci_hi": 0.8423532713322537
+    }
+  ]
+}

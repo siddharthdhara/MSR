@@ -1,0 +1,73 @@
+\section{Does grounding with correct detections help the VLM itself?}
+\label{sec:grounding}
+
+Section~\ref{sec:sam3}'s symbolic-recompute pipelines bypass the VLM's own reasoning entirely: a
+detector finds objects, and pure Python code computes the answer. A deployed system, however, typically
+needs the VLM itself to produce the final answer. We therefore ask the practically relevant question: if
+a VLM is shown \emph{correct}, explicit detections -- real SAM3 boxes rendered as numbered visual marks,
+in the style of Set-of-Mark prompting~\cite{som} -- does its own answer to the same relational question
+improve?
+
+\paragraph{Controlled, same-question ablation.} For every one of the benchmark's $208$ cases
+(Section~\ref{sec:benchmark}), we run SAM3 once and, when it detects all four objects (including the
+decoy), compare two conditions using the \emph{identical} base question text in both: \textsc{ungrounded}
+(the plain image, no marks) and \textsc{grounded} (the same image with every detected box drawn as a
+numbered magenta rectangle, plus one trailing sentence noting $N$ objects were marked). We run both
+conditions on two architecturally distinct open VLMs: Qwen2.5-VL-3B-Instruct~\cite{qwen25vl} (native-
+resolution ViT, 2D-RoPE) and LLaVA-OneVision-0.5B~\cite{llavaov} (SigLIP encoder, AnyRes tiling,
+Qwen2 language backbone).
+
+\begin{table*}[t]
+\centering
+\small
+\input{../results/tables/table_grounding_crossmodel.tex}
+\caption{Ungrounded vs.\ grounded accuracy, two VLM families, on the 208-case expanded benchmark
+(restricted to cases where SAM3 correctly detected the decoy, $n{=}157$ per model). Source:
+\texttt{results/aggregated/table\_grounding\_crossmodel.json}.}
+\label{tab:grounding-crossmodel}
+\end{table*}
+
+\paragraph{Result: grounding does not help, and on high-contrast cases, significantly hurts
+(Table~\ref{tab:grounding-crossmodel}, Figure~\ref{fig:grounding-crossmodel}).} Restricting to the
+$157$ cases where SAM3 correctly detected and marked the decoy: on Qwen2.5-VL-3B-Instruct, ungrounded
+accuracy is $84.6\%$ on high-contrast cases, dropping to $54.8\%$ when grounded
+($p{=}3.7\times10^{-8}$, paired McNemar test, $33$ cases regressed from correct to incorrect versus only
+$2$ the other way). On LLaVA-OneVision-0.5B, the same pattern holds: $49.0\% \to 26.9\%$
+($p{=}3.4\times10^{-5}$, $27$ regressions versus $4$ improvements). Low-contrast cases sit at a $0\%$
+floor in both conditions on both models (no detection to ground, since this is the hardest cell
+identified in Section~\ref{sec:sam3}), contributing zero discordant pairs; consequently the
+\textsc{overall} and \textsc{high-contrast} McNemar statistics are numerically identical by
+construction, not a duplication error (noted in Table~\ref{tab:grounding-crossmodel}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_grounding_crossmodel.pdf}
+\caption{Ungrounded vs.\ grounded accuracy, two VLM families, $n{=}157$ (cases where SAM3 correctly
+detected the decoy). Grounding significantly reduces accuracy on high-contrast cases for both models;
+low-contrast cases are at a $0\%$ floor regardless of grounding. Source:
+\texttt{results/raw/grounding\_ablation*.jsonl}.}
+\label{fig:grounding-crossmodel}
+\end{figure}
+
+\paragraph{A sample-size lesson, reported honestly.} An initial version of this experiment, on the
+original $4$-layout, $10$-combination design ($n{=}61$ per model), found the same qualitative pattern on
+Qwen2.5-VL-3B-Instruct ($85.0\% \to 55.0\%$, $p{=}0.0018$) but did \emph{not} reach independent
+significance on LLaVA-OneVision-0.5B at that sample size ($47.5\% \to 30.0\%$, $p{=}0.118$). Rather than
+report this as either a confirmed cross-model replication or a null result, we treated it as an open
+power question and expanded the benchmark with $4$ additional, genuinely distinct base layouts
+(Section~\ref{sec:benchmark}), increasing the usable sample from $n{=}61$ to $n{=}157$ per model. The
+larger sample resolves the question: LLaVA-OneVision-0.5B reaches $p{=}3.4\times10^{-5}$, confirming the
+earlier non-significance was a sample-size/power issue rather than evidence that the effect is specific
+to Qwen2.5-VL-3B. We include both the original and expanded raw result files in our released artifact
+for transparency.
+
+\paragraph{A debugging note we keep for transparency.} An earlier version of the grounded condition used
+red (RGB $(255,0,0)$) as the marker color, which collides with this benchmark's own ``red'' object
+color; this produced a spurious, much larger regression that was \emph{not} a reasoning finding but an
+instrumentation bug (the model's answer flipped toward ``red'' regardless of marking correctness or
+question wording). We found this via direct spot-checking of individual cases, fixed the marker color to
+magenta (not present in the scene palette), added a unit test asserting the marker color is never a
+palette color (\texttt{tests/unit/test\_draw\_marks.py}), and reran the full ablation; the qualitative
+finding above survived with different, now-trustworthy numbers. We report this debugging history rather
+than omit it, consistent with this paper's overall commitment to showing work rather than only final
+numbers.

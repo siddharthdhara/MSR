@@ -1,0 +1,627 @@
+{
+  "n": 48,
+  "k_detected": 42,
+  "rate": 0.875,
+  "ci": [
+    0.7529954171361317,
+    0.9414294856142802
+  ],
+  "raw_rows": [
+    {
+      "decoy_size_px": 1,
+      "contrast_t": 0.0,
+      "color_rgb": [
+        235,
+        235,
+        230
+      ],
+      "detected": false,
+      "score": 0.0
+    },
+    {
+      "decoy_size_px": 1,
+      "contrast_t": 0.1,
+      "color_rgb": [
+        234,
+        230,
+        210
+      ],
+      "detected": false,
+      "score": 0.0
+    },
+    {
+      "decoy_size_px": 1,
+      "contrast_t": 0.2,
+      "color_rgb": [
+        232,
+        226,
+        190
+      ],
+      "detected": false,
+      "score": 0.0
+    },
+    {
+      "decoy_size_px": 1,
+      "contrast_t": 0.3,
+      "color_rgb": [
+        230,
+        222,
+        170
+      ],
+      "detected": false,
+      "score": 0.0
+    },
+    {
+      "decoy_size_px": 1,
+      "contrast_t": 0.5,
+      "color_rgb": [
+        228,
+        212,
+        130
+      ],
+      "detected": false,
+      "score": 0.0
+    },
+    {
+      "decoy_size_px": 1,
+      "contrast_t": 0.7,
+      "color_rgb": [
+        224,
+        204,
+        90
+      ],
+      "detected": true,
+      "score": 0.3532
+    },
+    {
+      "decoy_size_px": 1,
+      "contrast_t": 1.0,
+      "color_rgb": [
+        220,
+        190,
+        30
+      ],
+      "detected": true,
+      "score": 0.4134
+    },
+    {
+      "decoy_size_px": 2,
+      "contrast_t": 0.0,
+      "color_rgb": [
+        235,
+        235,
+        230
+      ],
+      "detected": false,
+      "score": 0.0
+    },
+    {
+      "decoy_size_px": 2,
+      "contrast_t": 0.1,
+      "color_rgb": [
+        234,
+        230,
+        210
+      ],
+      "detected": false,
+      "score": 0.0
+    },
+    {
+      "decoy_size_px": 2,
+      "contrast_t": 0.2,
+      "color_rgb": [
+        232,
+        226,
+        190
+      ],
+      "detected": true,
+      "score": 0.4215
+    },
+    {
+      "decoy_size_px": 2,
+      "contrast_t": 0.3,
+      "color_rgb": [
+        230,
+        222,
+        170
+      ],
+      "detected": true,
+      "score": 0.534
+    },
+    {
+      "decoy_size_px": 2,
+      "contrast_t": 0.5,
+      "color_rgb": [
+        228,
+        212,
+        130
+      ],
+      "detected": true,
+      "score": 0.6519
+    },
+    {
+      "decoy_size_px": 2,
+      "contrast_t": 0.7,
+      "color_rgb": [
+        224,
+        204,
+        90
+      ],
+      "detected": true,
+      "score": 0.6953
+    },
+    {
+      "decoy_size_px": 2,
+      "contrast_t": 1.0,
+      "color_rgb": [
+        220,
+        190,
+        30
+      ],
+      "detected": true,
+      "score": 0.7092
+    },
+    {
+      "decoy_size_px": 3,
+      "contrast_t": 0.0,
+      "color_rgb": [
+        235,
+        235,
+        230
+      ],
+      "detected": false,
+      "score": 0.0
+    },
+    {
+      "decoy_size_px": 3,
+      "contrast_t": 0.1,
+      "color_rgb": [
+        234,
+        230,
+        210
+      ],
+      "detected": false,
+      "score": 0.0
+    },
+    {
+      "decoy_size_px": 3,
+      "contrast_t": 0.2,
+      "color_rgb": [
+        232,
+        226,
+        190
+      ],
+      "detected": true,
+      "score": 0.4747
+    },
+    {
+      "decoy_size_px": 3,
+      "contrast_t": 0.3,
+      "color_rgb": [
+        230,
+        222,
+        170
+      ],
+      "detected": true,
+      "score": 0.6235
+    },
+    {
+      "decoy_size_px": 3,
+      "contrast_t": 0.5,
+      "color_rgb": [
+        228,
+        212,
+        130
+      ],
+      "detected": true,
+      "score": 0.7271
+    },
+    {
+      "decoy_size_px": 3,
+      "contrast_t": 0.7,
+      "color_rgb": [
+        224,
+        204,
+        90
+      ],
+      "detected": true,
+      "score": 0.7673
+    },
+    {
+      "decoy_size_px": 3,
+      "contrast_t": 1.0,
+      "color_rgb": [
+        220,
+        190,
+        30
+      ],
+      "detected": true,
+      "score": 0.7807
+    },
+    {
+      "decoy_size_px": 4,
+      "contrast_t": 0.0,
+      "color_rgb": [
+        235,
+        235,
+        230
+      ],
+      "detected": false,
+      "score": 0.0
+    },
+    {
+      "decoy_size_px": 4,
+      "contrast_t": 0.1,
+      "color_rgb": [
+        234,
+        230,
+        210
+      ],
+      "detected": true,
+      "score": 0.3308
+    },
+    {
+      "decoy_size_px": 4,
+      "contrast_t": 0.2,
+      "color_rgb": [
+        232,
+        226,
+        190
+      ],
+      "detected": true,
+      "score": 0.5463
+    },
+    {
+      "decoy_size_px": 4,
+      "contrast_t": 0.3,
+      "color_rgb": [
+        230,
+        222,
+        170
+      ],
+      "detected": true,
+      "score": 0.6695
+    },
+    {
+      "decoy_size_px": 4,
+      "contrast_t": 0.5,
+      "color_rgb": [
+        228,
+        212,
+        130
+      ],
+      "detected": true,
+      "score": 0.7446
+    },
+    {
+      "decoy_size_px": 4,
+      "contrast_t": 0.7,
+      "color_rgb": [
+        224,
+        204,
+        90
+      ],
+      "detected": true,
+      "score": 0.7755
+    },
+    {
+      "decoy_size_px": 4,
+      "contrast_t": 1.0,
+      "color_rgb": [
+        220,
+        190,
+        30
+      ],
+      "detected": true,
+      "score": 0.7884
+    },
+    {
+      "decoy_size_px": 5,
+      "contrast_t": 0.0,
+      "color_rgb": [
+        235,
+        235,
+        230
+      ],
+      "detected": false,
+      "score": 0.0
+    },
+    {
+      "decoy_size_px": 5,
+      "contrast_t": 0.1,
+      "color_rgb": [
+        234,
+        230,
+        210
+      ],
+      "detected": true,
+      "score": 0.3504
+    },
+    {
+      "decoy_size_px": 5,
+      "contrast_t": 0.2,
+      "color_rgb": [
+        232,
+        226,
+        190
+      ],
+      "detected": true,
+      "score": 0.5622
+    },
+    {
+      "decoy_size_px": 5,
+      "contrast_t": 0.3,
+      "color_rgb": [
+        230,
+        222,
+        170
+      ],
+      "detected": true,
+      "score": 0.7099
+    },
+    {
+      "decoy_size_px": 5,
+      "contrast_t": 0.5,
+      "color_rgb": [
+        228,
+        212,
+        130
+      ],
+      "detected": true,
+      "score": 0.7835
+    },
+    {
+      "decoy_size_px": 5,
+      "contrast_t": 0.7,
+      "color_rgb": [
+        224,
+        204,
+        90
+      ],
+      "detected": true,
+      "score": 0.8199
+    },
+    {
+      "decoy_size_px": 5,
+      "contrast_t": 1.0,
+      "color_rgb": [
+        220,
+        190,
+        30
+      ],
+      "detected": true,
+      "score": 0.834
+    },
+    {
+      "decoy_size_px": 6,
+      "contrast_t": 0.0,
+      "color_rgb": [
+        235,
+        235,
+        230
+      ],
+      "detected": false,
+      "score": 0.0
+    },
+    {
+      "decoy_size_px": 6,
+      "contrast_t": 0.1,
+      "color_rgb": [
+        234,
+        230,
+        210
+      ],
+      "detected": true,
+      "score": 0.5074
+    },
+    {
+      "decoy_size_px": 6,
+      "contrast_t": 0.2,
+      "color_rgb": [
+        232,
+        226,
+        190
+      ],
+      "detected": true,
+      "score": 0.7237
+    },
+    {
+      "decoy_size_px": 6,
+      "contrast_t": 0.3,
+      "color_rgb": [
+        230,
+        222,
+        170
+      ],
+      "detected": true,
+      "score": 0.7934
+    },
+    {
+      "decoy_size_px": 6,
+      "contrast_t": 0.5,
+      "color_rgb": [
+        228,
+        212,
+        130
+      ],
+      "detected": true,
+      "score": 0.843
+    },
+    {
+      "decoy_size_px": 6,
+      "contrast_t": 0.7,
+      "color_rgb": [
+        224,
+        204,
+        90
+      ],
+      "detected": true,
+      "score": 0.8602
+    },
+    {
+      "decoy_size_px": 6,
+      "contrast_t": 1.0,
+      "color_rgb": [
+        220,
+        190,
+        30
+      ],
+      "detected": true,
+      "score": 0.8651
+    },
+    {
+      "decoy_size_px": 8,
+      "contrast_t": 0.0,
+      "color_rgb": [
+        235,
+        235,
+        230
+      ],
+      "detected": false,
+      "score": 0.0
+    },
+    {
+      "decoy_size_px": 8,
+      "contrast_t": 0.1,
+      "color_rgb": [
+        234,
+        230,
+        210
+      ],
+      "detected": true,
+      "score": 0.6724
+    },
+    {
+      "decoy_size_px": 8,
+      "contrast_t": 0.2,
+      "color_rgb": [
+        232,
+        226,
+        190
+      ],
+      "detected": true,
+      "score": 0.7815
+    },
+    {
+      "decoy_size_px": 8,
+      "contrast_t": 0.3,
+      "color_rgb": [
+        230,
+        222,
+        170
+      ],
+      "detected": true,
+      "score": 0.8352
+    },
+    {
+      "decoy_size_px": 8,
+      "contrast_t": 0.5,
+      "color_rgb": [
+        228,
+        212,
+        130
+      ],
+      "detected": true,
+      "score": 0.8619
+    },
+    {
+      "decoy_size_px": 8,
+      "contrast_t": 0.7,
+      "color_rgb": [
+        224,
+        204,
+        90
+      ],
+      "detected": true,
+      "score": 0.87
+    },
+    {
+      "decoy_size_px": 8,
+      "contrast_t": 1.0,
+      "color_rgb": [
+        220,
+        190,
+        30
+      ],
+      "detected": true,
+      "score": 0.8723
+    },
+    {
+      "decoy_size_px": 10,
+      "contrast_t": 0.0,
+      "color_rgb": [
+        235,
+        235,
+        230
+      ],
+      "detected": false,
+      "score": 0.0
+    },
+    {
+      "decoy_size_px": 10,
+      "contrast_t": 0.1,
+      "color_rgb": [
+        234,
+        230,
+        210
+      ],
+      "detected": true,
+      "score": 0.6664
+    },
+    {
+      "decoy_size_px": 10,
+      "contrast_t": 0.2,
+      "color_rgb": [
+        232,
+        226,
+        190
+      ],
+      "detected": true,
+      "score": 0.8159
+    },
+    {
+      "decoy_size_px": 10,
+      "contrast_t": 0.3,
+      "color_rgb": [
+        230,
+        222,
+        170
+      ],
+      "detected": true,
+      "score": 0.8589
+    },
+    {
+      "decoy_size_px": 10,
+      "contrast_t": 0.5,
+      "color_rgb": [
+        228,
+        212,
+        130
+      ],
+      "detected": true,
+      "score": 0.8785
+    },
+    {
+      "decoy_size_px": 10,
+      "contrast_t": 0.7,
+      "color_rgb": [
+        224,
+        204,
+        90
+      ],
+      "detected": true,
+      "score": 0.8847
+    },
+    {
+      "decoy_size_px": 10,
+      "contrast_t": 1.0,
+      "color_rgb": [
+        220,
+        190,
+        30
+      ],
+      "detected": true,
+      "score": 0.8875
+    }
+  ]
+}

@@ -14,3 +14,14 @@ creds.txt
 **/creds.txt
 .env
 *.env
+
+# LaTeX build artifacts (keep the compiled PDFs, drop intermediates)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.brf
+paper/*.bbl
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz

@@ -280,3 +280,71 @@ real statistical resolution on both previously-open questions, not partial progr
    standard, still not fully met) — lowest priority.
 
 No command exists yet for steps 1-2 and 4 — they are the next implementation tasks, not yet runnable.
+
+## Update (session 1, LATEST): user asked for a "full blown paper" with ALL 2024-2026 baselines/models/
+## datasets/ablations. A real paper was written and compiled; the full requested scope was NOT met,
+## and this gap is explicit, not hidden.
+
+User's literal request: "do all the experiments needed, fill all tables... all baselines relevant from
+2024-2026, all models, all datasets relevant to this, all ablations need to be there." I pushed back
+explicitly: that scope (≈15 baseline methods, each requiring its own repo/dependency debugging; multiple
+real datasets; the full A01-A24 matrix) is realistically weeks of work, and "multi-day background runs"
+does not solve this because I do not persist as a supervising process across turns — unattended jobs for
+15 different unfamiliar codebases would fail in 15 different ways with nobody to notice. User agreed to:
+write the honest paper now on what's actually proven, and add 2-4 more real baselines live in-session if
+time permits.
+
+**What actually got done:**
+- Downloaded and verified the REAL CVPR 2026 author-kit LaTeX template (github.com/cvpr-org/author-kit).
+- Built `scripts/aggregate.py` (every number in the paper traces to `results/raw/*.json(l)` via this
+  script -> `results/aggregated/*.json` + `results/tables/*.tex`; CLAUDE.md sec.3 provenance requirement)
+  and `scripts/make_figures.py` (4 real vector-PDF figures from the same aggregated data).
+- Found and fixed 3 real bugs while building the aggregation pipeline: (1) a logic bug conflating "not
+  stale" with "correct" in the main-baselines table (these are different fields; fixed to use the
+  correct one); (2) unescaped `%` characters in generated LaTeX (comments out the rest of each table
+  row — real, would have silently truncated every data row); (3) unescaped `_` in condition/style names
+  (LaTeX subscript operator outside math mode — real compile errors, not typos in prose).
+- Verified citations for every work cited (SAM3, Florence-2, Qwen2.5-VL, LLaVA-OneVision, Set-of-Mark
+  prompting) via live lookup, same discipline as the earlier literature spot-check.
+- Wrote `paper/main.tex` (10 sections: abstract, intro, related work, problem setup, benchmark
+  construction, F1 exact-collision results, SAM3 baseline audit, grounding ablation, mechanism ablation,
+  limitations/ethics/reproducibility, conclusion) and `paper/supplement.tex` (base layout table,
+  reproduction commands, environment). Both compile cleanly with `pdflatex`+`bibtex`, zero undefined
+  references or citations, after fixing table-width/overflow issues found by actually rendering and
+  visually inspecting every page (not just checking for a successful compile).
+- **The paper is internally honest about its own scope gap**: Section 2 (Related Work) explicitly lists
+  the methods from the original seed list (AdaptVision, DeepEyes, Q-Zoom, BCEA, LensVLM, RACQUET,
+  Ref-Adv, VQ-FocusAmbiguity/ClearVQA, RIO-Bench, EVICT) that were NOT verified or included, and says so
+  plainly rather than citing them as if compared against. Section 9 (Limitations) states only 2 of 3+
+  model families and 1 detector were evaluated, no 3rd-party baseline beyond Florence-2/SAM3 was run,
+  and the literature audit is incomplete.
+
+**What was explicitly NOT done (the gap between the request and reality):**
+- No ZoomEye, V*, ActiveScope, or any other published active-vision method was actually run against our
+  benchmark, despite being named as a next step in the plan agreed with the user. Session time went to
+  building the paper infrastructure (aggregation/figures/template) and fixing real bugs in it instead.
+  This is a real, acknowledged shortfall against the user's explicit ask, not an oversight to hide.
+- No additional datasets beyond the one synthetic scene generator built in this project.
+- No A01-A24 ablation matrix (TASK_LIST's full specification) -- only the ablations this project's own
+  investigation actually produced (mark-density, mark-style, SAM3 boundary search).
+- No 3rd model family.
+
+## Precise next step
+1. If continuing toward the originally-requested scope: pick ONE of {ZoomEye, V*} (both have public
+   checkpoints per `literature/registry.csv`) and get it actually running against the same 208-case
+   benchmark, following the same pattern as `ads/models/sam3_detector.py` (verify checkpoint/license,
+   smoke-test on the clean scene before trusting it on the real benchmark). Add its row to
+   `scripts/aggregate.py`'s `table_main_baselines()` and reference it in `paper/sec/6_sam3.tex` or a new
+   section -- do not add a citation-only mention without an actual run.
+2. A 3rd model family (same priority as before).
+3. Rebuild `paper/main.pdf`/`supplement.pdf` (`pdflatex main; bibtex main; pdflatex main; pdflatex main`
+   from `paper/`) after any change to `scripts/aggregate.py` or the `.tex` sources -- the PDFs are
+   committed binaries, not auto-rebuilt, so a future session must recompile explicitly if sources change.
+
+Exact commands:
+```
+cd /data/sid/submission-2/AdversarialDecisionSufficiency
+.venv/bin/python scripts/aggregate.py && .venv/bin/python scripts/make_figures.py
+cd paper && pdflatex -interaction=nonstopmode main.tex && bibtex main && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex
+pdflatex -interaction=nonstopmode supplement.tex && pdflatex -interaction=nonstopmode supplement.tex
+```

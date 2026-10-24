@@ -1,0 +1,86 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[review]{cvpr}
+\input{preamble}
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+\def\paperID{*****}
+\def\confName{CVPR}
+\def\confYear{2026}
+
+\title{Supplementary Material: Visual Grounding Does Not Fix, and Can Worsen, Relational Reasoning in
+Vision--Language Models}
+
+\author{Anonymous Authors\\
+Institution\\
+{\tt\small anon@anon.org}
+}
+
+\begin{document}
+\maketitle
+
+\section{Base scene layouts}
+\label{sec:supp-layouts}
+
+Table~\ref{tab:layouts} lists the exact object center coordinates for all 8 base layouts used
+throughout the paper (Section~4 of the main paper). \texttt{L0}--\texttt{L3} are used in all
+experiments; \texttt{L4}--\texttt{L7} were added specifically to expand the sample size for the
+cross-model significance check (Section~6 of the main paper). All coordinates are in pixels on a
+$512\times512$ canvas; object sizes (half-width/radius) are fixed per object and given in
+\texttt{ads/scene\_graph/layouts.py} in the released code.
+
+\begin{table}[h]
+\centering
+\small
+\input{../results/tables/table_layouts.tex}
+\caption{Base layout object-center coordinates. R/B/G indicate the fixed red circle, blue square, and
+green triangle respectively (see Section~4 of the main paper). Source:
+\texttt{ads/scene\_graph/layouts.py} via \texttt{scripts/aggregate.py}.}
+\label{tab:layouts}
+\end{table}
+
+\section{Reproduction commands}
+\label{sec:supp-repro}
+
+Every result in the main paper traces to a specific script invocation against a pinned environment
+(\texttt{requirements.lock.txt}). All commands below are run from the repository root with the
+project's virtual environment active.
+
+All commands below are run as \texttt{python scripts/\textless name\textgreater} from the repository
+root; the script name alone is given for brevity.
+
+\begin{itemize}
+  \item \textbf{Exact-collision search (Section 4 of the main paper):} \texttt{\small find\_collisions.py}
+  \item \textbf{Main baseline audit (Section 5):}
+        \texttt{\small run\_baseline.py},
+        \texttt{\small enumerate\_recompute\_\allowbreak baseline.py},
+        \texttt{\small florence2\_detect\_\allowbreak recompute\_\allowbreak baseline.py},
+        \texttt{\small sam3\_detect\_\allowbreak recompute\_\allowbreak baseline.py}
+  \item \textbf{SAM3 boundary search (Section 5):} \texttt{\small adversarial\_search\_sam3.py}
+  \item \textbf{Cross-model grounding ablation (Section 6):}
+        \texttt{\small grounding\_ablation.py},
+        \texttt{\small grounding\_ablation\_\allowbreak crossmodel.py}
+  \item \textbf{Mechanism ablations (Section 7):}
+        \texttt{\small mark\_density\_ablation.py},
+        \texttt{\small mark\_style\_ablation.py}
+  \item \textbf{Aggregation and figures (all tables/figures in this paper):}
+        \texttt{\small aggregate.py}, \texttt{\small make\_figures.py}
+\end{itemize}
+
+All of the above scripts are resumable (they append to existing JSONL output and skip already-completed
+cases by row ID), so re-running any command after an interruption resumes rather than restarts. Model
+and detector access: Qwen2.5-VL-3B-Instruct and LLaVA-OneVision-0.5B are ungated Hugging Face
+checkpoints; SAM3 (\texttt{facebook/sam3}) requires accepting Meta's gated-access terms on Hugging Face
+and authenticating via \texttt{huggingface-cli login} (or an \texttt{HF\_TOKEN} environment variable) --
+we do not distribute any credentials or restricted weights with this artifact.
+
+\section{Environment}
+\label{sec:supp-env}
+
+All experiments ran on a single NVIDIA RTX PRO 6000 (97.9\,GB VRAM), Python 3.12, PyTorch 2.7.0+cu128,
+Transformers 5.16.1. No training was performed; all results are frozen-inference evaluations with
+greedy decoding (temperature 0, fixed \texttt{max\_new\_tokens}). The complete dependency list is
+pinned in \texttt{requirements.lock.txt} in the released artifact.
+
+\end{document}

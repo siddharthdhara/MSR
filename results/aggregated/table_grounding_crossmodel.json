@@ -1,0 +1,114 @@
+{
+  "Qwen2.5-VL-3B-Instruct": {
+    "overall": {
+      "n": 157,
+      "k_ungrounded": 88,
+      "k_grounded": 57,
+      "ungrounded_rate": 0.5605095541401274,
+      "grounded_rate": 0.3630573248407643,
+      "ungrounded_ci": [
+        0.48234723611809394,
+        0.6357815109059005
+      ],
+      "grounded_ci": [
+        0.29193928402112346,
+        0.44071670955615216
+      ],
+      "only_grounded_correct": 2,
+      "only_ungrounded_correct": 33,
+      "mcnemar_p": 3.6729034036397934e-08
+    },
+    "high_contrast": {
+      "n": 104,
+      "k_ungrounded": 88,
+      "k_grounded": 57,
+      "ungrounded_rate": 0.8461538461538461,
+      "grounded_rate": 0.5480769230769231,
+      "ungrounded_ci": [
+        0.7646197658147564,
+        0.9030269888504692
+      ],
+      "grounded_ci": [
+        0.4524179018768031,
+        0.6403108140489229
+      ],
+      "only_grounded_correct": 2,
+      "only_ungrounded_correct": 33,
+      "mcnemar_p": 3.6729034036397934e-08
+    },
+    "low_contrast": {
+      "n": 53,
+      "k_ungrounded": 0,
+      "k_grounded": 0,
+      "ungrounded_rate": 0.0,
+      "grounded_rate": 0.0,
+      "ungrounded_ci": [
+        0.0,
+        0.06758198857654187
+      ],
+      "grounded_ci": [
+        0.0,
+        0.06758198857654187
+      ],
+      "only_grounded_correct": 0,
+      "only_ungrounded_correct": 0,
+      "mcnemar_p": NaN
+    }
+  },
+  "LLaVA-OneVision-0.5B": {
+    "overall": {
+      "n": 157,
+      "k_ungrounded": 51,
+      "k_grounded": 28,
+      "ungrounded_rate": 0.3248407643312102,
+      "grounded_rate": 0.17834394904458598,
+      "ungrounded_ci": [
+        0.2565285640675833,
+        0.4015197998103275
+      ],
+      "grounded_ci": [
+        0.12637017191603675,
+        0.24568227811430834
+      ],
+      "only_grounded_correct": 4,
+      "only_ungrounded_correct": 27,
+      "mcnemar_p": 3.39532271027565e-05
+    },
+    "high_contrast": {
+      "n": 104,
+      "k_ungrounded": 51,
+      "k_grounded": 28,
+      "ungrounded_rate": 0.49038461538461536,
+      "grounded_rate": 0.2692307692307692,
+      "ungrounded_ci": [
+        0.3963758564825951,
+        0.5850784003322598
+      ],
+      "grounded_ci": [
+        0.19333261217600778,
+        0.36156955138050845
+      ],
+      "only_grounded_correct": 4,
+      "only_ungrounded_correct": 27,
+      "mcnemar_p": 3.39532271027565e-05
+    },
+    "low_contrast": {
+      "n": 53,
+      "k_ungrounded": 0,
+      "k_grounded": 0,
+      "ungrounded_rate": 0.0,
+      "grounded_rate": 0.0,
+      "ungrounded_ci": [
+        0.0,
+        0.06758198857654187
+      ],
+      "grounded_ci": [
+        0.0,
+        0.06758198857654187
+      ],
+      "only_grounded_correct": 0,
+      "only_ungrounded_correct": 0,
+      "mcnemar_p": NaN
+    }
+  }
+}
