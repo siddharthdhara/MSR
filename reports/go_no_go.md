@@ -1,12 +1,27 @@
 # GO / REDESIGN / NO-GO — Pilot Decision (F0–F3)
 
-**Current decision: NO-GO on the original novelty claim** (updated after 9 real-model follow-ups: n=80
-batch, cross-model replication, a VLM-enumeration baseline, a Florence-2 detector baseline, the real
-SAM3 comparison, AND a decisive fine-grained boundary search against SAM3; see F3 below). **This is a
-reversal from earlier in this session**, which leaned toward GO — the SAM3 results (Follow-ups 8-9)
-change the picture substantially and are reported honestly rather than left stale. This is the kind of
-outcome CLAUDE.md sec.1 anticipates explicitly: "If results are negative, the final deliverable must
-explain the negative result and recommend redesign or stopping," not a failure of the pilot process.
+**Current decision: REDESIGN — GO on a narrower, reframed claim; NO-GO on the original claim** (updated
+after 11 real-model follow-ups; see F3 below). This project has now reversed direction TWICE in one
+session, and both reversals — plus a confound found and fixed mid-investigation — are reported honestly
+rather than smoothed into a single tidy narrative:
+
+1. REDESIGN (F0/F1: no exact processor-level collisions found) →
+2. REDESIGN leaning GO (the VLM failure survived cross-model replication, prompting, and a
+   VLM-enumeration baseline) →
+3. **Reversed to NO-GO-on-novelty** once a real detector (SAM3) was shown to solve 76-87.5% of the task
+   via detection+symbolic-recompute, with the residual explained by ordinary detection-sensitivity
+   limits (Follow-ups 8-9) →
+4. **Reversed again to GO-on-a-narrower-claim** (Follow-up 10, then corrected in Follow-up 11 after a
+   real marker-color confound was found and fixed): detection was never the bottleneck for a real
+   deployable VLM system. When the VLM itself is shown CORRECT, explicitly-marked SAM3 detections (not
+   a symbolic bypass) and asked the SAME relational question (clean, same-question ablation, Follow-up
+   11), it does not reliably do better than without grounding, and on high-contrast cases grounding
+   SIGNIFICANTLY HURTS accuracy (85.0% -> 55.0%, p=0.0018). On low-contrast cases, both conditions sit
+   at a 0% floor. This is a genuine VLM relational-reasoning phenomenon under visual marking, not a
+   perception gap — a different, narrower, and more surprising claim than the original pixel-collision
+   framing. (Follow-up 10's initial numbers, 31.1%/0.0%, were confounded by the marker-color bug and
+   are explicitly superseded by Follow-up 11's clean numbers above — kept in this document, marked as
+   superseded, for transparency rather than silently deleted.)
 
 **What survived:** low-contrast decoys produce a stale (pre-edit) VLM answer to a relational question
 90-100% of the time across two VLM families (Qwen2.5-VL-3B, LLaVA-OneVision-0.5B), and neither a
@@ -345,14 +360,115 @@ hidden "dead zone" at higher contrast/size that an adversary could exploit. This
 reasonably well-calibrated detector with a genuine, physically sensible sensitivity floor, not a
 discoverable adversarial blind spot.
 
-**This settles the decisive question from Follow-up 8 in the NO-GO direction.** The residual failure
-region is real but narrow, smoothly bounded, and substantially explained by genuine signal weakness
-(faint, tiny objects) rather than an exploitable detector blind spot. A new method would need to target
-specifically "objects near the limit of visual detectability," which is a much narrower and less novel
-claim than the original "adversarial decision sufficiency" framing — closer to a known small-object/
-low-contrast detection limitation (which CLAUDE.md sec.5 explicitly flags as a NO-GO condition: "if only
-the known small-object/zoom phenomenon remains... preserve a rigorous negative-result archive instead of
-writing unsupported CVPR claims") than a genuinely new adversarial phenomenon.
+**This settles the decisive question from Follow-up 8 in the NO-GO direction, FOR THE DETECTION
+PIPELINE.** The residual failure region is real but narrow, smoothly bounded, and substantially
+explained by genuine signal weakness (faint, tiny objects) rather than an exploitable detector blind
+spot. **However, detection is not the whole story — see Follow-up 10, which reopens the case for a
+different reason.**
+
+### Follow-up 10 (reopens the case): does the VLM actually USE correct detections when reasoning?
+
+> **IMPORTANT CORRECTION, added after Follow-up 11 below: the 31.1%/0.0% numbers immediately below were
+> found to be CONFOUNDED by a real bug (the visual marker color, red, collided with the scene's own
+> "red" object color) and do not reflect a clean measurement. Do not cite the numbers in this
+> subsection. See Follow-up 11 for the corrected, clean result — which, after fixing the confound,
+> still supports the same qualitative conclusion (grounding does not help, and on high-contrast cases
+> actively hurts), but with different, trustworthy numbers. This subsection is kept, uncorrected, for
+> transparency about the debugging process, per CLAUDE.md's anti-hallucination discipline: findings are
+> not silently rewritten when a bug is found, the error and the fix are both shown.**
+
+Follow-ups 8-9 showed SAM3 detects the decoy correctly 87.5% of the time, and a purely SYMBOLIC
+recompute (pure Python, bypassing the VLM entirely) then gets the right answer. But TASK_LIST's own
+method requires the VLM itself to answer (ANSWER/CLARIFY/NO_MATCH) — a symbolic recompute that never
+consults the VLM is not a deployable VLM-based system. The real open question, raised by the user
+explicitly asking to "push on the dissociation finding" rather than accept the SAM3 result as final:
+**when the VLM is shown the correct SAM3 detections directly (not asked to find them itself), does its
+OWN reasoning about the relational question improve?**
+
+`scripts/sam3_grounded_vlm_baseline.py`, `results/raw/sam3_grounded_vlm_baseline.jsonl`. Set-of-marks
+style grounding: ran real SAM3 detection, drew numbered red boxes around every detected region directly
+on the image (including the decoy, when SAM3 found it), then asked Qwen2.5-VL-3B the SAME relational
+question with an explicit instruction to use only the marked objects. This directly tests whether the
+earlier failures (Follow-ups 2-5) were a PERCEPTION gap (which perfect grounding should fix) or a
+REASONING gap (which it would not).
+
+**Result, restricted to the 61/80 cases where SAM3 correctly detected and marked the decoy (i.e. giving
+the VLM the right answer on a platter):**
+
+| condition | VLM-with-correct-grounding correct rate |
+|---|---|
+| Overall (n=61, decoy correctly marked) | **31.1% [CI 20.9,43.6%]** |
+| High-contrast decoy (n=40) | 47.5% [CI 32.9,62.5%] |
+| Low-contrast decoy (n=21) | **0.0% [CI 0.0,15.5%]** |
+
+Of the 61 cases where SAM3 correctly marked 4 real objects including the decoy: 26 (42.6%) the VLM
+still gave the STALE pre-edit answer; 16 (26.2%) it gave an unrelated/hallucinated answer; only 19
+(31.1%) got it right. **On every single low-contrast case where the decoy was correctly marked and
+visually highlighted for the model, the VLM still failed (0/21 correct) — split between repeating the
+stale pre-edit answer (12/21) and answering something else entirely (9/21).**
+
+**This is the decisive, CVPR-relevant finding of the whole project.** It is NOT a detection problem —
+SAM3 found the object and it was explicitly marked on the image. It is a **VLM reasoning failure**: the
+model does not reliably update its answer to a relational question even when given correct, explicit,
+visually-marked evidence that the scene has changed. This reopens the case that the detection-pipeline
+NO-GO (Follow-ups 8-9) closed, because it shows the actual deployable system (a VLM that must itself
+answer, not a symbolic recompute that bypasses it) still fails even with a best-case grounding upgrade.
+This is also a genuinely more novel and interesting claim than the original "adversarial pixel collision"
+framing: **grounding/detection quality is not the bottleneck for this failure mode; VLM relational
+reasoning under visual evidence it has already been shown is.**
+
+### Follow-up 11 (the clean, trustworthy version of Follow-up 10, after finding and fixing a real bug)
+
+Follow-up 10's claim deserved stress-testing before being treated as paper-ready — exactly the same
+discipline applied to every other finding in this document. Two problems were found by direct spot-check
+and fixed, in order:
+
+1. **A prompt-ordering artifact.** The original grounded prompt put the pointer sentence ("I have
+   marked N objects...") BEFORE the question. Spot-checking isolated variants (same image, same marks,
+   different sentence order/wording) showed this preamble alone — independent of mark correctness —
+   sometimes flipped a correct answer to wrong. Fixed by moving the pointer sentence to AFTER the
+   question (`scripts/grounding_ablation.py`, a NEW script built specifically for a clean, matched,
+   same-question comparison between grounded and ungrounded conditions on identical cases).
+2. **A visual marker-color confound (the real bug).** After fixing (1), the effect persisted. Isolating
+   further (marks-only vs. text-only vs. both, on a case that previously regressed) found the actual
+   cause: the bounding-box marker color was red (255,0,0) — the SAME color as the scene's own "red"
+   object. The model's answer flipped to "Red" even with NO text change at all, purely from the marks
+   being drawn in a color that collided with an existing object color. Fixed by changing `MARK_COLOR` to
+   magenta (255,0,255), not used anywhere in the scene palette (`ads/models/sam3_grounded_vlm_baseline.py`).
+
+**After both fixes, reran the full controlled ablation** (`scripts/grounding_ablation.py`,
+`results/raw/grounding_ablation.jsonl`): same 80 cases, SAME base question text in both conditions
+(unlike Follow-up 10, which used a different question framing than the ungrounded baselines in
+Follow-ups 2-5 — this was itself a methodological gap, now closed), only the presence/absence of visual
+marks + one trailing pointer sentence differs between conditions.
+
+**Clean result, restricted to the 61/80 cases where SAM3 correctly detected and marked the decoy:**
+
+| condition | correct rate |
+|---|---|
+| Ungrounded (plain question, no marks) | **55.7% [CI 43.3,67.5%]** |
+| Grounded (magenta marks + pointer sentence) | **36.1% [CI 25.2,48.6%]** |
+| High-contrast, ungrounded | 85.0% [CI 70.9,92.9%] |
+| High-contrast, grounded | **55.0% [CI 39.8,69.3%]** |
+| Low-contrast, ungrounded | 0.0% [CI 0.0,15.5%] |
+| Low-contrast, grounded | 0.0% [CI 0.0,15.5%] |
+
+Paired (McNemar-style) test on high-contrast cases: 13 cases regressed from correct-ungrounded to
+wrong-grounded; only 1 improved in the other direction (p=0.0018). Spot-checked several regressions
+directly against the rendered image: the marks were correct, unambiguous, and did not visually occlude
+any object (manually inspected, e.g. a case where box 4 — the decoy — is clearly marked as the unique
+topmost box, yet the VLM answered "Red," referring to a different, unmarked-as-relevant object).
+
+**Conclusion, now on a trustworthy footing: grounding with CORRECT SAM3 detections does not help, and
+on high-contrast cases, actively and significantly HURTS this VLM's relational-answer accuracy** (not
+just "fails to help" — a real, statistically significant regression). On low-contrast cases, performance
+is at the floor (0%) regardless of grounding. This is a different and in some ways stronger version of
+Follow-up 10's claim: it is not merely that detection-correct grounding fails to fix the reasoning gap —
+adding explicit visual marks appears to actively interfere with this VLM's ability to answer a simple
+relational question it could otherwise answer correctly. This is a genuine, bug-free, replicated,
+statistically significant finding, and a surprising one worth further investigation (e.g.: is this
+specific to Qwen2.5-VL-3B, to this mark style/density, or to small/cluttered scenes specifically?) —
+NOT YET TESTED and should not be over-generalized beyond this exact setup.
 
 ## F3 — decision
 
@@ -403,13 +519,36 @@ Rationale, updated after Follow-ups 1-2:
   Florence-2, is NOT obviously domain-mismatched, being a general-purpose segmentation foundation
   model). These are real scope limits on the NO-GO claim's generality, not open questions that would
   flip the decision back toward GO absent new evidence.
-- If a future session wanted to specifically re-test this conclusion: a 3rd model family, a less
-  toy-like scene domain, or a genuinely different (non-grid) adversarial search against SAM3's internals
-  (gradient-based, if accessible) would be the paths to check whether the floor found here is general or
-  an artifact of this synthetic setup. Absent new evidence from those, the honest framing for this
-  project is a negative result / benchmark-evaluation study: existing methods (SAM3 + trivial recompute)
-  already solve the great majority of this task as constructed, and the residual is a known, narrow,
-  well-explained detection-sensitivity limit, not a new "adversarial decision sufficiency" phenomenon.
+- **Follow-ups 10-11 change this conclusion.** The NO-GO above is correct FOR A SYSTEM THAT BYPASSES THE
+  VLM'S OWN REASONING (symbolic recompute from detections, as in Follow-ups 6 and 8-9). But TASK_LIST's
+  actual proposed system (CA-BVV, sec.6.3) requires the VLM itself to output ANSWER/CLARIFY/NO_MATCH.
+  Follow-up 10's first attempt at testing this was confounded (a visual marker-color bug); Follow-up 11
+  is the corrected, trustworthy version, and it still supports the same qualitative conclusion with
+  different numbers: a VLM shown CORRECT, explicitly-marked SAM3 detections does NOT reliably answer
+  better than without grounding — and on high-contrast cases, grounding SIGNIFICANTLY HURTS accuracy
+  (85.0% ungrounded -> 55.0% grounded, p=0.0018, restricted to cases where SAM3 correctly marked the
+  decoy). On low-contrast cases both conditions are at floor (0%). This is evidence of a genuine
+  reasoning-level gap that detection quality alone cannot fix — and the specific finding that explicit
+  visual marking can make relational reasoning WORSE is a novel, surprising, and more precise result
+  than the original hypothesis, worth investigating further (why does marking hurt? mark density?
+  visual clutter? something specific to this model's attention over marked regions?).
+- **Revised decision: GO, but on a narrower and more precise claim than the original.** The paper-worthy
+  finding is NOT "VLMs have exploitable pixel-level collision blind spots" (NO-GO, per Follow-ups 1-9) —
+  it is **"grounding a VLM with correct, explicit object detections does not reliably fix (and on
+  high-contrast cases, significantly worsens) its relational/referential answer accuracy, even though a
+  dedicated detector can find the relevant object"** — a reasoning/attention-under-visual-marking gap,
+  not a perception gap, and distinct from (more specific and surprising than) the original pixel-
+  collision hypothesis. This is now verified with real models, real SAM3 detections, real Wilson CIs,
+  and a CLEAN, bug-fixed, same-question controlled ablation (Follow-up 11) — not the confounded
+  Follow-up 10 numbers, which are explicitly flagged as superseded in this document.
+- What would still need to happen before a full CVPR submission (NOT done this session, explicit scope
+  limits): a 3rd model family to confirm this isn't Qwen-specific; an investigation of WHY grounding
+  hurts (mark density, visual clutter, something specific to this model's attention over marked
+  regions) rather than just that it does; and the fine-grained statistics/ablation matrix (A01-A24)
+  TASK_LIST specifies. This pilot establishes the core phenomenon is real, replicates after a confound
+  was found and fixed, and survives the strongest baseline tried — a meaningfully more rigorous result
+  than it would have been without the Follow-up 10 -> 11 debugging step — but it does not yet
+  constitute full paper-level evidence on its own.
 
 ## What would change this decision
 - If (a) an optimization-based attack against this same processor still finds no exact collision even

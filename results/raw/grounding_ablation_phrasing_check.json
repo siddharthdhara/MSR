@@ -1,0 +1,10 @@
+{
+  "note": "diagnostic spot-check: isolating why the original grounded-prompt phrasing caused spurious failures independent of marking correctness",
+  "results": {
+    "plain_question_on_marked_img": "Yellow",
+    "explicit_count_then_ask": "Yellow",
+    "ask_about_box1_directly": "Yellow",
+    "OLD_considering_all_marked": "Red",
+    "NEW_fixed_phrasing": "Red"
+  }
+}

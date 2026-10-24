@@ -492,3 +492,80 @@ cd /data/sid/submission-2/AdversarialDecisionSufficiency
 Next new work: design and run an adversarial search (not a fixed grid) specifically targeting the
 SAM3+recompute pipeline's detection confidence/recall, to see if the narrow gap found here is the whole
 story or just the easiest-to-find corner of a bigger one.
+
+---
+
+## 2026-10-24 (session 1, latest — user pushed back on NO-GO; real bug found; corrected GO)
+
+User, after the NO-GO call: "is there nothing we can do, i really want a paper... a good one." Asked a
+clarifying question; user chose "push on the dissociation finding" (the one result that had survived
+every stress test, independent of the SAM3 detection-pipeline result that drove the NO-GO call).
+
+**Completed (real, evidenced):**
+- Built `scripts/sam3_grounded_vlm_baseline.py`: set-of-marks grounding (real SAM3 detections drawn as
+  numbered boxes on the image, VLM asked the SAME relational question). First result, 80 real cases:
+  **31.1% correct even when SAM3 correctly detected and marked the decoy** (vs the VLM's own ~85% on
+  ungrounded high-contrast cases per earlier baselines) — initially looked like a strong, standalone
+  "reasoning gap persists even under correct grounding" finding.
+- Before trusting that number, built a CLEANER, same-question controlled ablation
+  (`scripts/grounding_ablation.py`), per this document's own stated gap ("a cleaner matched ablation
+  comparing grounded vs. ungrounded prompting on identical cases"). First run of that ALSO showed
+  grounding hurting badly. Spot-checked individual cases rather than accepting the aggregate number.
+- **Found and fixed two real issues, in order:**
+  1. A prompt-ordering artifact: a pointer sentence placed BEFORE the question sometimes flipped a
+     correct answer to wrong, independent of mark correctness. Fixed by moving it after the question.
+     The effect persisted after this fix, so it wasn't the main cause.
+  2. **The real bug:** the SAM3-detection marker color was red (255,0,0) — the SAME color as the
+     scene's own "red" object. Isolated via a marks-only/text-only/both comparison: drawing a red box
+     ANYWHERE on the image, with NO text change at all, flipped some correct answers to "Red." Fixed
+     `MARK_COLOR` to magenta (255,0,255), verified the fix on the specific failing case, added
+     `tests/unit/test_draw_marks.py` as a permanent regression guard (asserts MARK_COLOR is never in
+     the scene palette).
+- **Reran the full 80-case controlled ablation with both fixes applied.** The qualitative finding
+  SURVIVED, with different, now-trustworthy numbers: restricted to the 61/80 cases where SAM3 correctly
+  marked the decoy — ungrounded accuracy 55.7% overall / **85.0% high-contrast**; grounded accuracy
+  36.1% overall / **55.0% high-contrast**. McNemar-style paired test on high-contrast cases: 13 cases
+  regressed from correct-ungrounded to wrong-grounded, only 1 improved the other way, **p=0.0018**.
+  Low-contrast cases sit at a 0% floor regardless of grounding. Manually spot-checked several
+  regressions against the rendered marked image: marks were correct, unambiguous, non-occluding.
+- Updated `reports/go_no_go.md`: added Follow-up 11 with the clean result; explicitly marked Follow-up
+  10's original (confounded) 31.1%/0.0% numbers as SUPERSEDED rather than silently deleting them,
+  consistent with not hiding the debugging process; revised the top-level header and F3 decision.
+  Updated `reports/state.json`, `reports/HANDOFF.md` accordingly.
+
+**Numeric evidence summary (final, for this session):**
+- Best/most surprising finding: explicit visual grounding with CORRECT object detections does not fix,
+  and on higher-contrast/easier cases actively and significantly WORSENS, this VLM's relational-
+  reasoning accuracy (85.0% -> 55.0%, p=0.0018). This is a real, bug-fixed, replicated, statistically
+  significant result — a stronger and more specific claim than the session's original hypothesis.
+- Worst/most limiting finding: the MECHANISM behind why grounding hurts is not yet investigated (mark
+  density? attention over marked regions? Qwen-specific?); only 1 model family tested for this specific
+  ablation; one toy scene domain; one seed.
+
+**Decision: REVERSED again, from NO-GO to GO on a narrower, reframed claim.** Not "VLMs have
+exploitable pixel-collision blind spots" (that remains NO-GO, per the SAM3 detection-pipeline evidence)
+— the surviving, paper-worthy claim is "grounding with correct detections does not reliably help, and
+can significantly hurt, VLM relational-answer accuracy," which is a reasoning/attention phenomenon, not
+a perception/detection one.
+
+**Remaining tasks:** investigate the mechanism behind the grounding-hurts effect; test on a 3rd model
+family; update `reports/final_report.md` to describe the full arc (it currently still describes the
+intermediate NO-GO state); everything else in TASK_LIST P07-P14 remains NOT STARTED.
+
+**Novelty/theory GO status:** GO on a narrowed, reframed, bug-fixed claim. Not yet full CVPR-level
+evidence — needs cross-model confirmation and a mechanism investigation — but a real, defensible,
+statistically significant finding worth writing up.
+
+**Baseline status:** unchanged at 5 of ~10 registry methods tested; this session's work was a deeper
+ablation on the VLM-reasoning side, not an additional baseline per se.
+
+**What cannot yet be concluded:** whether this generalizes beyond Qwen2.5-VL-3B; what specifically about
+visual marking causes the regression; whether it holds on non-toy scenes.
+
+**Exact next executable command:**
+```
+cd /data/sid/submission-2/AdversarialDecisionSufficiency
+.venv/bin/python -m pytest tests/ -q
+```
+Next new work: a mark-density ablation (show 1/2/3/4 marks and measure accuracy vs number shown) to
+start characterizing the mechanism, and a 3rd model family run of the same controlled ablation.

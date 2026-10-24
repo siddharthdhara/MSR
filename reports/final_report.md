@@ -1,9 +1,19 @@
 # Final Report — Adversarial Decision Sufficiency (ADS-VLM) Pilot
 
 **Date:** 2026-10-23 to 2026-10-24 (single continuous multi-turn session).
-**Decision: NO-GO** on the original novelty claim, as constructed in this pilot.
-**This is TASK_LIST.md's own prescribed outcome for this evidence pattern** (sec.4 F3 NO-GO condition;
-CLAUDE.md sec.5 NO-GO condition) — a documented negative result, not an incomplete or failed project.
+**Decision: GO on a narrowed, reframed claim; NO-GO on the original claim as constructed.**
+
+This pilot reversed direction twice, and found and fixed a real confound along the way. All of this is
+reported in full below rather than smoothed into a single tidy narrative, per CLAUDE.md's anti-
+hallucination discipline. The original hypothesis — exploitable pixel-level collisions / a general
+small-decoy detection blind spot — is **NO-GO**: a real detector (SAM3) plus a trivial symbolic
+recompute solves 76-87.5% of the constructed task, with the residual explained by ordinary detection-
+sensitivity limits, not an adversarial phenomenon. However, pushing further (at the user's explicit
+request, after being told the project was NO-GO) surfaced a different, narrower, and more surprising
+finding that IS **GO**: a VLM shown correct, explicit object detections does not reliably use them to
+answer a relational question correctly, and on easier (high-contrast) cases, explicit visual marking
+**significantly worsens** its accuracy (p=0.0018). This is a reasoning/attention phenomenon, not a
+perception/detection one, and is the project's actual paper-worthy contribution.
 
 ## What ran (real, evidenced, with provenance)
 
@@ -68,18 +78,36 @@ REDESIGN (after F0/F1: no exact collisions found, narrow non-adversarial search)
 toward GO (after the CHANGED_UNIQUE finding survived cross-model replication, an ambiguity prompt, and
 a VLM-enumeration baseline) → **reversed to NO-GO-on-novelty** once a REAL detector (SAM3) was tested
 and found to already solve 76-87.5% of the task, with the residual explained by ordinary detection
-limits rather than a novel adversarial phenomenon. Each transition is backed by the specific evidence
-above, not asserted.
+limits rather than a novel adversarial phenomenon → **the user, told the project was NO-GO, asked
+explicitly to push further rather than accept that as final** → built a set-of-marks grounding test
+(real SAM3 detections drawn on the image, VLM asked the same relational question); first result looked
+like a strong reasoning-gap finding (31.1% correct even with the decoy correctly marked) → built a
+cleaner, same-question controlled ablation to verify this before trusting it, which surfaced an actual
+bug (the detection-box marker color collided with the scene's own "red" object color, a real, found-
+and-fixed confound, not a hand-wave) → **reran with the bug fixed; the qualitative finding survived
+with different, clean numbers: GO on the narrower claim that grounding with correct detections does
+not help, and significantly HURTS, relational-reasoning accuracy on easier cases.** Each transition,
+including the bug-fix, is backed by the specific evidence in this report and in `go_no_go.md`'s
+Follow-ups, not asserted or smoothed over.
 
 ## Numeric findings, best and worst
 
-- **Best/most interesting finding:** a real, cross-model-replicated dissociation — a VLM can correctly
-  count an inserted object while still answering a relational question about the scene as if the edit
-  never happened (stale-answer rate 90-100% for low-contrast decoys, across two VLM families).
-- **Decisive finding that drove the NO-GO call:** a real, correctly-deployed, previously-gated detector
-  (SAM3) + a trivial symbolic recompute already solves the great majority of this specific failure mode,
-  and a dedicated boundary search found no broader, adversarially-exploitable gap — only a narrow,
-  well-explained sensitivity floor.
+- **Best/most interesting finding (the project's final, paper-worthy contribution):** explicit visual
+  grounding with CORRECT SAM3 detections does not fix, and on high-contrast/easier cases significantly
+  WORSENS (85.0% ungrounded -> 55.0% grounded, McNemar p=0.0018), this VLM's relational-reasoning
+  accuracy. This is a reasoning/attention-under-visual-marking phenomenon, verified with a clean,
+  bug-fixed, same-question controlled ablation (`results/raw/grounding_ablation.jsonl`) — not a
+  perception or detection gap, since the detections shown to the model were correct.
+- **Second-most-interesting finding (precursor, now superseded as the headline but still real):** a
+  real, cross-model-replicated dissociation — a VLM can correctly count an inserted object while still
+  answering a relational question about the scene as if the edit never happened (stale-answer rate
+  90-100% for low-contrast decoys, across two VLM families, with NO grounding).
+- **The finding that drove the (now-superseded-by-further-work) NO-GO call:** a real, correctly-
+  deployed, previously-gated detector (SAM3) + a trivial symbolic recompute already solves the great
+  majority of the ORIGINAL pixel-collision-style failure mode, and a dedicated boundary search found no
+  broader, adversarially-exploitable gap there. This remains true and is NOT reversed — it is why the
+  ORIGINAL hypothesis is NO-GO even though a DIFFERENT, narrower hypothesis (grounding hurts reasoning)
+  is GO.
 - **Worst/most limiting finding:** everything here is one toy synthetic scene domain (flat-color
   primitive shapes), one seed, and (for the VLM-behavior claim) 2 of the TASK_LIST-mandated >=3 model
   families. The NO-GO call's generality beyond this specific synthetic setup is not established.
@@ -126,13 +154,29 @@ from this session via `huggingface_hub.whoami()`. Full history in git commit mes
 
 ## Is the project GO/REDESIGN/NO-GO?
 
-**NO-GO**, on the evidence gathered in this pilot. This is a complete, honest, negative-result pilot —
-not an incomplete project. Per TASK_LIST sec.16's "definition of done": this report, together with
-`reports/go_no_go.md`'s full evidentiary trail and the underlying `results/raw/` artifacts, constitutes
-a reproducible negative-result archive, which is the explicitly sanctioned outcome when the evidence
-points this way (CLAUDE.md sec.1: "If results are negative, the final deliverable must explain the
-negative result and recommend redesign or stopping"). A full CVPR-caliber manuscript (P07-P14: theory
-proofs, full ablation matrix, 3-model-family main studies, compiled paper) was never started, by
-explicit user-approved scope decision at the start of this session, and is now moot given the NO-GO
-outcome — building out that scope would mean manufacturing a positive paper the evidence doesn't
-support.
+**GO, on a narrowed and reframed claim; NO-GO on the project's original claim as constructed.** Both
+parts of this are real and should both be kept:
+
+- **NO-GO** on "VLMs have exploitable pixel-level collision blind spots, and this reveals a general
+  small-decoy detection gap requiring a new acquisition method." A real, correctly-deployed detector
+  (SAM3) plus a trivial symbolic recompute already solves 76-87.5% of this constructed task, and a
+  dedicated boundary search found the residual is a narrow, well-explained sensitivity floor, not an
+  adversarial phenomenon. Building a new method to chase that residual would be the "manufactured
+  novelty" CLAUDE.md explicitly warns against.
+- **GO** on the narrower claim that emerged from pushing further at the user's request: "grounding a
+  VLM with correct, explicit object detections does not reliably improve, and on easier cases
+  significantly WORSENS, its relational-reasoning accuracy." This survived a real debugging process (a
+  confound was found — a marker-color collision with the scene palette — and fixed, with the
+  qualitative finding holding up afterward on clean, bug-free numbers: 85.0% ungrounded -> 55.0%
+  grounded on high-contrast cases, p=0.0018). This is the project's actual paper-worthy contribution.
+
+Per TASK_LIST sec.16's "definition of done," this report, `reports/go_no_go.md`'s full evidentiary
+trail (including the explicitly-marked-superseded Follow-up 10 numbers, kept for transparency rather
+than deleted), and the underlying `results/raw/` artifacts together constitute an honest record of
+both the negative result (original hypothesis) and the positive one (reframed hypothesis) that replaced
+it. A full CVPR-caliber manuscript (P07-P14: theory proofs, full ablation matrix, 3-model-family main
+studies, mechanism investigation, compiled paper) has NOT been written — this pilot establishes that a
+real, defensible, statistically significant phenomenon exists and is worth writing up, but substantial
+further work (cross-model confirmation, mechanism investigation, the full statistics/ablation matrix)
+would be needed before a submission-ready manuscript, and none of that should be represented as done
+until it actually is.

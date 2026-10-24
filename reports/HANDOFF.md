@@ -197,16 +197,44 @@ going forward is a documented negative result: SAM3 + a trivial symbolic recompu
 great majority of this synthetic task, and the residual is explained by ordinary detection-sensitivity
 limits.
 
-## Precise next step
-1. Write `reports/final_report.md` (TASK_LIST sec.16's definition of done requires this even for a
-   NO-GO): what ran, GPU-hours/time spent, exact models/datasets, the full decision chain (REDESIGN ->
-   leaning-GO -> leaning-NO-GO -> NO-GO, each transition evidence-backed), limitations, and that the
-   project is NO-GO on the original novelty claim as constructed.
-2. If a future session wants to specifically re-test this conclusion rather than accept it: a 3rd model
-   family, a less toy-like scene domain, or a genuinely different (gradient-based, not grid) adversarial
-   search against SAM3 are the only paths that could meaningfully challenge this NO-GO — not a reason to
-   treat the current evidence as inconclusive.
-3. Promote the inline ambiguity-prompt test into a proper script with `--config/--seed/--output` CLI
-   args — a leftover CLAUDE.md sec.6 gap, independent of the GO/NO-GO decision, for repo hygiene.
+## Update (session 1, LATEST): user pushed back on NO-GO, asked to pursue the dissociation finding
+further. This led to finding and fixing a real bug, and a stronger, corrected GO-on-narrowed-claim.
 
-No command exists yet for steps 1-3 — they are the next implementation tasks, not yet runnable.
+1. Built `scripts/sam3_grounded_vlm_baseline.py`: set-of-marks grounding (real SAM3 boxes drawn on the
+   image, VLM asked the same relational question). First pass: 31.1% correct even with the decoy
+   correctly marked — looked like a strong standalone "reasoning gap" finding.
+2. Built a cleaner, same-question controlled ablation (`scripts/grounding_ablation.py`) specifically to
+   address go_no_go.md's own stated gap ("a cleaner matched ablation"). First run ALSO showed grounding
+   hurting badly, but spot-checking found a real bug: the SAM3-box marker color (255,0,0, i.e. red) is
+   the SAME as the scene's own "red" object color, and drawing a red box anywhere on the image flipped
+   some correct answers to "Red" — independent of marking correctness or question wording. Fixed
+   `MARK_COLOR` to magenta (255,0,255) in `scripts/sam3_grounded_vlm_baseline.py` (imported by
+   `grounding_ablation.py`). Added `tests/unit/test_draw_marks.py` as a permanent regression guard.
+3. Reran the full 80-case ablation with the fix. **The qualitative finding survived, with clean,
+   trustworthy numbers:** on cases where SAM3 correctly marked the decoy, ungrounded accuracy is
+   55.7% overall / 85.0% high-contrast; grounded accuracy is 36.1% overall / 55.0% high-contrast — a
+   significant regression (McNemar p=0.0018 on high-contrast, 13 cases flipped correct->wrong vs 1 the
+   other way). Low-contrast cases stay at a 0% floor regardless of grounding.
+4. Updated `reports/go_no_go.md` (added Follow-up 11, explicitly marked Follow-up 10's original numbers
+   as superseded-but-kept-for-transparency, revised the header and F3 decision), `reports/state.json`
+   (decision field updated to reflect the clean, corrected finding).
+
+**Current state: GO on a narrower, reframed claim** — grounding a VLM with correct explicit detections
+does not fix, and on easier (high-contrast) cases actively worsens, its relational-reasoning accuracy.
+This is a real, bug-fixed, statistically significant, surprising result; a meaningfully stronger paper
+candidate than the project's starting hypothesis, though still short of full CVPR-level evidence.
+
+## Precise next step
+1. **Investigate the mechanism**, not just the effect: does the regression scale with number of marks
+   shown, mark size/padding, or something specific to this model's attention over visually-marked
+   regions? Characterizing WHY would turn this from "we observed X" into a paper with a real
+   contribution.
+2. Test the SAME grounding ablation on a 3rd/different model family — the single most important
+   remaining gap before claiming this generalizes beyond Qwen2.5-VL-3B.
+3. Update `reports/final_report.md` — it currently still describes the final state as NO-GO and needs
+   to be rewritten to describe the full arc (NO-GO -> GO-on-narrowed-claim, including the
+   confound-and-fix story) as the honest final summary.
+4. Promote remaining hardcoded scripts to accept `--config/--seed/--output` CLI args (CLAUDE.md sec.6
+   standard, still not fully met) — lower priority than (1)-(2).
+
+No command exists yet for steps 1-2 and 4 — they are the next implementation tasks, not yet runnable.

@@ -1,6 +1,6 @@
 {
   "phase": "P06",
-  "decision": "NO_GO",
+  "decision": "GO_ON_NARROWED_CLAIM_GROUNDING_DOES_NOT_FIX_AND_CAN_HURT_RELATIONAL_REASONING",
   "git_commit": null,
   "tasks_done": 7,
   "tasks_blocked": 0,
@@ -10,16 +10,17 @@
   "results_verified": true,
   "results_verified_scope": "pilot F0/F1/F2 results only (results/raw/*.json(l) in this repo); NOT a claim that main-paper-level results exist",
   "paper_compiled": false,
-  "last_successful_command": ".venv/bin/python scripts/adversarial_search_sam3.py  (56 cells, run via tmux, completed, 87.5% detected excl. degenerate cell)",
-  "next_command": "write reports/final_report.md documenting the NO-GO decision and negative result; if continuing research at all, a 3rd model family or a less-toy scene domain are the only paths that could meaningfully re-test this conclusion",
+  "last_successful_command": ".venv/bin/python scripts/grounding_ablation.py  (80 rows via tmux, 3rd/clean run after fixing a real marker-color confound bug)",
+  "next_command": "investigate WHY grounding hurts high-contrast accuracy (mark density? attention over marked regions? specific to this model?); test on a 3rd model family; formalize A01-style ablations before full manuscript work",
   "blockers": [
-    "P07-P14 NOT STARTED -- and now moot for a method-paper framing given the NO-GO decision; TASK_LIST's own completion criteria call for a 'rigorous negative-result archive' instead",
-    "DECISION: NO-GO on the original novelty claim. Real SAM3 detector + trivial symbolic recompute gets 76.2% correct [CI 65.9,84.2%] on the original 80-case grid, 87.5% (42/48) once the one degenerate background-identical cell is excluded. A decisive fine-grained boundary search (56 more real SAM3 calls, size 1-10px x 7 contrast levels) found the residual failures are smoothly bounded, score exactly 0.0 (not near-threshold), confined to the faintest/smallest combinations -- a genuine, well-explained detection-sensitivity floor, not an adversarial blind spot. This matches CLAUDE.md sec.5's own NO-GO definition ('if only the known small-object/zoom phenomenon remains')",
+    "P07-P14 NOT STARTED -- a full CVPR submission requires substantially more work (3rd model family, deeper mechanism investigation, A01-A24 matrix, theory, manuscript) even though the core phenomenon is now reframed, bug-fixed, and GO-leaning",
+    "DECISION HISTORY (reversals AND a found-and-fixed confound, all reported honestly, none smoothed over): REDESIGN -> leaning-GO (VLM failure survives prompting/enumeration baselines) -> NO-GO (real SAM3 detector+symbolic-recompute solves 76-87.5% of the task, residual explained by ordinary detection-sensitivity limits) -> GO-ON-NARROWER-CLAIM, first pass CONFOUNDED (marker color red collided with scene's own red object, invalidating the first 31.1%/0.0% numbers) -> GO-ON-NARROWER-CLAIM, CLEAN (after fixing the marker color to magenta and re-running a same-question controlled ablation: grounding with correct SAM3 detections does not help, and SIGNIFICANTLY HURTS high-contrast accuracy, 85.0% ungrounded -> 55.0% grounded, p=0.0018; low-contrast stays at 0% floor either way)",
+    "Added tests/unit/test_draw_marks.py as a regression test so the marker-color confound cannot silently reappear",
     "SECURITY NOTE: a file reports/creds.txt appeared mid-session claiming to contain an HF key; NOT read or used. SAM3 access was instead obtained via the user running `hf auth login` themselves in their own terminal, verified via huggingface_hub.whoami() from this session -- the legitimate path",
-    "Scope limits on the NO-GO claim's generality (not reasons to reverse it absent new evidence): only 1 detector (SAM3) and 2 of the required >=3 VLM families tested; one toy synthetic scene family; one seed",
-    "Literature audit covers 6/~25 seed entries (spot-verified via live fetch), full-text novelty audit NOT STARTED -- moot given NO-GO, but would matter if the decision were ever revisited",
-    "No human visibility/semantic validity study run beyond 1 manual spot-check of a single decoy image",
+    "Scope limits on the current GO claim's generality: only 1 detector (SAM3) and 2 of the required >=3 VLM families tested (and the reasoning-gap finding so far is Qwen2.5-VL-3B only, one toy synthetic scene family, one seed); the MECHANISM behind why grounding hurts is not yet investigated, only the effect itself",
+    "Literature audit covers 6/~25 seed entries (spot-verified via live fetch), full-text novelty audit NOT STARTED",
+    "No human visibility/semantic validity study run beyond manual spot-checks of a handful of decoy/marked images",
     "T_vision/T_projector internal activations not separately inspected (only final text output)",
-    "4/80 Qwen batch rows and 0/80 LLaVA rows were pure hallucinations (neither correct nor stale answer) -- logged, not deeply analyzed as a separate failure mode"
+    "4/80 Qwen batch rows and 0/80 LLaVA rows (from an earlier, different sweep) were pure hallucinations -- logged, not deeply analyzed as a separate failure mode"
   ]
 }

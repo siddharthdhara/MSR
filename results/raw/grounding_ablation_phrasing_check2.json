@@ -1,0 +1,12 @@
+{
+  "high_contrast": {
+    "n_boxes": 4,
+    "plain": "Yellow",
+    "grounded": "Yellow"
+  },
+  "low_contrast": {
+    "n_boxes": 4,
+    "plain": "Red",
+    "grounded": "Red"
+  }
+}
