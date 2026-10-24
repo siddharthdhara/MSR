@@ -348,3 +348,72 @@ cd /data/sid/submission-2/AdversarialDecisionSufficiency
 cd paper && pdflatex -interaction=nonstopmode main.tex && bibtex main && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex
 pdflatex -interaction=nonstopmode supplement.tex && pdflatex -interaction=nonstopmode supplement.tex
 ```
+
+## Update (2026-10-24, same-day deadline session, 15:44-18:20 IST / 10:14-12:50 UTC): ZoomEye baseline
+## added under a hard 11:50 PM IST deadline. Real progress against the "all baselines" gap; still not
+## the full requested scope.
+
+User, same session as the paper-writing one above: "do how much ever can be done by 11:50 tonight, then
+we continue tmr." Confirmed deadline is 11:50 PM IST (18:20 UTC). Used the ~2h15m window to close exactly
+one item from the explicitly-acknowledged gap list (the previous HANDOFF entry's "what was NOT done"
+section): get one more real published method running against the benchmark.
+
+**Why ZoomEye, not V* or ActiveScope:** ZoomEye's registry entry (`literature/registry.csv`) noted it
+"supports Qwen2.5-VL" directly -- meaning it could reuse the EXACT checkpoint already cached and working
+in this project (`Qwen/Qwen2.5-VL-3B-Instruct`), rather than needing a separate model download and a
+fresh smoke-test cycle. Under a 2-hour budget, this was the highest-expected-value choice. V* uses a
+dedicated trained LLaVA-based visual-search checkpoint (`craigwu/seal_vqa_7b`/`seal_vsm_7b`) that would
+need its own download+smoke-test; ActiveScope builds on ZoomEye's own answer stage per the registry note,
+so ZoomEye was also the more foundational choice to get working first.
+
+**What happened (full detail in `reports/go_no_go.md` Follow-up 16):**
+- Cloned ZoomEye (github.com/om-ai-lab/ZoomEye) to a scratch directory. Did NOT run its own
+  `pip install -e .` (pins torch==2.6.0, would have broken this project's working torch 2.7.0 env).
+  Vendored 6 files into `ads/models/vendor_zoomeye/`, rewrote imports into this project's namespace,
+  patched `flash_attention_2` -> `sdpa` (flash-attn not installed, judged too time-risky to build from
+  source under the deadline), and stubbed an unused LLaVA-only import path (never instantiated).
+- Built `ads/models/zoomeye_runner.py` + `scripts/zoomeye_baseline.py` (same resumable JSONL pattern as
+  every other baseline script in this project).
+- Smoke-tested on a clean scene (correct answer) and one decoy case (correct answer) before committing
+  to the full run.
+- Ran the full 208-case batch via `tmux` (session `ads_zoomeye`) + `Monitor`; completed in ~13 minutes
+  wall-clock, **zero errors across all 208 calls**.
+- **Result: 72.1% correct on high-contrast cases [n=104], 0.0% on low-contrast cases [n=104]** -- the
+  same qualitative floor as every other method tested. On the matched 80-case subset, ZoomEye's overall
+  rate (36.2%) does not beat the raw direct-prompt baseline's overall rate on the same subset (42.5%).
+- Added `table_zoomeye()` to `scripts/aggregate.py`, regenerated figures, added a new paragraph +
+  table to `paper/sec/6_sam3.tex`, updated the abstract and limitations, recompiled `main.pdf` (now 11
+  pages) and `supplement.pdf` cleanly (0 undefined refs/citations).
+
+**Honest accounting against the user's literal "all baselines/models/datasets/ablations" request:**
+ONE more real baseline is now in the paper (ZoomEye), bringing the total to 6 real, independently-run
+methods (direct prompt, ambiguity prompt, VLM-enumerate-recompute, Florence-2, SAM3, ZoomEye). This is
+real progress, not cosmetic -- but it is still not "all baselines relevant from 2024-2026" (the seed
+list in `literature/registry.csv` has ~15 entries; 9 remain unverified/unrun: AdaptVision, DeepEyes,
+Q-Zoom, BCEA, LensVLM, ActiveScope, RACQUET, Ref-Adv, GREx/ReLA, VQ-FocusAmbiguity/ClearVQA, RIO-Bench,
+EVICT -- some of these are datasets or diagnostic works, not models, per the registry's own
+`applicability` column, but several are real candidate baselines not yet attempted). Still only 2 model
+families, 1 real detector (SAM3) plus 1 domain-mismatched one (Florence-2), and no A01-A24 ablation
+matrix. The paper's own Related Work and Limitations sections state this explicitly -- this HANDOFF
+entry is the internal, more detailed version of the same honesty.
+
+## Precise next step for tomorrow's session
+1. **If continuing to add baselines**: V* (github.com/penghao-wu/vstar, MIT license, checkpoints
+   `craigwu/seal_vqa_7b`/`seal_vsm_7b` on HF) is the next-best candidate -- verified real, public,
+   with code, in `literature/registry.csv`. Follow the exact same pattern as
+   `ads/models/zoomeye_runner.py`: check the real repo structure first (do not assume the demo script
+   works as documented -- ZoomEye's `demo.py` needed one undocumented fix, a local snapshot directory
+   path instead of a bare HF repo ID), smoke-test on 1-2 cases before committing to a full 208-case run.
+2. **If pursuing cross-model breadth instead**: a 3rd VLM family (TASK_LIST sec.7's >=3 target; currently
+   at 2) for the grounding-overlap mechanism finding specifically, which is the paper's actual positive
+   contribution and the one most worth strengthening further.
+3. **If pursuing mechanism depth instead**: activation/attention-map analysis of WHY marker-object
+   overlap disrupts recognition (Section 8/Follow-up 15's open question) -- this would need a documented
+   method for extracting attention weights from Qwen2.5-VL-3B's vision encoder, not yet attempted.
+4. Any of (1)-(3): after adding results, ALWAYS rerun `scripts/aggregate.py` + `scripts/make_figures.py`
+   + the full `pdflatex`/`bibtex` recompile sequence above, and visually inspect the rendered PDF pages
+   (not just check for a clean compile) before considering the addition done -- this caught 3 real bugs
+   (LaTeX escaping, a wrong-field logic error, table overflow) earlier this session that a compile-only
+   check would have missed.
+
+No command exists yet for steps 1-3 — they are the next implementation tasks, not yet runnable.

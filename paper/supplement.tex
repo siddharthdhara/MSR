@@ -58,6 +58,11 @@ root; the script name alone is given for brevity.
         \texttt{\small florence2\_detect\_\allowbreak recompute\_\allowbreak baseline.py},
         \texttt{\small sam3\_detect\_\allowbreak recompute\_\allowbreak baseline.py}
   \item \textbf{SAM3 boundary search (Section 5):} \texttt{\small adversarial\_search\_sam3.py}
+  \item \textbf{ZoomEye baseline (Section 5):} \texttt{\small zoomeye\_baseline.py} (requires
+        independently cloning \url{https://github.com/om-ai-lab/ZoomEye} and vendoring 6 files into
+        \texttt{ads/models/vendor\_zoomeye/} with three documented local patches -- see
+        \texttt{ads/models/zoomeye\_runner.py}; not redistributed with this artifact since the
+        upstream repository has no declared license)
   \item \textbf{Cross-model grounding ablation (Section 6):}
         \texttt{\small grounding\_ablation.py},
         \texttt{\small grounding\_ablation\_\allowbreak crossmodel.py}

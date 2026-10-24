@@ -629,6 +629,37 @@ for the GO-claim's reframed contribution: set-of-marks-style grounding prompting
 technique) should prefer non-overlapping pointers (arrows, nearby labels) over bounding boxes drawn
 on top of small/fine-grained objects, at least for this model family.
 
+### Follow-up 16: a published active-search baseline (ZoomEye), run independently, under a hard deadline
+
+With a real same-day deadline (user: "do how much ever can be done by 11:50 tonight"), the single
+highest-value next step was closing the "no published active-vision baseline" gap named in every
+previous version of this document. Cloned ZoomEye (Shen et al., EMNLP 2025,
+github.com/om-ai-lab/ZoomEye) and got its official Qwen2.5-VL-3B-Instruct integration running against
+the SAME 208-case benchmark used throughout Follow-ups 13-15, under real time pressure:
+- Did NOT `pip install -e .` the upstream package (pins torch==2.6.0/torchvision==0.21.0, which would
+  have broken this project's already-working torch 2.7.0 environment for every other model). Instead
+  vendored the 6 needed files into `ads/models/vendor_zoomeye/`, rewrote their internal imports into
+  this project's namespace, and made two further local patches: `attn_implementation="flash_attention_2"`
+  -> `"sdpa"` (flash-attn not installed; building it from source was judged too time-risky under the
+  deadline, and every other model in this project already runs on `sdpa`), and wrapped an unused
+  LLaVA-specific import block in a try/except (only referenced inside method bodies of a class this
+  project never instantiates). All three patches are documented inline in the vendored files and in
+  `ads/models/zoomeye_runner.py`, and in the paper's own Limitations section -- not hidden.
+- Smoke-tested on a clean scene (correct) and a decoy-inserted scene (correct) before committing to a
+  full run. Ran the full 208-case batch via `tmux` + `Monitor`; completed in full, **zero errors**,
+  real wall-clock ~13 minutes.
+
+**Result: ZoomEye reaches 72.1% on high-contrast cases [n=104] but 0.0% on low-contrast cases [n=104] --
+the SAME qualitative pattern as every other method tested.** On the original 80-case subset (for direct
+comparison with the Table 2-equivalent baseline audit), ZoomEye's overall rate (36.2%) is close to the
+raw direct prompt's overall rate on that same subset (42.5%) -- i.e. a real, independently-run,
+published active-search method does not outperform the simplest baseline on this construction, and
+does not close the low-contrast gap either. This is now in `results/raw/zoomeye_baseline.jsonl`, added
+to `scripts/aggregate.py`'s `table_zoomeye()`, and written into `paper/sec/6_sam3.tex` as additional
+evidence for the F2/F3 NO-GO-on-the-original-hypothesis conclusion (not a new reversal -- it reinforces
+the existing NO-GO on the pixel-collision hypothesis specifically, it does not touch the separate GO
+on the grounding-overlap mechanism finding).
+
 ## F3 — decision
 
 > **REDESIGN, leaning toward GO-with-narrowed-scope** (not NO-GO, not a clean GO).

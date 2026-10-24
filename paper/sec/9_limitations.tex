@@ -12,11 +12,21 @@ mismatch between its natural-photograph training distribution and this benchmark
 explicitly rather than treat as evidence against detectors in general.
 
 \paragraph{Model and detector coverage.} We evaluate two open VLM families (Qwen2.5-VL-3B-Instruct,
-LLaVA-OneVision-0.5B) and one detector (SAM3) with statistical confirmation; we additionally tried
-Florence-2 as a detector baseline before SAM3 access was available. We did not evaluate a third VLM
-family, nor the broader 2024--2026 active-vision/grounding literature beyond the seven works we directly
-verified (Section~\ref{sec:related}); we explicitly did not include unverified comparisons rather than
-present them as settled.
+LLaVA-OneVision-0.5B), one detector (SAM3) with statistical confirmation, and one published active-
+search method (ZoomEye, run independently against the same benchmark in Section~\ref{sec:sam3}); we
+additionally tried Florence-2 as a detector baseline before SAM3 access was available. We did not
+evaluate a third VLM family, nor the broader 2024--2026 active-vision/grounding literature beyond the
+eight works we directly verified (Section~\ref{sec:related}) and the one (ZoomEye) we additionally ran;
+we explicitly did not include unverified or unreproduced comparisons rather than present them as
+settled. The ZoomEye integration required three local, documented patches to the vendored code
+(rewriting import paths into this project's namespace instead of installing the upstream package's own
+pinned dependency set, which would have conflicted with this project's already-working environment;
+substituting the standard \texttt{sdpa} attention backend for \texttt{flash\_attention\_2}, since
+building \texttt{flash-attn} from source was judged too time-risky under this session's deadline; and
+stubbing an unused LLaVA-specific import path) -- all three are documented inline in the vendored files
+and in \texttt{ads/models/zoomeye\_runner.py}. The ZoomEye repository has no declared license as of
+this writing, so the vendored integration code is not redistributed with this artifact; reproducing
+this specific baseline requires independently cloning the official repository.
 
 \paragraph{Single question-template family and single seed.} All relational questions use one of four
 fixed phrasings (leftmost/rightmost/topmost/bottommost) and one base rendering seed per layout; we did

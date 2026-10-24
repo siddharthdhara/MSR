@@ -60,14 +60,53 @@ contrast. Source: \texttt{results/raw/sam3\_adversarial\_search.json}.}
 \label{fig:sam3-boundary}
 \end{figure}
 
+\paragraph{A published active-vision baseline on the same benchmark.} The baselines above either bypass
+the VLM's own reasoning (symbolic recompute) or use no active visual search at all (direct prompt). We
+additionally run ZoomEye~\cite{zoomeye} (EMNLP 2025), a training-free, tree-structured active-search
+method, using its official Qwen2.5-VL-3B-Instruct integration, on the full $208$-case expanded benchmark
+(Section~\ref{sec:benchmark}) -- the same backbone as our other Qwen2.5-VL-3B-Instruct experiments, so
+any difference from the raw direct-prompt baseline is attributable to ZoomEye's active-search procedure,
+not a different underlying model.
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\linewidth}{!}{%
+\input{../results/tables/table_zoomeye.tex}%
+}
+\caption{ZoomEye~\cite{zoomeye}, official Qwen2.5-VL-3B-Instruct integration, on both the original
+80-case subset (for direct comparison with Table~\ref{tab:main-baselines}) and the full 208-case
+expanded benchmark. Zero errors across all 208 calls. Source:
+\texttt{results/raw/zoomeye\_baseline.jsonl}.}
+\label{tab:zoomeye}
+\end{table}
+
+\textbf{Result: ZoomEye reaches $72.1\%$ on high-contrast cases but, like every other method evaluated,
+$0.0\%$ on low-contrast cases} (Table~\ref{tab:zoomeye}; $n{=}104$ each). Its high-contrast accuracy
+($72.1\%$) is above the VLM-enumeration and Florence-2 baselines but below the raw direct prompt's
+high-contrast rate on the original 80-case design ($85.0\%$ before the benchmark was expanded; see
+Section~\ref{sec:grounding} for the expanded-benchmark direct-prompt numbers) and below SAM3's
+detection-pipeline rate. On the matched 80-case subset, ZoomEye's overall rate ($36.2\%$) is close to
+the raw direct prompt's overall rate on that same subset ($42.5\%$, Table~\ref{tab:main-baselines}) --
+i.e., for this specific additive-decoy construction, a published training-free active-search method does
+not outperform the simplest possible baseline, and neither reaches SAM3's detection-based rate. This is
+additional, independently-run evidence for this section's main conclusion: existing published methods
+(whether detection-based or active-search-based) do not leave an exploitable gap on the high-contrast
+regime, and none of the methods we tested -- including a real, published active-vision method -- solve
+the low-contrast regime.
+
 \paragraph{Conclusion for the original hypothesis: negative.} A real, previously-gated, off-the-shelf
 detector, combined with a trivial symbolic recompute (no training, no search, no active vision), already
 resolves this benchmark's \textsc{changed\_unique} cases to a large majority, and a dedicated search for a
 broader adversarial gap found none -- the residual is a narrow, smoothly-bounded, ordinary
-detection-sensitivity limit. Per the standard principle that a hypothesis should be abandoned once a
-strong existing baseline already explains the data, we conclude the original exact-collision /
-general-small-decoy-blind-spot hypothesis is \textbf{not supported}: building a new acquisition method to
-chase the residual $2$\,px/low-contrast gap, when SAM3 plus a trivial recompute already handles everything
-else, would not constitute a genuine advance over the existing baseline. We report this plainly as a
-negative result for the project's original framing, and turn in Section~\ref{sec:grounding} to a
-different, narrower question that this detection-level analysis leaves open.
+detection-sensitivity limit. A published active-search method (ZoomEye) run independently on the same
+benchmark does not change this picture: it does not outperform the simplest baseline on the matched
+subset and does not solve the low-contrast regime either. Per the standard principle that a hypothesis
+should be abandoned once a strong existing baseline already explains the data, we conclude the original
+exact-collision / general-small-decoy-blind-spot hypothesis is \textbf{not supported}: building a new
+acquisition method to chase the residual $2$\,px/low-contrast gap, when SAM3 plus a trivial recompute
+already handles everything else and no tested method (including a published active-search baseline)
+closes that gap either, would not constitute a genuine advance over the existing baselines. We report
+this plainly as a negative result for the project's original framing, and turn in
+Section~\ref{sec:grounding} to a different, narrower question that this detection-level analysis leaves
+open.

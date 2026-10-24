@@ -7,7 +7,10 @@ pass finds this hypothesis does not hold: no exact byte-identical processor-leve
 a 14-point decoy size/resolution sweep on Qwen2.5-VL-3B-Instruct (Section~\ref{sec:f1}), and a real
 open-vocabulary detector (SAM3~\cite{sam3}) combined with a trivial symbolic recompute already resolves
 76--87.5\% of a constructed 80-case referential-decision benchmark, with the residual explained by an
-ordinary, smoothly-bounded detection-sensitivity floor rather than an adversarial blind spot
+ordinary, smoothly-bounded detection-sensitivity floor rather than an adversarial blind spot; a
+published training-free active-search method (ZoomEye~\cite{zoomeye}), run independently on the same
+benchmark with the identical VLM backbone, reaches $72.1\%$ on high-contrast cases but likewise $0\%$ on
+low-contrast cases, and does not outperform the simplest direct-prompt baseline on the matched subset
 (Section~\ref{sec:sam3}). Pushing further, we isolate a different and more specific phenomenon: when a
 VLM is shown \emph{correct}, explicitly-marked object detections and asked a simple relational question
 (\emph{e.g.}, ``what color is the leftmost object''), it does not reliably do better than without any

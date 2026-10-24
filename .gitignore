@@ -25,3 +25,10 @@ paper/*.bbl
 paper/*.fls
 paper/*.fdb_latexmk
 paper/*.synctex.gz
+
+# Vendored ZoomEye source (github.com/om-ai-lab/ZoomEye): the upstream repo has NO LICENSE
+# file/declared license as of 2026-10-24, so we do not have clear redistribution rights.
+# Kept locally for reproducibility of this session's results, but not committed. A future
+# session should either get explicit permission from the authors, find a declared license,
+# or reimplement the needed logic independently before committing vendored code.
+ads/models/vendor_zoomeye/

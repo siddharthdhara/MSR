@@ -336,6 +336,70 @@ def table_layouts():
 
 
 # ---------------------------------------------------------------------------
+# Table: ZoomEye (EMNLP 2025) baseline on the 208-case expanded benchmark,
+# compared against the direct-prompt and SAM3+recompute baselines on the
+# SAME cases for a fair, matched comparison.
+# ---------------------------------------------------------------------------
+ORIGINAL_LAYOUTS_FOR_80CASE = {"L0_diagonal", "L1_horizontal_spread", "L2_vertical_spread", "L3_four_corners_ish"}
+
+
+def table_zoomeye():
+    path = RAW / "zoomeye_baseline.jsonl"
+    if not path.exists():
+        return None
+    df_full = load_jsonl(path)
+    df_full = df_full[df_full.status == "OK"]
+    if len(df_full) == 0:
+        return None
+    # Also report the original-4-layout (n=80) subset for a clean, matched comparison
+    # against Table 2's direct-prompt/SAM3 numbers, which predate the 4 added layouts.
+    df80 = df_full[df_full.layout.isin(ORIGINAL_LAYOUTS_FOR_80CASE)]
+    if len(df80) > 0:
+        k80 = (df80.outcome == "CORRECT").sum()
+        lo80, hi80 = wilson_ci(k80, len(df80))
+    else:
+        k80 = 0
+        lo80, hi80 = float("nan"), float("nan")
+
+    df = df_full
+    n_total = len(df)
+    k = (df.outcome == "CORRECT").sum()
+    lo, hi = wilson_ci(k, n_total)
+
+    hc = df[df.color == "yellow_high_contrast"]
+    lc = df[df.color == "near_background_low_contrast"]
+    k_hc, n_hc = (hc.outcome == "CORRECT").sum(), len(hc)
+    k_lc, n_lc = (lc.outcome == "CORRECT").sum(), len(lc)
+    lo_hc, hi_hc = wilson_ci(k_hc, n_hc)
+    lo_lc, hi_lc = wilson_ci(k_lc, n_lc)
+
+    n_error = (df.outcome == "ERROR").sum()
+
+    out = {
+        "n": n_total, "k": int(k), "rate": k / n_total if n_total else None,
+        "ci": [lo, hi], "n_errors": int(n_error),
+        "n_80case_subset": len(df80), "k_80case_subset": int(k80),
+        "rate_80case_subset": (k80 / len(df80)) if len(df80) else None,
+        "ci_80case_subset": [lo80, hi80],
+        "high_contrast": {"n": int(n_hc), "k": int(k_hc), "rate": k_hc / n_hc if n_hc else None, "ci": [lo_hc, hi_hc]},
+        "low_contrast": {"n": int(n_lc), "k": int(k_lc), "rate": k_lc / n_lc if n_lc else None, "ci": [lo_lc, hi_lc]},
+    }
+    (AGG / "table_zoomeye.json").write_text(json.dumps(out, indent=2, default=str))
+
+    tex = [r"\begin{tabular}{p{4.8cm}ccc}", r"\toprule",
+           r"Method & $n$ & Overall & High-contrast \\", r"\midrule",
+           f"ZoomEye~\\cite{{zoomeye}} (Qwen2.5-VL-3B backbone), "
+           f"80-case subset & {len(df80)} & {pct_tex(k80/len(df80)) if len(df80) else 'n/a'} "
+           f"{fmt_ci(lo80,hi80)} & -- \\\\",
+           f"ZoomEye~\\cite{{zoomeye}} (Qwen2.5-VL-3B backbone), "
+           f"208-case set & {n_total} & "
+           f"{pct_tex(k/n_total)} {fmt_ci(lo,hi)} & {pct_tex(k_hc/n_hc)} {fmt_ci(lo_hc,hi_hc)} \\\\",
+           r"\bottomrule", r"\end{tabular}"]
+    (TABLES / "table_zoomeye.tex").write_text("\n".join(tex) + "\n")
+    return out
+
+
+# ---------------------------------------------------------------------------
 # Main summary
 # ---------------------------------------------------------------------------
 def main():
@@ -346,6 +410,7 @@ def main():
         "mark_density": table_mark_density(),
         "mark_style": table_mark_style(),
         "sam3_boundary": table_sam3_boundary(),
+        "zoomeye": table_zoomeye(),
     }
     (AGG / "summary.json").write_text(json.dumps(summary, indent=2, default=str))
     print("Wrote:")

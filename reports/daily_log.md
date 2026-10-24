@@ -700,3 +700,35 @@ cd /data/sid/submission-2/AdversarialDecisionSufficiency
 ```
 Next new work: update `reports/final_report.md` to include Follow-ups 14-15 as the session's final
 state.
+
+---
+
+## 2026-10-24 (same-day deadline: 11:50 PM IST / 18:20 UTC) — ZoomEye baseline added to the paper
+
+User asked for the full requested scope (all 2024-2026 baselines/models/datasets/ablations) but with an
+explicit same-day deadline: do as much real work as fits by 11:50 PM IST, continue the rest tomorrow.
+Used the ~2h15m window to add exactly one more real, independently-run published baseline (ZoomEye),
+chosen because its registry entry showed direct Qwen2.5-VL support, letting it reuse the already-cached
+checkpoint rather than needing a fresh download+smoke-test cycle under time pressure.
+
+**Completed:** vendored ZoomEye's Qwen2.5-VL integration (3 documented local patches: namespace rewrite,
+flash-attn->sdpa, stub an unused LLaVA import), built `ads/models/zoomeye_runner.py` +
+`scripts/zoomeye_baseline.py`, smoke-tested on 2 cases, ran the full 208-case batch via tmux (0 errors,
+~13 min wall-clock). Result: 72.1% high-contrast / 0.0% low-contrast -- same floor as every other method,
+does not beat the raw direct-prompt baseline on the matched 80-case subset. Added to
+`scripts/aggregate.py`, regenerated figures, added a new table+paragraph to `paper/sec/6_sam3.tex`,
+updated abstract/limitations, recompiled (`main.pdf` now 11 pages, 0 undefined refs/citations).
+
+**Honest accounting:** 6 real baselines now in the paper (was 5); literature registry still has ~9
+unverified/unrun candidate methods (AdaptVision, DeepEyes, Q-Zoom, BCEA, LensVLM, ActiveScope, RACQUET,
+Ref-Adv, RIO-Bench, EVICT — some are datasets/diagnostics per the registry's own applicability column,
+not all are model baselines). Still 2 model families, 1 real detector (SAM3). Full details and
+prioritized next-session plan (V* is the next-best baseline candidate; 3rd model family; activation-
+level mechanism work) in `reports/HANDOFF.md`.
+
+**Exact next executable command (tomorrow):**
+```
+cd /data/sid/submission-2/AdversarialDecisionSufficiency
+.venv/bin/python -m pytest tests/ -q
+```
+Then follow `reports/HANDOFF.md`'s prioritized list.
