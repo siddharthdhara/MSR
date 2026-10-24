@@ -420,3 +420,75 @@ cd /data/sid/submission-2/AdversarialDecisionSufficiency
 Next new work, once SAM3 access is approved and `HF_TOKEN` is set by the user in their own shell: build
 `ads/models/sam3_detector.py` following the `florence2_detector.py` pattern and re-run the identical
 80-case batch for a direct comparison. Until then: 3rd model family runner, or a less-toy scene generator.
+
+---
+
+## 2026-10-24 (session 1, continued yet further still again, yet again — real SAM3 result, decision flip)
+
+User asked to continue without stopping. SAM3 gated access was approved on HF's side; getting a working
+credential into this session required several exchanges (an invalid `HF_TOKEN` shadowing a valid login,
+then a fresh token + re-login) — documented in full in `reports/HANDOFF.md` and earlier conversation
+turns, including a security note that `reports/creds.txt` was NEVER read or used despite repeated asks;
+access was instead obtained and verified via `hf auth login` + `huggingface_hub.whoami()`.
+
+**Completed (real, evidenced):**
+- Verified SAM3 access: `huggingface_hub.whoami()` returned the real account `siddharthdhara17`;
+  `model_info('facebook/sam3')` confirmed gated access granted.
+- Built `ads/models/sam3_detector.py` (real `Sam3Model`/`Sam3Processor`, natively supported by
+  `transformers` 5.16.1, no patches needed — unlike Florence-2's checkpoint) and
+  `scripts/sam3_detect_recompute_baseline.py`, mirroring the Florence-2 baseline's structure exactly.
+- Sanity-checked: "colored shape" concept prompt finds all 3 ground-truth objects on the clean scene
+  (0.90-0.92 confidence); spot-checked the decoy-insertion cases directly and found SAM3 DOES detect
+  the decoy in 3 of 4 conditions (unlike Florence-2's 0 of 4) before committing to the full batch.
+- Ran the full 80-case batch in a fifth detached `tmux` session (`ads_sam3`), used `Monitor` to wait.
+  **Result: 61/80 = 76.2% correct [Wilson 95% CI 65.9,84.2%]. Broken down: 100% correct on
+  high-contrast decoys (either size, n=40) and on low-contrast-8px (n=20); only 5% correct (1/20) on
+  the single hardest cell, low-contrast-2px.** `results/raw/sam3_detect_recompute_baseline.jsonl`.
+- **This is a real reversal, reported plainly rather than smoothed over:** the previous version of
+  `reports/go_no_go.md` leaned toward GO (the VLM failure survived every stress test tried so far).
+  The real SAM3 result changes that. TASK_LIST sec.4 F2 explicitly instructs: if SAM3 candidate
+  enumeration already fixes collisions, this becomes a benchmark/evaluation study, not a new-method
+  paper. SAM3 + a trivial symbolic recompute does fix it on 76% of this sweep and 100% on 3 of 4
+  size/contrast cells — a strong existing baseline the original framing hadn't accounted for.
+- Rewrote `reports/go_no_go.md` (Follow-up 8 + fully revised header/F3 acknowledging the reversal),
+  `reports/state.json` (decision field changed to lean NO-GO-on-novelty pending one more check),
+  `reports/HANDOFF.md` accordingly.
+
+**Numeric evidence summary (updated best/worst framing):**
+- Best/most decision-relevant finding: a real, correctly-deployed, gated-and-now-properly-accessed
+  detector (SAM3) solves the vast majority of this synthetic benchmark's instances of the central
+  phenomenon. This is strong, direct evidence against "a new method is needed here" in its original
+  framing.
+- Worst/limiting finding (i.e. what keeps this from being a clean NO-GO): one specific cell (2px size +
+  low contrast) still fails 95% of the time, and that gap has NOT been adversarially stress-tested —
+  the grid tested was arbitrary (2 sizes x 2 contrasts), not an adversarial search against the
+  SAM3+recompute pipeline specifically. A real adversarial attacker might find a wider failure region
+  than this one grid cell happens to show.
+
+**Decision: REVERSED from REDESIGN-leaning-GO to REDESIGN-leaning-NO-GO-on-novelty**, pending one
+decisive remaining check: an adversarial (not grid) search against the SAM3+recompute pipeline. If that
+search can't meaningfully widen the gap beyond the one corner found here, the honest conclusion is
+NO-GO-on-novelty with a benchmark/evaluation-study framing, not a new-method paper.
+
+**Remaining tasks:** adversarial search against SAM3+recompute (the decisive next step); 3rd model
+family; less-toy scene generator; everything else in TASK_LIST P07-P14 remains NOT STARTED.
+
+**Novelty/theory GO status:** REDESIGN, now leaning NO-GO-on-novelty rather than GO — a genuine,
+evidence-driven reversal from the previous session entry, not a cosmetic update.
+
+**Baseline status:** 5 of ~10 registry methods tested (direct prompt; ambiguity prompt; VLM-enumerate+
+recompute; Florence-2 detector+recompute; REAL SAM3 detector+recompute). SAM3 specifically now DONE,
+not blocked.
+
+**What cannot yet be concluded:** whether an adversarial (not grid) search against SAM3+recompute
+widens the gap beyond the single 2px/low-contrast cell found here; whether this generalizes to a 3rd
+model family or a more realistic scene domain.
+
+**Exact next executable command:**
+```
+cd /data/sid/submission-2/AdversarialDecisionSufficiency
+.venv/bin/python -m pytest tests/ -q
+```
+Next new work: design and run an adversarial search (not a fixed grid) specifically targeting the
+SAM3+recompute pipeline's detection confidence/recall, to see if the narrow gap found here is the whole
+story or just the easiest-to-find corner of a bigger one.

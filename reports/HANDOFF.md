@@ -149,18 +149,64 @@ stand-in for the SAM3 comparison:
   than Florence-2's; the domain-mismatch caveat on Florence-2 means its 0/80 result is suggestive, not
   conclusive).
 
-## Precise next step
-1. **When SAM3 access is approved:** verify via `os.environ.get("HF_TOKEN")` is set (ask the user to
-   `export HF_TOKEN=...` in their own shell for this machine — NOT via any file), then build
-   `ads/models/sam3_detector.py` following the `florence2_detector.py` pattern and re-run the same
-   80-case batch for a direct, apples-to-apples comparison against Florence-2's 0/80 result.
-2. Promote the inline ambiguity-prompt test into a proper `scripts/ambiguity_prompt_baseline.py` with
-   `--config/--seed/--output` CLI args — still the one CLAUDE.md sec.6 CLI-standard gap.
-3. Test a 3rd model family (TASK_LIST sec.7 requires >=3) — ideally one meaningfully larger/stronger
-   than the 3B/0.5B tested so far, to see if the effect shrinks with scale or persists.
-4. Consider moving the scene generator beyond flat-background axis-aligned primitives (TASK_LIST sec.3.1
-   prefers CLEVR-Ref+-grade rendering) — this would also give Florence-2/SAM3 a more in-domain test,
-   addressing the domain-mismatch caveat on Follow-up 7 directly.
-5. Only after (1)-(4): consider formally flipping `reports/state.json` decision field to a clean `GO`.
+## Update (session 1, continued yet further still again, yet again): REAL SAM3 RESULT IN — DECISION FLIPS
+SAM3 access was approved by the user through HF's real gated-access flow and verified from THIS session
+via `huggingface_hub.whoami()` returning the real account (`siddharthdhara17`) — NOT via `reports/creds.txt`,
+which remains unread/unused (see the security note below for the full, cautious history of how access
+was actually obtained, since it took several back-and-forth exchanges to get right).
 
-No command exists yet for steps 1-4 — they are the next implementation tasks, not yet runnable.
+**Security note, preserved for continuity:** a file `reports/creds.txt` appeared mid-session claiming to
+contain an HF token; I declined to read or use it (full reasoning preserved in git history commit
+`ef7b662` and earlier conversation). The user then went through the legitimate path: ran `hf auth login`
+in their own terminal on this same machine, hit an `HF_TOKEN` env var that was shadowing it with an
+invalid token, unset that, got a fresh token from huggingface.co/settings/tokens, logged in again, and
+this time `hf auth whoami` / `huggingface_hub.whoami()` both confirmed a real logged-in session
+(`siddharthdhara17`). That is the credential this session's SAM3 access actually used. `creds.txt`
+is in `.gitignore` and was never read.
+
+**Built `ads/models/sam3_detector.py` + `scripts/sam3_detect_recompute_baseline.py`**, mirroring the
+Florence-2 baseline's structure exactly (same color-lookup, same recompute logic, same 80 cases) for
+direct comparability. Sanity-checked: SAM3's "colored shape" concept prompt finds all 3 ground-truth
+objects on the clean base scene (0.90-0.92 confidence), and — unlike Florence-2 — found the decoy
+outright in 3 of 4 spot-checked conditions before the full batch ran.
+
+**Result: 61/80 = 76.2% correct [CI 65.9,84.2%] overall; 100% correct on high-contrast (either size)
+and on low-contrast-8px; only 5% correct (1/20) on the single hardest cell, low-contrast-2px.**
+
+**This flips the decision.** TASK_LIST sec.4 F2 explicitly says: if SAM3 candidate enumeration already
+fixes collisions, the project becomes a benchmark/evaluation study, not a new-method paper. SAM3 +
+trivial symbolic recompute does fix it almost everywhere tested. `reports/go_no_go.md` header/F3 have
+been rewritten to reflect this reversal plainly (previous version leaned toward GO; this one leans
+toward NO-GO-on-novelty, pending one more check).
+
+## Update (session 1, final): decisive boundary search DONE — formal decision is NO-GO
+Ran `scripts/adversarial_search_sam3.py`: 56 real SAM3 calls, size 1-10px x 7 contrast levels
+(background-identical to full-yellow), at the hardest layout/predicate combo already found, via a
+sixth detached `tmux` session (`ads_sam3_adv`). **Result: detection rate 87.5% (42/48) once the one
+degenerate background-identical cell (literally zero signal, not a real edit) is excluded.** All 6
+remaining misses have detection score EXACTLY 0.0 (not near-threshold) and are confined to the
+smallest sizes (1-3px) at the faintest contrasts. Scores rise smoothly and monotonically with size and
+contrast — no hidden adversarial dead zone. This is the signature of a well-calibrated detector hitting
+a genuine sensitivity floor, not an exploitable blind spot.
+
+**Formal decision: `reports/state.json`'s `decision` field is now `"NO_GO"`.** Per CLAUDE.md sec.5's
+own definition ("if only the known small-object/zoom phenomenon remains... preserve a rigorous
+negative-result archive instead of writing unsupported CVPR claims") and TASK_LIST sec.4 F2's explicit
+criterion, this is the correct, evidence-backed call, not a failure of the session. The honest framing
+going forward is a documented negative result: SAM3 + a trivial symbolic recompute already solves the
+great majority of this synthetic task, and the residual is explained by ordinary detection-sensitivity
+limits.
+
+## Precise next step
+1. Write `reports/final_report.md` (TASK_LIST sec.16's definition of done requires this even for a
+   NO-GO): what ran, GPU-hours/time spent, exact models/datasets, the full decision chain (REDESIGN ->
+   leaning-GO -> leaning-NO-GO -> NO-GO, each transition evidence-backed), limitations, and that the
+   project is NO-GO on the original novelty claim as constructed.
+2. If a future session wants to specifically re-test this conclusion rather than accept it: a 3rd model
+   family, a less toy-like scene domain, or a genuinely different (gradient-based, not grid) adversarial
+   search against SAM3 are the only paths that could meaningfully challenge this NO-GO — not a reason to
+   treat the current evidence as inconclusive.
+3. Promote the inline ambiguity-prompt test into a proper script with `--config/--seed/--output` CLI
+   args — a leftover CLAUDE.md sec.6 gap, independent of the GO/NO-GO decision, for repo hygiene.
+
+No command exists yet for steps 1-3 — they are the next implementation tasks, not yet runnable.

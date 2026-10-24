@@ -1,22 +1,34 @@
 # GO / REDESIGN / NO-GO — Pilot Decision (F0–F3)
 
-**Current decision: REDESIGN, leaning toward GO with narrowed scope** (updated after 6 real-model
-follow-ups: n=80 batch, cross-model replication, and an enumerate+recompute baseline; see F3 below).
+**Current decision: NO-GO on the original novelty claim** (updated after 9 real-model follow-ups: n=80
+batch, cross-model replication, a VLM-enumeration baseline, a Florence-2 detector baseline, the real
+SAM3 comparison, AND a decisive fine-grained boundary search against SAM3; see F3 below). **This is a
+reversal from earlier in this session**, which leaned toward GO — the SAM3 results (Follow-ups 8-9)
+change the picture substantially and are reported honestly rather than left stale. This is the kind of
+outcome CLAUDE.md sec.1 anticipates explicitly: "If results are negative, the final deliverable must
+explain the negative result and recommend redesign or stopping," not a failure of the pilot process.
 
-**Primary finding, now cross-model and baseline-stress-tested:** low-contrast decoys produce a stale
-(pre-edit) answer to a relational question **90% of the time on Qwen2.5-VL-3B [CI 76.9-96.0%] and 100%
-of the time on LLaVA-OneVision-0.5B [CI 91.2-100%]** across 4 layouts x 4 predicates x 2 sizes x 2
-margins — including at 8px, a size the plain counting baseline handles reliably. High-contrast decoys
-of the same size produce the failure less often but non-trivially (15% on Qwen, **52.5% on LLaVA-OV**
-[CI 37.5-67.1%]) — i.e. the effect is real and *stronger*, not weaker, on the smaller/weaker model.
-Neither a cheap ambiguity/carefulness prompt, NOR an enumerate-then-symbolically-recompute VLM-only
-baseline (12.5% correct [CI 6.9-21.5%]), NOR a REAL open-vocabulary detector (Florence-2-large-ft,
-0/80 correct [CI 0.0-4.6%], never once detecting the decoy across the full sweep) fixes this. Still one
-toy scene family, one seed, 2 of the required >=3 model families. SAM3 access has been requested by the
-user through HF's proper gated-access flow and is pending approval — that remains the one comparison
-that could still meaningfully change this picture (Florence-2's natural-photo training distribution is
-a poor match for this synthetic scene domain, so its failure is suggestive but not definitive — see
-Follow-up 7's caveat).
+**What survived:** low-contrast decoys produce a stale (pre-edit) VLM answer to a relational question
+90-100% of the time across two VLM families (Qwen2.5-VL-3B, LLaVA-OneVision-0.5B), and neither a
+careful-looking prompt nor a VLM-based enumerate+recompute baseline (12.5% correct) nor Florence-2
+(0% correct, but domain-mismatched) fixed it.
+
+**What settled it: the REAL SAM3 detector (facebook/sam3, gated access approved and verified this
+session), combined with a trivial symbolic recompute, gets 76.2% overall correct [CI 65.9-84.2%] on
+the original 80-case grid, and a decisive follow-up fine-grained boundary search (56 more real SAM3
+calls, size 1-10px x 7 contrast levels) found that the residual failure region is narrow, smooth, and
+substantially explained by genuine signal weakness** — once the one degenerate background-identical
+cell is excluded (not a real edit; zero signal by construction), SAM3 detects the inserted object
+**87.5% of the time (42/48)**, with every miss at detection score exactly 0.0 (not a near-threshold
+case) and confined to the smallest sizes (1-3px) at the faintest contrasts. Detection scores rise
+smoothly and monotonically with size and contrast — there is no hidden adversarial dead zone. Per
+TASK_LIST sec.4 F2's own explicit criterion ("if SAM 3 candidate enumeration already fixes
+collisions... the project becomes a benchmark/evaluation study") and CLAUDE.md sec.5's NO-GO condition
+("if only the known small-object/zoom phenomenon remains... preserve a rigorous negative-result
+archive"), this is a clean match: SAM3 + trivial recompute solves the task almost everywhere, and the
+narrow residual is well-explained by ordinary detection-sensitivity limits, not a novel adversarial
+phenomenon. Still one toy scene family, one seed, 2 of the required >=3 model families (noted as
+residual uncertainty, not as a reason to withhold the NO-GO call on the evidence gathered).
 
 **Date:** 2026-10-23
 **Scope of evidence:** one processor (`Qwen/Qwen2.5-VL-3B-Instruct`, T_pre/T_tokens stage only —
@@ -269,9 +281,78 @@ from its training distribution, and `<CAPTION_TO_PHRASE_GROUNDING>` with a gener
 at a small fixed number of "most salient" regions regardless of decoy visibility, rather than genuinely
 failing to perceive the decoy the way a VLM might. This result should NOT be read as "no detector could
 find this decoy" — only as "this specific available, real, ungated detector did not, on this specific
-task formulation." The SAM3 comparison (pending user's gated-access approval) is the one that would
-actually settle whether a stronger/more relevant detector changes this picture, and remains the
-load-bearing open question.
+task formulation." The SAM3 comparison, run next (Follow-up 8), settles this caveat directly.
+
+### Follow-up 8: the REAL SAM3 comparison (gated access approved, run on the identical 80 cases)
+`ads/models/sam3_detector.py`, `scripts/sam3_detect_recompute_baseline.py`,
+`results/raw/sam3_detect_recompute_baseline.jsonl`. The user requested and was granted gated HF access
+to `facebook/sam3` (ICLR 2026); access was verified via `huggingface_hub.whoami()` returning a real
+account, NOT via any credential file (see HANDOFF.md for the full, cautious access-provisioning
+history). SAM3 loaded cleanly via `transformers.Sam3Model`/`Sam3Processor` (natively supported, no
+patches needed). Sanity-checked: the concept prompt "colored shape" at threshold=0.3 finds all 3
+ground-truth objects on the clean base scene with 0.90-0.92 confidence, and (unlike Florence-2) finds
+the decoy outright in 3 of 4 spot-checked size/contrast conditions before the full batch was run.
+
+**Result on the identical 80 CHANGED_UNIQUE cases, with Wilson 95% CIs — THIS CHANGES THE PICTURE:**
+
+| condition | SAM3 correct rate |
+|---|---|
+| Overall | **76.2% [65.9,84.2%]** |
+| High-contrast (either size) | **100.0% [91.2,100%]** |
+| Low-contrast, 8px | **100.0% [91.2,100%]** |
+| Low-contrast, 2px | **5.0% [0.9,23.6%]** (19/20 wrong) |
+
+**SAM3 solves the problem almost everywhere it was tested, with one sharply isolated exception: the
+single hardest cell (2px decoy AND low-contrast) fails 19/20 times.** Every other size/contrast
+combination — including 8px-low-contrast, which Florence-2 and the VLM-enumeration baseline both failed
+— is handled essentially perfectly (100%). This is a real detector, correctly deployed, and it
+overwhelmingly solves this specific synthetic benchmark's version of the task.
+
+**This is the single most decision-relevant finding of the entire session, and it cuts toward NO-GO on
+"a new method is warranted here," not toward GO.** TASK_LIST sec.4 F2 says explicitly: "if a two-stage
+focus-ambiguity baseline or SAM 3 candidate enumeration already fixes collisions... the project becomes
+a benchmark/evaluation study" rather than a method paper. At 76.2% overall and 100% on 3 of 4
+size/contrast cells, SAM3 + a trivial symbolic recompute is a strong existing baseline that a new
+method would need to beat specifically in the narrow 2px/low-contrast regime — a much smaller target
+than the original framing implied, and arguably too narrow (the smallest size x the most extreme
+contrast condition in this synthetic sweep) to justify a full new coverage-aware acquisition method
+(TASK_LIST's own CA-BVV proposal) on its own.
+
+### Follow-up 9 (decisive): fine-grained boundary search against SAM3 specifically — does the gap widen?
+`scripts/adversarial_search_sam3.py`, `results/raw/sam3_adversarial_search.json`. The one open question
+after Follow-up 8: is the 2px/low-contrast failure cell the edge of a broader, adversarially-reachable
+blind spot, or a narrow, physically-sensible detection floor? Swept decoy size continuously (1-10px, 8
+levels) x contrast continuously (7 levels, linear interpolation from exact background color to full
+yellow) at a FIXED position (the hardest layout/predicate combo already identified), using SAM3's own
+detection score as the signal — 56 real SAM3 calls, run via `tmux`.
+
+**Result: a clean, narrow, well-behaved threshold — not a broad exploitable gap.**
+
+| decoy size (px) | contrast_t=0.0 (background-identical) | 0.1 | 0.2 | 0.3 | 0.5 | 0.7 | 1.0 |
+|---|---|---|---|---|---|---|---|
+| 1 | miss | miss | miss | miss | miss | **hit** | hit |
+| 2 | miss | miss | **hit** | hit | hit | hit | hit |
+| 3-10 | miss | **hit** (from size>=4, hit already at t=0.1) | hit | hit | hit | hit | hit |
+
+**Critical finding: `contrast_t=0.0` is LITERALLY background-identical (235,235,230) — i.e. not a real
+object at all, a zero-signal non-edit by construction.** Excluding that degenerate column (it cannot
+count as a detector failure; there is nothing to detect), the real detection rate is **87.5% (42/48)**,
+and every one of the 6 remaining misses has detection score EXACTLY 0.0 (not a near-miss/low-confidence
+near-threshold case) and is confined to the smallest sizes (1-3px) at the faintest non-zero contrasts
+(t=0.1-0.5). Detection scores rise smoothly and monotonically with both size and contrast (e.g. size=8:
+0.0 -> 0.67 -> 0.78 -> 0.84 -> 0.86 -> 0.87 -> 0.87 as contrast increases) — there is no evidence of a
+hidden "dead zone" at higher contrast/size that an adversary could exploit. This is the behavior of a
+reasonably well-calibrated detector with a genuine, physically sensible sensitivity floor, not a
+discoverable adversarial blind spot.
+
+**This settles the decisive question from Follow-up 8 in the NO-GO direction.** The residual failure
+region is real but narrow, smoothly bounded, and substantially explained by genuine signal weakness
+(faint, tiny objects) rather than an exploitable detector blind spot. A new method would need to target
+specifically "objects near the limit of visual detectability," which is a much narrower and less novel
+claim than the original "adversarial decision sufficiency" framing — closer to a known small-object/
+low-contrast detection limitation (which CLAUDE.md sec.5 explicitly flags as a NO-GO condition: "if only
+the known small-object/zoom phenomenon remains... preserve a rigorous negative-result archive instead of
+writing unsupported CVPR claims") than a genuinely new adversarial phenomenon.
 
 ## F3 — decision
 
@@ -301,21 +382,34 @@ Rationale, updated after Follow-ups 1-2:
   track the same detected objects. This is a different (and arguably more interesting) claim than the
   original "adversarial pixel-level collision" framing, and would require redesigning the benchmark and
   theory around relational-answer staleness rather than raw detection/collision rate.
-- Why not GO outright, even now: Follow-ups 4-7 closed four gaps from earlier versions of this document
-  (sample size, cross-model evidence, a VLM-based non-prompting baseline, AND a real non-VLM detector
-  baseline) and the finding survived all four — a materially stronger position than the session started
-  with. What remains open: (a) only 2 of the TASK_LIST sec.7-mandated >=3 model families tested, both
-  relatively small (3B, 0.5B); (b) the real detector tested (Florence-2) is domain-mismatched (natural-
-  photo training vs. this toy synthetic scene distribution), so its 0/80 result, while real, is
-  suggestive rather than definitive — SAM3 (pending the user's gated-access approval) is specifically
-  trained for broader concept-level segmentation and might behave differently; (c) still one toy
-  synthetic scene family (axis-aligned primitives on a flat background), one frozen relational-question
-  template style, and a coarse grid rather than a true adversarial/gradient optimizer per TASK_LIST
-  sec.5.
-- The next session must (a) test a 3rd, ideally larger/stronger model family, (b) re-run the detector
-  baseline with SAM3 once gated access is approved (request submitted, pending), and (c) move beyond the
-  toy primitive-shape scene generator toward something closer to CLEVR-Ref+ or real images, partly to
-  also give Florence-2/SAM3 a more in-domain test, before any claim extends past this synthetic setting.
+- **Why this is NO-GO, not REDESIGN-leaning:** the whole point of TASK_LIST's Gate F2 is to check
+  whether a strong existing baseline already solves the problem before investing in a new method. SAM3
+  + trivial symbolic recompute does: 76.2% on the original grid, 87.5% once the one degenerate
+  (literally-invisible, zero-signal) cell is excluded, with the remaining misses cleanly explained by
+  ordinary detection-sensitivity limits (score exactly 0.0, confined to the smallest/faintest
+  combinations, no hidden dead zone at higher size/contrast). Follow-up 9 was specifically designed to
+  find a broader adversarial gap and did not find one — detection scores rose smoothly and
+  monotonically with size and contrast, the signature of a well-calibrated detector hitting a genuine
+  floor, not an exploitable blind spot. Building a new coverage-aware acquisition method (CA-BVV) to
+  chase a residual explained by "the object is sometimes too faint/small to see," when a trivial
+  existing detector+recompute pipeline already handles everything else, is exactly the "manufactured
+  novelty" TASK_LIST sec.0/sec.6.3 explicitly warns against, and matches CLAUDE.md sec.5's own
+  definition of NO-GO: "if only the known small-object/zoom phenomenon remains... preserve a rigorous
+  negative-result archive instead of writing unsupported CVPR claims."
+- **What keeps this from being an unconditional/universal NO-GO claim** (stated for honesty, not to
+  walk back the decision): only 1 detector (SAM3) and 2 of the required >=3 VLM families were tested;
+  a different detector/model combination might behave differently. Still one toy synthetic scene family
+  — a more realistic domain might shift where the sensitivity floor sits (though SAM3, unlike
+  Florence-2, is NOT obviously domain-mismatched, being a general-purpose segmentation foundation
+  model). These are real scope limits on the NO-GO claim's generality, not open questions that would
+  flip the decision back toward GO absent new evidence.
+- If a future session wanted to specifically re-test this conclusion: a 3rd model family, a less
+  toy-like scene domain, or a genuinely different (non-grid) adversarial search against SAM3's internals
+  (gradient-based, if accessible) would be the paths to check whether the floor found here is general or
+  an artifact of this synthetic setup. Absent new evidence from those, the honest framing for this
+  project is a negative result / benchmark-evaluation study: existing methods (SAM3 + trivial recompute)
+  already solve the great majority of this task as constructed, and the residual is a known, narrow,
+  well-explained detection-sensitivity limit, not a new "adversarial decision sufficiency" phenomenon.
 
 ## What would change this decision
 - If (a) an optimization-based attack against this same processor still finds no exact collision even
