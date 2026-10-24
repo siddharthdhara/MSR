@@ -417,3 +417,18 @@ entry is the internal, more detailed version of the same honesty.
    check would have missed.
 
 No command exists yet for steps 1-3 — they are the next implementation tasks, not yet runnable.
+
+## V* feasibility check (2026-10-24, ~16:10 UTC): BLOCKED, not attempted further
+Cloned github.com/penghao-wu/vstar (MIT). Verified hard blockers, no V* code was run or committed:
+- requirements pin torch==2.1.1 / transformers==4.31.0 / numpy==1.24.2; only Python 3.12 exists on this
+  host and `pip download torch==2.1.1` finds no cp312 wheel (earliest available: 2.2.0).
+- GPU is RTX PRO 6000 Blackwell (sm_120); this env's torch 2.7.0+cu128 lists sm_120, torch 2.1.1
+  (cu118/cu121) cannot run on it regardless.
+- V* bundles its own LLaVA-Llama / SAM-style prompt encoder / OwlViT code (VisualSearch/model/*) written
+  against transformers 4.31. A separate old venv is impossible, so the only path is PORTING that code
+  to torch 2.7 + transformers 5.x (multi-hour interactive debugging; tmux cannot help, it only keeps
+  already-working jobs alive).
+Options for tomorrow: (a) port V* in a live session, (b) try a candidate baseline whose code targets
+modern transformers (check ActiveScope: configs for Qwen3-VL / InternVL2.5, built on ZoomEye's answer
+stage, so the ZoomEye integration may be reusable), (c) 3rd VLM family, (d) activation-level mechanism work.
+Option (b) is the recommended next step. Note ZoomEye upstream has no LICENSE; ActiveScope license unchecked.
