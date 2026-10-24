@@ -1,0 +1,51 @@
+{
+  "n_errors": 0,
+  "overall": {
+    "n": 208,
+    "k_direct": 87,
+    "k_activescope": 74,
+    "ci_direct": [
+      0.35330977203676606,
+      0.48619284379077066
+    ],
+    "ci_activescope": [
+      0.29386313438414013,
+      0.4229061876644541
+    ],
+    "only_activescope_correct": 8,
+    "only_direct_correct": 21,
+    "mcnemar_p": 0.0241195447742939
+  },
+  "high_contrast": {
+    "n": 104,
+    "k_direct": 87,
+    "k_activescope": 74,
+    "ci_direct": [
+      0.753736372433573,
+      0.8953646390465073
+    ],
+    "ci_activescope": [
+      0.6181654431122143,
+      0.7898409069609791
+    ],
+    "only_activescope_correct": 8,
+    "only_direct_correct": 21,
+    "mcnemar_p": 0.0241195447742939
+  },
+  "low_contrast": {
+    "n": 104,
+    "k_direct": 0,
+    "k_activescope": 0,
+    "ci_direct": [
+      0.0,
+      0.03562135437245191
+    ],
+    "ci_activescope": [
+      0.0,
+      0.03562135437245191
+    ],
+    "only_activescope_correct": 0,
+    "only_direct_correct": 0,
+    "mcnemar_p": NaN
+  }
+}

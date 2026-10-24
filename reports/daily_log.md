@@ -732,3 +732,21 @@ cd /data/sid/submission-2/AdversarialDecisionSufficiency
 .venv/bin/python -m pytest tests/ -q
 ```
 Then follow `reports/HANDOFF.md`'s prioritized list.
+
+---
+
+## 2026-10-24 ~16:25 UTC: ActiveScope baseline
+- Cloned jasmine-ww/ActiveScope (no LICENSE -> vendored copy in ads/models/vendor_activescope/, git-ignored;
+  .venv_as also git-ignored). Backbone: Qwen3-VL-4B-Instruct downloaded (8.9 GB, ungated).
+- Calls the repo's own per-image functions in-process (stage1 `target_iterate_attention_qwen2_5`, stage2
+  `ZoomModelQwenVL.free_form_using_bbox`) via `ads/models/activescope_runner.py`; matched direct baseline =
+  same model, `free_form_using_bbox(img, q, [])`.
+- Env recipe for `.venv_as` (python3 -m venv --system-site-packages): transformers==4.57.1,
+  huggingface-hub<1.0, accelerate==1.15.0, pyopenssl upgraded (system pyOpenSSL/cryptography clash),
+  spacy+en_core_web_sm, qwen-vl-utils. decord stubbed (no py3.12 wheel).
+- Result: see go_no_go.md Follow-up 17 and paper Sec. 6 (Table 4). paper recompiled clean (11 pages).
+- Still NOT done vs. the original ask: V* (needs porting to torch 2.7/transformers 5), AdaptVision, DeepEyes,
+  Q-Zoom, BCEA, LensVLM etc.; 3rd VLM family; A01-A24; activation-level mechanism analysis.
+- Caveat to fix: ActiveScope result is on a different backbone than the main Qwen2.5-VL experiments; the
+  marker-overlap ablations were NOT rerun on Qwen3-VL. A natural next step is running grounding_ablation
+  on Qwen3-VL-4B (a 3rd VLM family for the main finding) using .venv_as.

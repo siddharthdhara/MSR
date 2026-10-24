@@ -32,3 +32,7 @@ paper/*.synctex.gz
 # session should either get explicit permission from the authors, find a declared license,
 # or reimplement the needed logic independently before committing vendored code.
 ads/models/vendor_zoomeye/
+
+# ActiveScope vendored source: upstream repo has NO LICENSE file (checked 2026-10-24); not redistributable.
+ads/models/vendor_activescope/
+.venv_as/

@@ -399,6 +399,47 @@ def table_zoomeye():
     return out
 
 
+
+# ---------------------------------------------------------------------------
+# Table: ActiveScope (ICML 2026) vs matched direct answering, both on Qwen3-VL-4B-Instruct
+# (different backbone from the Qwen2.5-VL experiments: the official ActiveScope release targets Qwen3-VL).
+# ---------------------------------------------------------------------------
+def table_activescope():
+    path = RAW / "activescope_baseline.jsonl"
+    if not path.exists():
+        return None
+    df = load_jsonl(path)
+    n_err = int((df.status == "ERROR").sum())
+    df = df[df.status == "OK"]
+    if len(df) == 0:
+        return None
+    def block(d):
+        n = len(d)
+        kd, ka = (d.outcome_direct == "CORRECT").sum(), (d.outcome_activescope == "CORRECT").sum()
+        only_a = ((d.outcome_direct != "CORRECT") & (d.outcome_activescope == "CORRECT")).sum()
+        only_d = ((d.outcome_direct == "CORRECT") & (d.outcome_activescope != "CORRECT")).sum()
+        return {"n": n, "k_direct": int(kd), "k_activescope": int(ka),
+                "ci_direct": wilson_ci(kd, n), "ci_activescope": wilson_ci(ka, n),
+                "only_activescope_correct": int(only_a), "only_direct_correct": int(only_d),
+                "mcnemar_p": mcnemar_p(only_a, only_d)}
+    hc = df[df.color == "yellow_high_contrast"]
+    lc = df[df.color == "near_background_low_contrast"]
+    out = {"n_errors": n_err, "overall": block(df), "high_contrast": block(hc), "low_contrast": block(lc)}
+    (AGG / "table_activescope.json").write_text(json.dumps(out, indent=2, default=str))
+    tex = [r"\begin{tabular}{lcccc}", r"\toprule",
+           r"Method (Qwen3-VL-4B) & $n$ & Overall & High-contrast & Low-contrast \\", r"\midrule"]
+    for label, k, ci_ in [("Direct answer", "k_direct", "ci_direct"),
+                          ("ActiveScope~\\cite{activescope}", "k_activescope", "ci_activescope")]:
+        cells = []
+        for key in ["overall", "high_contrast", "low_contrast"]:
+            b = out[key]
+            lo, hi = b[ci_]
+            cells.append(f"{pct_tex(b[k]/b['n'])} {fmt_ci(lo,hi)}")
+        tex.append(f"{label} & {out['overall']['n']} & " + " & ".join(cells) + r" \\")
+    tex += [r"\bottomrule", r"\end{tabular}"]
+    (TABLES / "table_activescope.tex").write_text("\n".join(tex) + "\n")
+    return out
+
 # ---------------------------------------------------------------------------
 # Main summary
 # ---------------------------------------------------------------------------
@@ -411,6 +452,7 @@ def main():
         "mark_style": table_mark_style(),
         "sam3_boundary": table_sam3_boundary(),
         "zoomeye": table_zoomeye(),
+        "activescope": table_activescope(),
     }
     (AGG / "summary.json").write_text(json.dumps(summary, indent=2, default=str))
     print("Wrote:")

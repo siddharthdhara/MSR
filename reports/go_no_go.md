@@ -660,6 +660,20 @@ evidence for the F2/F3 NO-GO-on-the-original-hypothesis conclusion (not a new re
 the existing NO-GO on the pixel-collision hypothesis specifically, it does not touch the separate GO
 on the grounding-overlap mechanism finding).
 
+### Follow-up 17: ActiveScope (ICML 2026) vs matched direct answering, Qwen3-VL-4B-Instruct
+
+Second published training-free method, run on the same 208 cases (`scripts/activescope_baseline.py`,
+`results/raw/activescope_baseline.jsonl`, 0 errors). Backbone is Qwen3-VL-4B (the official release
+targets Qwen3-VL), so BOTH conditions use that backbone; not comparable to the Qwen2.5-VL numbers.
+Needed a second venv (`.venv_as`, transformers 4.57.1; torch 2.7+cu128 reused): the repo's hooked
+forward re-implements Qwen3-VL internals and breaks on transformers 5.16 (`get_image_features` unpack
+error). Local patches: declare `mm_token_type_ids` in `prepare_inputs_for_generation_new`; inert
+`decord` stub. Upstream has no LICENSE -> vendor dir git-ignored.
+**Result:** high-contrast direct 83.7% vs ActiveScope 71.2% (21 regress vs 8 improve, McNemar p=0.024);
+low-contrast 0%/0%. 73/208 cases had no extracted target (no crop), 135 localized one region.
+No mechanism analysis done. Reinforces the NO-GO on a new acquisition method for the original
+hypothesis; does not change the GO on the marker-overlap finding.
+
 ## F3 — decision
 
 > **REDESIGN, leaning toward GO-with-narrowed-scope** (not NO-GO, not a clean GO).

@@ -95,13 +95,44 @@ additional, independently-run evidence for this section's main conclusion: exist
 regime, and none of the methods we tested -- including a real, published active-vision method -- solve
 the low-contrast regime.
 
+\paragraph{A second published method, ActiveScope, on a matched backbone.} ActiveScope~\cite{activescope}
+(ICML 2026) is a training-free two-stage pipeline (attention-based localization of question-derived
+targets, then region-aware answering). Its official release targets Qwen3-VL rather than Qwen2.5-VL, so
+we run it on Qwen3-VL-4B-Instruct \emph{and} run the same backbone with plain direct answering on the
+identical $208$ cases and question text, so the comparison isolates ActiveScope's procedure (this is a
+different backbone from the Qwen2.5-VL experiments above; numbers are not comparable across backbones).
+Running it required a separate environment with transformers~4.57.1, because the released attention-hook
+code re-implements Qwen3-VL internals against that API (the main environment's transformers~5.16 raises
+an unpack error in the hooked forward); zero errors across all $208$ cases.
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\linewidth}{!}{%
+\input{../results/tables/table_activescope.tex}%
+}
+\caption{ActiveScope vs.\ direct answering, both Qwen3-VL-4B-Instruct, same $208$ cases. Source:
+\texttt{results/raw/activescope\_baseline.jsonl}.}
+\label{tab:activescope}
+\end{table}
+
+\textbf{Result: ActiveScope does not help and is significantly worse than direct answering on
+high-contrast cases} ($83.7\%\to71.2\%$; $21$ cases regress from correct to incorrect versus $8$ that
+improve; paired McNemar $p{=}0.024$), and both are at $0.0\%$ on low-contrast cases
+(Table~\ref{tab:activescope}). For descriptive context only: on $73/208$ cases ($35\%$) its target
+extractor returned no target (so it answered with no localized crop), and on the remaining $135$ it
+localized exactly one region; we did not analyze \emph{why} localization hurts on relational queries such
+as ``leftmost object'', and offer no mechanism claim. This matches the direction of
+Section~\ref{sec:grounding} (adding localized visual evidence can reduce accuracy here) but is a
+different method and backbone, so we do not treat it as a replication of the marker-overlap effect.
+
 \paragraph{Conclusion for the original hypothesis: negative.} A real, previously-gated, off-the-shelf
 detector, combined with a trivial symbolic recompute (no training, no search, no active vision), already
 resolves this benchmark's \textsc{changed\_unique} cases to a large majority, and a dedicated search for a
 broader adversarial gap found none -- the residual is a narrow, smoothly-bounded, ordinary
-detection-sensitivity limit. A published active-search method (ZoomEye) run independently on the same
-benchmark does not change this picture: it does not outperform the simplest baseline on the matched
-subset and does not solve the low-contrast regime either. Per the standard principle that a hypothesis
+detection-sensitivity limit. Two published training-free methods (ZoomEye, and ActiveScope on a matched
+Qwen3-VL backbone) run independently on the same benchmark do not change this picture: neither
+outperforms direct answering, and neither solves the low-contrast regime. Per the standard principle that a hypothesis
 should be abandoned once a strong existing baseline already explains the data, we conclude the original
 exact-collision / general-small-decoy-blind-spot hypothesis is \textbf{not supported}: building a new
 acquisition method to chase the residual $2$\,px/low-contrast gap, when SAM3 plus a trivial recompute
