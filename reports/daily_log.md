@@ -766,3 +766,7 @@ Then follow `reports/HANDOFF.md`'s prioritized list.
 - NOT done: V* (blocked, needs porting), AdaptVision (Apache-2.0, pins transformers 4.51; needs model download),
   Q-Zoom, BCEA, LensVLM, Entropy-Gradient Grounding (github.com/merci00001/entropy-gradient-grounding, no license),
   3rd VLM family for the marker-overlap finding, A01-A24, activation-level mechanism.
+
+---
+
+## 2026-10-25: V*, AdaptVision, Q-Zoom, Visual Funnel added (see HANDOFF.md update of this date)

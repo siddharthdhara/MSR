@@ -11,26 +11,19 @@ failure to detect the decoy at all (Section~\ref{sec:sam3}) is itself partly att
 mismatch between its natural-photograph training distribution and this benchmark, which we flag
 explicitly rather than treat as evidence against detectors in general.
 
-\paragraph{Model and detector coverage.} We evaluate two open VLM families (Qwen2.5-VL-3B-Instruct,
-LLaVA-OneVision-0.5B), one detector (SAM3) with statistical confirmation, and three published methods
-(ZoomEye on Qwen2.5-VL-3B; ActiveScope on Qwen3-VL-4B against a matched direct baseline; and
-DeepEyes-7B via a re-implemented rollout loop, compared descriptively against the 3B baseline; all run
-independently in Section~\ref{sec:sam3}); we
-additionally tried Florence-2 as a detector baseline before SAM3 access was available. We did not
-evaluate a third VLM family, nor the broader 2024--2026 active-vision/grounding literature beyond the
-eight works we directly verified (Section~\ref{sec:related}) and the one (ZoomEye) we additionally ran;
-we explicitly did not include unverified or unreproduced comparisons rather than present them as
-settled. The ZoomEye integration required three local, documented patches to the vendored code
-(rewriting import paths into this project's namespace instead of installing the upstream package's own
-pinned dependency set, which would have conflicted with this project's already-working environment;
-substituting the standard \texttt{sdpa} attention backend for \texttt{flash\_attention\_2}, since
-building \texttt{flash-attn} from source was judged too time-risky under this session's deadline; and
-stubbing an unused LLaVA-specific import path) -- all three are documented inline in the vendored files
-and in \texttt{ads/models/zoomeye\_runner.py}. The ZoomEye repository has no declared license as of
-this writing, and neither does the ActiveScope repository, so neither vendored integration is
-redistributed with this artifact; reproducing these baselines requires independently cloning the official
-repositories. ActiveScope additionally needed a separate environment (transformers~4.57.1) and one
-local patch (declaring an extra \texttt{mm\_token\_type\_ids} argument) plus an inert \texttt{decord} stub.
+\paragraph{Model and detector coverage.} We evaluate two open VLM families for the main marker-overlap finding
+(Qwen2.5-VL-3B-Instruct, LLaVA-OneVision-0.5B), one detector (SAM3) with statistical confirmation (Florence-2 was tried first),
+and seven published methods (ZoomEye, ActiveScope, DeepEyes, V*, AdaptVision, Q-Zoom, Visual Funnel) on the same $208$ cases,
+each compared with a matched control where one exists (Section~\ref{sec:sam3}). Backbones differ across these methods (Qwen2.5-VL-3B/7B,
+Qwen3-VL-4B, LLaVA-1.5-7B), so comparisons are within-method, not across rows. Several are re-implementations of the official
+evaluation loops rather than the official runners (DeepEyes and AdaptVision use HF generation instead of vLLM; V* is the repository's
+single-image path; Q-Zoom uses the repository's single-image path of its lmms-eval wrapper with sdpa attention), and several needed
+separate environments (V*: Python 3.10, torch 2.7+cu128, transformers 4.31; Q-Zoom: transformers 4.51.3; ActiveScope and Visual Funnel:
+transformers 4.57.1) and small local patches, listed in the released code. The ZoomEye, ActiveScope and Visual Funnel repositories declare no license, so
+their vendored integration code is not redistributed; reproducing those baselines requires cloning the official repositories.
+\textbf{Not run:} Entropy-Gradient Grounding (its public code supports only LLaVA and pins torch 2.1.2; not attempted), BCEA (we found no code
+link), LensVLM (specific to rendered text), ZoomEarth (geospatial), and the remaining methods in our seed list that we did not verify
+(Related Work). We do not claim the literature audit is exhaustive.
 
 \paragraph{Single question-template family and single seed.} All relational questions use one of four
 fixed phrasings (leftmost/rightmost/topmost/bottommost) and one base rendering seed per layout; we did

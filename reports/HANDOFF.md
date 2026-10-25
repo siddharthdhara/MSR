@@ -462,3 +462,17 @@ Option (b) is the recommended next step. Note ZoomEye upstream has no LICENSE; A
 - NOT done: V* (blocked, needs porting), AdaptVision (Apache-2.0, pins transformers 4.51; needs model download),
   Q-Zoom, BCEA, LensVLM, Entropy-Gradient Grounding (github.com/merci00001/entropy-gradient-grounding, no license),
   3rd VLM family for the marker-overlap finding, A01-A24, activation-level mechanism.
+
+## Update (2026-10-25 ~05:00 UTC): V*, AdaptVision, Q-Zoom, Visual Funnel DONE (+ earlier ZoomEye/ActiveScope/DeepEyes)
+All on the same 208 cases, 0 errors each. Unified table: results/aggregated/table_all_methods.json, paper Table 6.
+- V* (MIT, vendored in ads/models/vendor_vstar): new env .venv_vstar = `uv venv --python 3.10` (uv fetches py3.10) + torch 2.7.0+cu128 +
+  transformers 4.31.0 etc. This solved the earlier "no py3.12 wheel / Blackwell" blocker. Default pipeline: search never triggered, 0/208 correct.
+  --force-search variant (target "<predicate> object"): 5/208. Models craigwu/seal_vqa_7b, seal_vsm_7b, owlvit-base-patch16, clip-vit-large-patch14.
+- AdaptVision-7B (Apache): HF re-implementation of repo loop (downsample x2, bbox x2, max 2 rounds), 0 tool calls, 60/104 high-contrast.
+- Q-Zoom (Apache, qwen_src vendored in ads/models/vendor_qzoom): .venv_qz (py3.10, transformers 4.51.3); ROI on 90/104 vs off 86/104 (p=0.34).
+- Visual Funnel (no license; vendor dir git-ignored): .venv_as, attn_implementation=eager; 74/104 vs its own original 83/104 (p=0.004).
+- Pattern: none beats its matched control; ZoomEye, Visual Funnel, ActiveScope significantly worse; all 0/104 on low-contrast.
+- NOT run: Entropy-Gradient Grounding (code is LLaVA-only, torch 2.1.2 pin, no license; feasible in .venv_vstar-like env, not attempted),
+  BCEA (no code link found), LensVLM (rendered-text specific), ZoomEarth (geospatial). Main marker-overlap finding still on 2 VLM families
+  (a 3rd family, e.g. Qwen3-VL-4B via .venv_as, is the natural next experiment). A01-A24 and activation-level analysis not done.
+- Envs are git-ignored: .venv_as .venv_vstar .venv_qz (recipes in this file and in each runner docstring).

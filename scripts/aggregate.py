@@ -485,6 +485,72 @@ def table_deepeyes():
     (TABLES / "table_deepeyes.tex").write_text("\n".join(tex) + "\n")
     return out
 
+
+# ---------------------------------------------------------------------------
+# Unified table of all published-method baselines on the same 208 cases (+ paired comparisons vs matched controls)
+# ---------------------------------------------------------------------------
+def _rate(rows, col, color=None):
+    d = rows if color is None else rows[rows.color == color]
+    n = len(d); k = int((d[col] == "CORRECT").sum()); lo, hi = wilson_ci(k, n)
+    return {"n": n, "k": k, "rate": k / n if n else None, "ci": [lo, hi]}
+
+
+def _paired(a, b):
+    """McNemar on rows aligned by row_id: a = treatment outcome Series, b = control outcome Series."""
+    only_a = int(((a == "CORRECT") & (b != "CORRECT")).sum()); only_b = int(((a != "CORRECT") & (b == "CORRECT")).sum())
+    return {"only_method_correct": only_a, "only_control_correct": only_b, "mcnemar_p": mcnemar_p(only_a, only_b)}
+
+
+def table_all_methods():
+    def ok(name):
+        p = RAW / name
+        if not p.exists(): return None
+        d = load_jsonl(p); return d[d.status == "OK"].set_index("row_id", drop=False)
+    entries, paired = [], {}
+    base3b = ok("grounding_ablation.jsonl")
+    if base3b is not None:
+        base3b = base3b.rename(columns={"outcome_ungrounded": "outcome"})
+        entries.append(("Qwen2.5-VL-3B direct (control)", "Qwen2.5-VL-3B", base3b))
+    zy = ok("zoomeye_baseline.jsonl")
+    if zy is not None: entries.append(("ZoomEye", "Qwen2.5-VL-3B", zy)); paired["ZoomEye vs 3B direct"] = _paired(zy.outcome, base3b.outcome.reindex(zy.index))
+    q = ok("qzoom_baseline.jsonl")
+    if q is not None:
+        entries.append(("Q-Zoom (ROI re-decode on)", "Q-Zoom-Qwen2.5-VL-3B (fine-tuned)", q.rename(columns={"outcome_qzoom": "outcome"})))
+        entries.append(("Q-Zoom checkpoint, ROI off (control)", "Q-Zoom-Qwen2.5-VL-3B (fine-tuned)", q.rename(columns={"outcome_vanilla": "outcome"})))
+        paired["Q-Zoom ROI on vs off (same weights)"] = _paired(q.outcome_qzoom, q.outcome_vanilla)
+    vf = ok("visual_funnel_baseline.jsonl")
+    if vf is not None:
+        entries.append(("Visual Funnel", "Qwen2.5-VL-3B (256-token cap)", vf.rename(columns={"outcome_vf": "outcome"})))
+        entries.append(("Visual Funnel 'original' answer (control)", "Qwen2.5-VL-3B (256-token cap)", vf.rename(columns={"outcome_original": "outcome"})))
+        paired["Visual Funnel vs its original (same backbone/cap)"] = _paired(vf.outcome_vf, vf.outcome_original)
+    ad = ok("adaptvision_baseline.jsonl")
+    if ad is not None: entries.append(("AdaptVision-7B", "Qwen2.5-VL-7B (RL-trained)", ad)); paired["AdaptVision-7B vs 3B direct (7B vs 3B)"] = _paired(ad.outcome, base3b.outcome.reindex(ad.index))
+    de = ok("deepeyes_baseline.jsonl")
+    if de is not None: entries.append(("DeepEyes-7B", "Qwen2.5-VL-7B (RL-trained)", de)); paired["DeepEyes-7B vs 3B direct (7B vs 3B)"] = _paired(de.outcome, base3b.outcome.reindex(de.index))
+    asc = ok("activescope_baseline.jsonl")
+    if asc is not None:
+        entries.append(("Qwen3-VL-4B direct (control)", "Qwen3-VL-4B", asc.rename(columns={"outcome_direct": "outcome"})))
+        entries.append(("ActiveScope", "Qwen3-VL-4B", asc.rename(columns={"outcome_activescope": "outcome"})))
+        paired["ActiveScope vs Qwen3-VL-4B direct"] = _paired(asc.outcome_activescope, asc.outcome_direct)
+    v0, v1 = ok("vstar_baseline.jsonl"), ok("vstar_forced_search_baseline.jsonl")
+    if v0 is not None: entries.append(("V*/SEAL (search never triggered)", "LLaVA-1.5-7B-based", v0))
+    if v1 is not None:
+        entries.append(("V*/SEAL, search forced", "LLaVA-1.5-7B-based", v1))
+        if v0 is not None: paired["V* forced search vs V* default"] = _paired(v1.outcome, v0.outcome.reindex(v1.index))
+    rows = []
+    for name, backbone, d in entries:
+        rows.append({"method": name, "backbone": backbone, "overall": _rate(d, "outcome"),
+                     "high_contrast": _rate(d, "outcome", "yellow_high_contrast"), "low_contrast": _rate(d, "outcome", "near_background_low_contrast")})
+    out = {"rows": rows, "paired": paired}
+    (AGG / "table_all_methods.json").write_text(json.dumps(out, indent=2, default=str))
+    tex = [r"\begin{tabular}{p{3.6cm}p{2.6cm}ccc}", r"\toprule", r"Method & Backbone & Overall & High-contrast & Low-contrast \\", r"\midrule"]
+    for r in rows:
+        cells = [f"{pct_tex(r[k]['rate'])} {fmt_ci(*r[k]['ci'])}" for k in ("overall", "high_contrast", "low_contrast")]
+        tex.append(f"{r['method']} & {r['backbone']} & " + " & ".join(cells) + r" \\")
+    tex += [r"\bottomrule", r"\end{tabular}"]
+    (TABLES / "table_all_methods.tex").write_text("\n".join(tex) + "\n")
+    return out
+
 # ---------------------------------------------------------------------------
 # Main summary
 # ---------------------------------------------------------------------------
@@ -499,6 +565,7 @@ def main():
         "zoomeye": table_zoomeye(),
         "activescope": table_activescope(),
         "deepeyes": table_deepeyes(),
+        "all_methods": table_all_methods(),
     }
     (AGG / "summary.json").write_text(json.dumps(summary, indent=2, default=str))
     print("Wrote:")

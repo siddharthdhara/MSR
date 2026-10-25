@@ -72,6 +72,11 @@ root; the script name alone is given for brevity.
   \item \textbf{DeepEyes-7B (Section 5):} \texttt{\small deepeyes\_baseline.py} (checkpoint
         \texttt{ChenShawn/DeepEyes-7B}, Apache-2.0; prompts in \texttt{ads/models/deepeyes\_prompts.json}
         copied from the official repository)
+  \item \textbf{V*, AdaptVision, Q-Zoom, Visual Funnel (Section 5):} \texttt{\small vstar\_baseline.py} (and
+        \texttt{\small --force-search}), \texttt{\small adaptvision\_baseline.py}, \texttt{\small qzoom\_baseline.py},
+        \texttt{\small visual\_funnel\_baseline.py}; V* needs a Python 3.10 environment (torch 2.7+cu128, transformers 4.31),
+        Q-Zoom transformers 4.51.3, Visual Funnel transformers 4.57.1; V* and Q-Zoom code are MIT/Apache-2.0 and vendored
+        with licenses, Visual Funnel is not redistributed (no license)
   \item \textbf{Mechanism ablations (Section 7):}
         \texttt{\small mark\_density\_ablation.py},
         \texttt{\small mark\_style\_ablation.py}

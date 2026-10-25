@@ -1217,5 +1217,418 @@
     },
     "tool_call_rate": 0.5048076923076923,
     "no_answer_rate": 0.0
+  },
+  "all_methods": {
+    "rows": [
+      {
+        "method": "Qwen2.5-VL-3B direct (control)",
+        "backbone": "Qwen2.5-VL-3B",
+        "overall": {
+          "n": 208,
+          "k": 88,
+          "rate": 0.4230769230769231,
+          "ci": [
+            0.3579281608030589,
+            0.491015477622858
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 88,
+          "rate": 0.8461538461538461,
+          "ci": [
+            0.7646197658147564,
+            0.9030269888504692
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "ZoomEye",
+        "backbone": "Qwen2.5-VL-3B",
+        "overall": {
+          "n": 208,
+          "k": 75,
+          "rate": 0.3605769230769231,
+          "ci": [
+            0.2983957588105883,
+            0.42781458583638615
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 75,
+          "rate": 0.7211538461538461,
+          "ci": [
+            0.6282749133758253,
+            0.7982771798825133
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "Q-Zoom (ROI re-decode on)",
+        "backbone": "Q-Zoom-Qwen2.5-VL-3B (fine-tuned)",
+        "overall": {
+          "n": 208,
+          "k": 90,
+          "rate": 0.4326923076923077,
+          "ci": [
+            0.36718390647803695,
+            0.5006417771446403
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 90,
+          "rate": 0.8653846153846154,
+          "ci": [
+            0.786649411801308,
+            0.9180888292342079
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "Q-Zoom checkpoint, ROI off (control)",
+        "backbone": "Q-Zoom-Qwen2.5-VL-3B (fine-tuned)",
+        "overall": {
+          "n": 208,
+          "k": 86,
+          "rate": 0.41346153846153844,
+          "ci": [
+            0.3486977443182671,
+            0.4813638489108894
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 86,
+          "rate": 0.8269230769230769,
+          "ci": [
+            0.7429326899825908,
+            0.8876225783123446
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "Visual Funnel",
+        "backbone": "Qwen2.5-VL-3B (256-token cap)",
+        "overall": {
+          "n": 208,
+          "k": 74,
+          "rate": 0.3557692307692308,
+          "ci": [
+            0.29386313438414013,
+            0.4229061876644541
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 74,
+          "rate": 0.7115384615384616,
+          "ci": [
+            0.6181654431122143,
+            0.7898409069609791
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "Visual Funnel 'original' answer (control)",
+        "backbone": "Qwen2.5-VL-3B (256-token cap)",
+        "overall": {
+          "n": 208,
+          "k": 83,
+          "rate": 0.39903846153846156,
+          "ci": [
+            0.3349001504638699,
+            0.46683837497014613
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 83,
+          "rate": 0.7980769230769231,
+          "ci": [
+            0.7109532914424467,
+            0.8639647472970532
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "AdaptVision-7B",
+        "backbone": "Qwen2.5-VL-7B (RL-trained)",
+        "overall": {
+          "n": 208,
+          "k": 60,
+          "rate": 0.28846153846153844,
+          "ci": [
+            0.2311691701037391,
+            0.35342583556753243
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 60,
+          "rate": 0.5769230769230769,
+          "ci": [
+            0.480898089081777,
+            0.667467856399384
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "DeepEyes-7B",
+        "backbone": "Qwen2.5-VL-7B (RL-trained)",
+        "overall": {
+          "n": 208,
+          "k": 91,
+          "rate": 0.4375,
+          "ci": [
+            0.3718212107860971,
+            0.5054454954349604
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 91,
+          "rate": 0.875,
+          "ci": [
+            0.7978100094584702,
+            0.9254739747621908
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "Qwen3-VL-4B direct (control)",
+        "backbone": "Qwen3-VL-4B",
+        "overall": {
+          "n": 208,
+          "k": 87,
+          "rate": 0.4182692307692308,
+          "ci": [
+            0.35330977203676606,
+            0.48619284379077066
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 87,
+          "rate": 0.8365384615384616,
+          "ci": [
+            0.753736372433573,
+            0.8953646390465073
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "ActiveScope",
+        "backbone": "Qwen3-VL-4B",
+        "overall": {
+          "n": 208,
+          "k": 74,
+          "rate": 0.3557692307692308,
+          "ci": [
+            0.29386313438414013,
+            0.4229061876644541
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 74,
+          "rate": 0.7115384615384616,
+          "ci": [
+            0.6181654431122143,
+            0.7898409069609791
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "V*/SEAL (search never triggered)",
+        "backbone": "LLaVA-1.5-7B-based",
+        "overall": {
+          "n": 208,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.01813364976846008
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "V*/SEAL, search forced",
+        "backbone": "LLaVA-1.5-7B-based",
+        "overall": {
+          "n": 208,
+          "k": 5,
+          "rate": 0.02403846153846154,
+          "ci": [
+            0.010310505441833026,
+            0.05502825731852801
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 5,
+          "rate": 0.04807692307692308,
+          "ci": [
+            0.02070804232585223,
+            0.10764202797232546
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      }
+    ],
+    "paired": {
+      "ZoomEye vs 3B direct": {
+        "only_method_correct": 1,
+        "only_control_correct": 14,
+        "mcnemar_p": 0.0009765625
+      },
+      "Q-Zoom ROI on vs off (same weights)": {
+        "only_method_correct": 7,
+        "only_control_correct": 3,
+        "mcnemar_p": 0.34375
+      },
+      "Visual Funnel vs its original (same backbone/cap)": {
+        "only_method_correct": 0,
+        "only_control_correct": 9,
+        "mcnemar_p": 0.00390625
+      },
+      "AdaptVision-7B vs 3B direct (7B vs 3B)": {
+        "only_method_correct": 4,
+        "only_control_correct": 32,
+        "mcnemar_p": 1.941574737429619e-06
+      },
+      "DeepEyes-7B vs 3B direct (7B vs 3B)": {
+        "only_method_correct": 10,
+        "only_control_correct": 7,
+        "mcnemar_p": 0.629058837890625
+      },
+      "ActiveScope vs Qwen3-VL-4B direct": {
+        "only_method_correct": 8,
+        "only_control_correct": 21,
+        "mcnemar_p": 0.0241195447742939
+      },
+      "V* forced search vs V* default": {
+        "only_method_correct": 5,
+        "only_control_correct": 0,
+        "mcnemar_p": 0.0625
+      }
+    }
   }
 }
