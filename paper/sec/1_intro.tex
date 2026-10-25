@@ -9,7 +9,7 @@ We ask what the cue does to the thing it points at. Our starting point was a dif
 exact collision at a VLM's image processor (Section~\ref{sec:audit}); it cannot, and a real detector~\cite{sam3} plus a symbolic recompute already solves most of the benchmark we built. Handing the
 VLM those correct detections as drawn marks, however, did \emph{not} help: it made accuracy fall. Following that thread, with controls for every confound we could think of, gave the results below.
 
-\begin{figure}[!t]
+\begin{figure}[!tbp]
 \centering
 \includegraphics[width=0.92\linewidth]{figures/fig_qualitative_markers.pdf}
 \caption{\textbf{A marker next to a tiny referent can hide it.} Three scenes (rows) with a 4-pixel yellow object that is the answer to the question. Insets magnify the object.

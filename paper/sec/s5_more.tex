@@ -50,7 +50,7 @@
 \caption{\textbf{Real-image transfer:} accuracy change (percentage points) versus no marker; first numeric column is the unmarked accuracy (\%). $^{*}$ Holm-significant (exact McNemar over the dataset's questions). Models that did not finish are omitted.}
 \label{tab:real}
 \end{table*}
-\paragraph{Larger gaps (supplement to Sec.~\ref{sec:fixes}).} Table~\ref{tab:gapext} reports tiny-decoy scenes (200 per model; decoy diameter $\le4$\,px) with boxes at larger gaps, an arrow $40$\,px away, and four corner ticks at $64$\,px.
+\paragraph{Larger gaps (supplement to the main paper's "What helps" section).} Table~\ref{tab:gapext} reports tiny-decoy scenes (200 per model; decoy diameter $\le4$\,px) with boxes at larger gaps, an arrow $40$\,px away, and four corner ticks at $64$\,px.
 \begin{table}[t]
 \centering\scriptsize
 \input{../results/tables/table_gapext.tex}
@@ -79,9 +79,16 @@
 \textit{Input:} image $x$, target box $b$, VLM $\pi$, token cell $c$ of $\pi$'s processor.\\[1pt]
 1.\ $s\leftarrow\min(\text{width},\text{height})(b)/c$ (size in cells).\\
 2.\ If $s\ge 2$: drawing is safe in our data (effects vanish for targets above $\approx64$\,px); keep strokes off the object's own pixels.\\
-3.\ If $s<2$: do not draw boxes or arrows near $b$ (gaps up to 96\,px did not restore accuracy). Give the target as text coordinates if $\pi$ uses them (check on a few marked/unmarked pairs; helps the Qwen models here), or crop and re-query.\\
+3.\ If $s<2$: do not draw boxes or arrows near $b$ (gaps up to 96\,px did not restore accuracy). Give the target as text coordinates if $\pi$ uses them (check on a few marked/unmarked pairs; helps the Qwen models and LLaVA-OV-7B here), or crop and re-query.\\
 4.\ Always also query without the marker; treat disagreement as a warning, not as evidence.
 \end{minipage}}
-\caption{Placement guideline. Thresholds are approximate and come from the fixed-pixel study (Section~\ref{sec:real}).}
+\caption{Placement guideline. Thresholds are approximate and come from the fixed-pixel study (the main paper's "Real images" section).}
 \label{alg:rule}
 \end{figure}
+
+\begin{table}[h]
+\centering\small
+\input{../results/tables/table_fixes.tex}
+\caption{\textbf{Recovery of the box-induced loss on tiny decoys} (ADS-Scale; median over models whose box loss exceeds 10 points; ``models $>$ unmarked'' counts models whose accuracy exceeds the unmarked accuracy).}
+\label{tab:fix}
+\end{table}

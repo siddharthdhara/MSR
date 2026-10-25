@@ -2,17 +2,12 @@
 \label{sec:fixes}
 
 We compare ways of giving the model the same information without drawing on or next to a tiny object, on ADS-Scale (decoy diameter $\le4$\,px) and on the real datasets: a pointer that keeps a distance (\textsc{arrow}, boxes at $16$ and $32$\,px gaps), \textsc{text coordinates}, \textsc{dual-view}, and an oracle \textsc{crop} (real images).
-\emph{Recovery} is the fraction of the box-induced loss won back, $(\mathrm{acc}_c-\mathrm{acc}_{\text{box}})/(\mathrm{acc}_{\text{none}}-\mathrm{acc}_{\text{box}})$, per model (Table~\ref{tab:fix}; \num{fix.nmodels} models, 600 scenes each; mean accuracy \num{fix.none.mean}\% unmarked and \num{fix.box.mean}\% with a 6\,px box).
+\emph{Recovery} is the fraction of the box-induced loss won back, $(\mathrm{acc}_c-\mathrm{acc}_{\text{box}})/(\mathrm{acc}_{\text{none}}-\mathrm{acc}_{\text{box}})$, per model (supplement table;  \num{fix.nmodels} models, 600 scenes each; mean accuracy \num{fix.none.mean}\% unmarked and \num{fix.box.mean}\% with a 6\,px box).
 
-\begin{table}[!t]
-\centering\small
-\input{../results/tables/table_fixes.tex}
-\caption{\textbf{Recovery of the box-induced loss on tiny decoys} (ADS-Scale; median over models whose box loss exceeds 10 points; ``models $>$ unmarked'' counts models whose accuracy exceeds the unmarked accuracy).}
-\label{tab:fix}
-\end{table}
 
-\paragraph{Describing the target in words helps some models, not all.} Text coordinates recover a median of \num{fix.text.med}\% of the loss and exceed the unmarked accuracy for \num{fix.text.nabove} of \num{fix.nmodels} models. The gain is concentrated in the \num{fix.nqwen} Qwen models
-(\num{fix.text.qwen.lo} to \num{fix.text.qwen.hi} points over unmarked); for the other models the change is \num{fix.text.other.lo} to \num{fix.text.other.hi} points. A coordinate string costs no pixels, so it cannot occlude; why only some models use it is untested.
+
+\paragraph{Describing the target in words helps some models, not all.} Text coordinates recover a median of \num{fix.text.med}\% of the loss. Against the unmarked accuracy they are significantly better for \num{fix.text.nsigpos} of \num{fix.nmodels} models (Holm-corrected McNemar): the four Qwen models (\num{fix.text.qwen.lo} to \num{fix.text.qwen.hi} points) and LLaVA-OV-7B (\num{fix.text.llavaov7} points);
+significantly worse for the two InternVL3 models (\num{fix.text.ivl.lo} points each); and unchanged for the other \num{fix.text.nsame}. A coordinate string costs no pixels, so it cannot occlude; why only some models use it is untested.
 On real images the effect of text coordinates on V*Bench ranges from \num{fix.real.vstar.text} across models, and is near zero on the other two datasets (Fig.~\ref{fig:real}).
 
 \paragraph{Keeping a distance or using a pointer is not enough at the distances we tried.} An arrow recovers a median of \num{fix.arrow.med}\%, a dual view \num{fix.dual.med}\%, and boxes at $16$ and $32$\,px gaps \num{fix.pad16.med}\% and \num{fix.pad32.med}\%; none of these exceeds the unmarked accuracy for more than \num{fix.arrow.nabove} models.

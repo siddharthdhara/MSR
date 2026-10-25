@@ -25,3 +25,28 @@ Token cell & $28$\,px (Qwen2.5-VL, $504$-px resize), $32$\,px (Qwen3-VL, InternV
 \caption{Mean decoy-vs-stale log-odds (nats) at the last layer, 52 cases per row.}
 \label{tab:mech}
 \end{table}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{3cm}p{12cm}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$G,\,G'$ & scene graph before / after the additive edit, $G'=G\cup\{o_\delta\}$ \\
+$o_\delta$ & decoy: yellow disc, half-width $s$, placed $\mu$\,px beyond the extreme object \\
+$q,\,R_q$ & question and its relational predicate \\
+$a^{\star},\,a_{\mathrm{stale}}$ & answer from $G'$ (the decoy's colour) / pre-edit answer from $G$ \\
+$\pi_\theta$ & frozen VLM, greedy decoding; $\pi_\theta(x,t)$ its answer to image $x$, text $t$ \\
+$\psi$ & processor: $z=\psi(x)$, pixels and grid metadata fed to the model \\
+$\mathcal M_{\beta}(x;S)$ & marker operator: draws style $\beta$ on pixel set $S$ (magenta) \\
+$g(S,o)$ & Chebyshev distance from marker pixels $S$ to object $o$'s box; $g\le0$: overlap \\
+$\mathrm{Corr}$ & $\pi_\theta$'s answer names $a^{\star}$ and not $a_{\mathrm{stale}}$ \\
+$\tau_\beta$ & marker effect (Eq.\ (1) of the main paper) \\
+$m^{\ell}$ & decoy-vs-stale log-odds at layer $\ell$ (Eq.\ (2) of the main paper); $m=m^{L}$ \\
+$\rho_\ell,\kappa_\ell$ & restoration / corruption by patching at layer $\ell$ (Eq.\ (3) of the main paper) \\
+$\mathcal N(o_\delta)$ & $3{\times}3$ image tokens around the decoy's centre token \\
+\bottomrule
+\end{tabular}
+\caption{Notation.}
+\label{tab:notation}
+\end{table}

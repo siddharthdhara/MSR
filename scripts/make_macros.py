@@ -74,6 +74,13 @@ if A and "recovery_tiny" in A:
     put("fix.text.qwen.lo", f"{min(get(m,'TEXT_COORD')-get(m,'NONE') for m in q):+.0f}"); put("fix.text.qwen.hi", f"{max(get(m,'TEXT_COORD')-get(m,'NONE') for m in q):+.0f}")
     put("fix.text.other.lo", f"{min(get(m,'TEXT_COORD')-get(m,'NONE') for m in o):+.0f}"); put("fix.text.other.hi", f"{max(get(m,'TEXT_COORD')-get(m,'NONE') for m in o):+.0f}")
     put("fix.nqwen", str(len(q)))
+    tt = {m: A["per_model"][m]["tiny (2-4 px)"]["tests"].get("TEXT_COORD vs NONE", {}) for m in ms2}
+    put("fix.text.nsigpos", str(sum(t.get("p_holm", 1) < 0.05 and t.get("only_cond", 0) > t.get("only_none", 0) for t in tt.values())))
+    put("fix.text.nsigneg", str(sum(t.get("p_holm", 1) < 0.05 and t.get("only_cond", 0) < t.get("only_none", 0) for t in tt.values())))
+    put("fix.text.nsame", str(sum(t.get("p_holm", 1) >= 0.05 for t in tt.values())))
+    if "llavaov_7b" in ms2: put("fix.text.llavaov7", f"{get('llavaov_7b','TEXT_COORD')-get('llavaov_7b','NONE'):+.0f}")
+    iv = [get(m, 'TEXT_COORD') - get(m, 'NONE') for m in ms2 if m.startswith("internvl3")]
+    put("fix.text.ivl.lo", f"{min(iv):+.0f}"); put("fix.text.ivl.hi", f"{max(iv):+.0f}")
     E = A.get("gap_extension", {})
     if E:
         put("gap.nmodels", str(len(E)))

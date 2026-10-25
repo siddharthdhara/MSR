@@ -1,29 +1,6 @@
-\paragraph{Formalization and notation.} Table~\ref{tab:notation} fixes the notation. We define only what is measured in Sections~\ref{sec:audit}--\ref{sec:ablations} and state two elementary facts (one classical, one bookkeeping) that frame the negative result.
+\paragraph{Formalization and notation.} The notation table is in the supplement. We define only what is measured in Sections~\ref{sec:audit}--\ref{sec:ablations} and state two elementary facts (one classical, one bookkeeping) that frame the negative result.
 
-\begin{table}[!t]
-\centering\footnotesize
-\begin{tabular}{@{}p{1.45cm}p{6cm}@{}}
-\toprule
-Symbol & Meaning \\
-\midrule
-$G,\,G'$ & scene graph before / after the additive edit, $G'=G\cup\{o_\delta\}$ \\
-$o_\delta$ & decoy: yellow disc, half-width $s$, placed $\mu$\,px beyond the extreme object \\
-$q,\,R_q$ & question and its relational predicate \\
-$a^{\star},\,a_{\mathrm{stale}}$ & answer from $G'$ (the decoy's colour) / pre-edit answer from $G$ \\
-$\pi_\theta$ & frozen VLM, greedy decoding; $\pi_\theta(x,t)$ its answer to image $x$, text $t$ \\
-$\psi$ & processor: $z=\psi(x)$, pixels and grid metadata fed to the model \\
-$\mathcal M_{\beta}(x;S)$ & marker operator: draws style $\beta$ on pixel set $S$ (magenta) \\
-$g(S,o)$ & Chebyshev distance from marker pixels $S$ to object $o$'s box; $g\le0$: overlap \\
-$\mathrm{Corr}$ & $\pi_\theta$'s answer names $a^{\star}$ and not $a_{\mathrm{stale}}$ \\
-$\tau_\beta$ & marker effect (Eq.~\ref{eq:tau}) \\
-$m^{\ell}$ & decoy-vs-stale log-odds at layer $\ell$ (Eq.~\ref{eq:margin}); $m=m^{L}$ \\
-$\rho_\ell,\kappa_\ell$ & restoration / corruption by patching at layer $\ell$ (Eq.~\ref{eq:patch}) \\
-$\mathcal N(o_\delta)$ & $3{\times}3$ image tokens around the decoy's centre token \\
-\bottomrule
-\end{tabular}
-\caption{Notation.}
-\label{tab:notation}
-\end{table}
+
 
 \paragraph{Marker effect.} For a marker style $\beta$ on the decoy's box $S_\delta$, the central estimand is the paired effect over the set $\mathcal C$ of high-contrast cases (the near-background cases are at floor):
 \begin{equation}

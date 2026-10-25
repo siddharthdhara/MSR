@@ -5,7 +5,7 @@
 the 4-pixel decoys are lost whenever a marker pixel is within about \num{dist.thresh}\,px and recover only gradually beyond (mean over models \num{dist.mean.near}\% at $\le 6$\,px, \num{dist.mean.mid}\% at 11--20\,px, \num{dist.mean.far}\% at 21--40\,px),
 while for the 16-pixel decoys only markers \emph{on} the object matter. A marker need not cover the object: a box $8$\,px from a 4-px decoy already removes it for most models.
 
-\begin{figure}[!t]
+\begin{figure}[!tbp]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_marker_distance.pdf}
 \caption{Correct rate vs.\ distance from the nearest marker pixel to the decoy (ADS-Core, high-contrast, decoy-targeting conditions pooled; one thin line per model, bold = mean over models). Left: 4-px decoys; right: 16-px decoys.}
@@ -24,7 +24,7 @@ with depth as information moves to the last position. Attention from the last to
 
 \paragraph{Is the object gone from the vision tower?} Not entirely. A linear probe trained on marked images separates the decoy's token from marker-only tokens with AUC \num{probe.within} (4-px decoys, Qwen2.5-VL-3B); a probe trained on clean images transfers at \num{probe.transfer.small} (\num{probe.transfer.large} for 16-px decoys). A trace survives at the visual tokens and is lost or unused downstream; the probe may exploit position rather than colour, so we do not claim colour is recoverable.
 
-\begin{figure}[!t]
+\begin{figure}[!tbp]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_mechanism_compact.pdf}
 \caption{\textbf{Activation analysis, 4-px decoys, three architectures.} Left: normalised restoration of the margin when the clean activations at the decoy's $3{\times}3$ token block replace those of the box-marked run, by relative layer depth (median over cases). Right: mean final margin. Full per-model panels (logit lens, restoration, corruption) are in the supplement.}
