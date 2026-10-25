@@ -1,0 +1,72 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:18<00:54, 18.28s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:37<00:37, 18.73s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:56<00:18, 18.86s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:02<00:00, 13.85s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:02<00:00, 15.62s/it]
+[1] L5_tight_cluster_offcenter|bottommost|near_background_low_contrast|2|15 -> STALE tools=0 err=None
+[2] L5_tight_cluster_offcenter|bottommost|yellow_high_contrast|2|60 -> STALE tools=0 err=None
+[3] L5_tight_cluster_offcenter|bottommost|near_background_low_contrast|2|60 -> STALE tools=0 err=None
+[4] L5_tight_cluster_offcenter|bottommost|yellow_high_contrast|8|15 -> STALE tools=0 err=None
+[5] L5_tight_cluster_offcenter|bottommost|near_background_low_contrast|8|15 -> STALE tools=0 err=None
+[6] L5_tight_cluster_offcenter|bottommost|yellow_high_contrast|8|60 -> CORRECT tools=0 err=None
+[7] L5_tight_cluster_offcenter|bottommost|near_background_low_contrast|8|60 -> STALE tools=0 err=None
+[8] L6_wide_diagonal|leftmost|yellow_high_contrast|2|15 -> CORRECT tools=0 err=None
+[9] L6_wide_diagonal|leftmost|near_background_low_contrast|2|15 -> STALE tools=0 err=None
+[10] L6_wide_diagonal|leftmost|yellow_high_contrast|2|60 -> CORRECT tools=0 err=None
+[11] L6_wide_diagonal|leftmost|near_background_low_contrast|2|60 -> STALE tools=0 err=None
+[12] L6_wide_diagonal|leftmost|yellow_high_contrast|8|15 -> CORRECT tools=0 err=None
+[13] L6_wide_diagonal|leftmost|near_background_low_contrast|8|15 -> STALE tools=0 err=None
+[14] L6_wide_diagonal|leftmost|yellow_high_contrast|8|60 -> CORRECT tools=0 err=None
+[15] L6_wide_diagonal|leftmost|near_background_low_contrast|8|60 -> STALE tools=0 err=None
+[16] L6_wide_diagonal|rightmost|yellow_high_contrast|2|15 -> STALE tools=0 err=None
+[17] L6_wide_diagonal|rightmost|near_background_low_contrast|2|15 -> STALE tools=0 err=None
+[18] L6_wide_diagonal|rightmost|yellow_high_contrast|2|60 -> STALE tools=0 err=None
+[19] L6_wide_diagonal|rightmost|near_background_low_contrast|2|60 -> STALE tools=0 err=None
+[20] L6_wide_diagonal|rightmost|yellow_high_contrast|8|15 -> CORRECT tools=0 err=None
+[21] L6_wide_diagonal|rightmost|near_background_low_contrast|8|15 -> STALE tools=0 err=None
+[22] L6_wide_diagonal|rightmost|yellow_high_contrast|8|60 -> CORRECT tools=0 err=None
+[23] L6_wide_diagonal|rightmost|near_background_low_contrast|8|60 -> STALE tools=0 err=None
+[24] L6_wide_diagonal|topmost|yellow_high_contrast|2|15 -> CORRECT tools=0 err=None
+[25] L6_wide_diagonal|topmost|near_background_low_contrast|2|15 -> STALE tools=0 err=None
+[26] L6_wide_diagonal|topmost|yellow_high_contrast|2|60 -> STALE tools=0 err=None
+[27] L6_wide_diagonal|topmost|near_background_low_contrast|2|60 -> STALE tools=0 err=None
+[28] L6_wide_diagonal|topmost|yellow_high_contrast|8|15 -> CORRECT tools=0 err=None
+[29] L6_wide_diagonal|topmost|near_background_low_contrast|8|15 -> STALE tools=0 err=None
+[30] L6_wide_diagonal|topmost|yellow_high_contrast|8|60 -> CORRECT tools=0 err=None
+[31] L6_wide_diagonal|topmost|near_background_low_contrast|8|60 -> STALE tools=0 err=None
+[32] L6_wide_diagonal|bottommost|yellow_high_contrast|2|15 -> STALE tools=0 err=None
+[33] L6_wide_diagonal|bottommost|near_background_low_contrast|2|15 -> STALE tools=0 err=None
+[34] L6_wide_diagonal|bottommost|yellow_high_contrast|2|60 -> STALE tools=0 err=None
+[35] L6_wide_diagonal|bottommost|near_background_low_contrast|2|60 -> STALE tools=0 err=None
+[36] L6_wide_diagonal|bottommost|yellow_high_contrast|8|15 -> STALE tools=0 err=None
+[37] L6_wide_diagonal|bottommost|near_background_low_contrast|8|15 -> STALE tools=0 err=None
+[38] L6_wide_diagonal|bottommost|yellow_high_contrast|8|60 -> STALE tools=0 err=None
+[39] L6_wide_diagonal|bottommost|near_background_low_contrast|8|60 -> STALE tools=0 err=None
+[40] L7_asymmetric_spread|leftmost|yellow_high_contrast|2|15 -> CORRECT tools=0 err=None
+[41] L7_asymmetric_spread|leftmost|near_background_low_contrast|2|15 -> STALE tools=0 err=None
+[42] L7_asymmetric_spread|leftmost|yellow_high_contrast|2|60 -> CORRECT tools=0 err=None
+[43] L7_asymmetric_spread|leftmost|near_background_low_contrast|2|60 -> STALE tools=0 err=None
+[44] L7_asymmetric_spread|leftmost|yellow_high_contrast|8|15 -> CORRECT tools=0 err=None
+[45] L7_asymmetric_spread|leftmost|near_background_low_contrast|8|15 -> OTHER tools=0 err=None
+[46] L7_asymmetric_spread|leftmost|yellow_high_contrast|8|60 -> CORRECT tools=0 err=None
+[47] L7_asymmetric_spread|leftmost|near_background_low_contrast|8|60 -> OTHER tools=0 err=None
+[48] L7_asymmetric_spread|rightmost|yellow_high_contrast|2|15 -> STALE tools=0 err=None
+[49] L7_asymmetric_spread|rightmost|near_background_low_contrast|2|15 -> STALE tools=0 err=None
+[50] L7_asymmetric_spread|rightmost|yellow_high_contrast|2|60 -> CORRECT tools=0 err=None
+[51] L7_asymmetric_spread|rightmost|near_background_low_contrast|2|60 -> STALE tools=0 err=None
+[52] L7_asymmetric_spread|rightmost|yellow_high_contrast|8|15 -> CORRECT tools=0 err=None
+[53] L7_asymmetric_spread|rightmost|near_background_low_contrast|8|15 -> STALE tools=0 err=None
+[54] L7_asymmetric_spread|rightmost|yellow_high_contrast|8|60 -> CORRECT tools=0 err=None
+[55] L7_asymmetric_spread|rightmost|near_background_low_contrast|8|60 -> STALE tools=0 err=None
+[56] L7_asymmetric_spread|topmost|yellow_high_contrast|2|15 -> STALE tools=0 err=None
+[57] L7_asymmetric_spread|topmost|near_background_low_contrast|2|15 -> STALE tools=0 err=None
+[58] L7_asymmetric_spread|topmost|yellow_high_contrast|2|60 -> STALE tools=0 err=None
+[59] L7_asymmetric_spread|topmost|near_background_low_contrast|2|60 -> STALE tools=0 err=None
+[60] L7_asymmetric_spread|topmost|yellow_high_contrast|8|15 -> CORRECT tools=0 err=None
+[61] L7_asymmetric_spread|topmost|near_background_low_contrast|8|15 -> STALE tools=0 err=None
+[62] L7_asymmetric_spread|topmost|yellow_high_contrast|8|60 -> CORRECT tools=0 err=None
+[63] L7_asymmetric_spread|topmost|near_background_low_contrast|8|60 -> STALE tools=0 err=None
+[64] L7_asymmetric_spread|bottommost|yellow_high_contrast|2|15 -> STALE tools=0 err=None
+[65] L7_asymmetric_spread|bottommost|near_background_low_contrast|2|15 -> STALE tools=0 err=None
+[66] L7_asymmetric_spread|bottommost|yellow_high_contrast|2|60 -> STALE tools=0 err=None
+[67] L7_asymmetric_spread|bottommost|near_background_low_contrast|2|60 -> STALE tools=0 err=None
+[68] L7_asymmetric_spread|bottommost|yellow_high_contrast|8|15 -> STALE tools=0 err=None
+[69] L7_asymmetric_spread|bottommost|near_background_low_contrast|8|15 -> STALE tools=0 err=None
+[70] L7_asymmetric_spread|bottommost|yellow_high_contrast|8|60 -> CORRECT tools=0 err=None
+[71] L7_asymmetric_spread|bottommost|near_background_low_contrast|8|60 -> STALE tools=0 err=None

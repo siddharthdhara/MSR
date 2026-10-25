@@ -55,7 +55,7 @@ def main():
         tex.append(r"\midrule")
     tex[-1] = r"\bottomrule"; tex.append(r"\end{tabular}"); (TAB / "table_realworld.tex").write_text("\n".join(tex) + "\n")
     # figure: delta by condition per dataset, models as dots
-    fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.5), sharey=True); colm = {"qwen25vl_3b": BLUE, "qwen3vl_4b": ORANGE, "qwen25vl_7b": AQUA, "internvl3_8b": VIOLET, "llavaov_7b": YEL}; cs = ["BOX_ON", "BOX_PAD", "BOX_TOKENGAP", "ARROW", "TEXT_COORD", "DUAL_VIEW"]
+    fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.1), sharey=True); colm = {"qwen25vl_3b": BLUE, "qwen3vl_4b": ORANGE, "qwen25vl_7b": AQUA, "internvl3_8b": VIOLET, "llavaov_7b": YEL}; cs = ["BOX_ON", "BOX_PAD", "BOX_TOKENGAP", "ARROW", "TEXT_COORD", "DUAL_VIEW"]
     for ax, ds in zip(axs, DS):
         for m, r in R[ds].items():
             dl = [100 * (r["rates"][c]["rate"] - r["rates"]["NONE"]["rate"]) for c in cs]; ax.plot(range(len(cs)), dl, "o", ms=4, color=colm[m], label=NAME[m])
@@ -76,13 +76,13 @@ def main():
                     sel = P[b == lab]
                     if len(sel) >= 15: F.setdefault(cnd, {}).setdefault(f"{ds}|{m}", {})[lab] = {"n": len(sel), "delta_pp": float(100 * (sel[cnd].mean() - sel["NONE"].mean())), "none_acc": float(sel["NONE"].mean())}
         (AGG / "realworld_fixedpx.json").write_text(json.dumps(F, indent=1, default=float))
-        fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.4), sharey=True); labs = ["<8", "8-16", "16-32", "32-64", "64-128", ">128"]
+        fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.1), sharey=True); labs = ["<8", "8-16", "16-32", "32-64", "64-128", ">128"]
         for ax, ds in zip(axs, DS):
             for m in NAME:
-                key = f"{ds}|{m}"; y = [F.get("BOX_PAD6", {}).get(key, {}).get(l, {}).get("delta_pp", np.nan) for l in labs]
+                key = f"{ds}|{m}"; y = [F.get("BOX_ON", {}).get(key, {}).get(l, {}).get("delta_pp", np.nan) for l in labs]
                 if np.isfinite(y).any(): ax.plot(range(len(labs)), y, "-o", ms=3, lw=1, color=colm[m], label=NAME[m])
             ax.axhline(0, color=INK, lw=0.6); ax.set_xticks(range(len(labs))); ax.set_xticklabels(labs, fontsize=6.5); ax.set_xlabel("Target min side (px)"); ax.set_title(DS[ds], fontsize=8); ax.grid(axis="y", color=GRID, lw=0.4)
-        axs[0].set_ylabel("Box (6 px gap) vs.\\ none, accuracy change (pp)"); axs[0].legend(frameon=False, fontsize=5.5); fig.tight_layout(); fig.savefig(FIG / "fig_fixedpx_size.pdf"); plt.close(fig)
+        axs[0].set_ylabel("Edge box vs.\\ none, accuracy change (pp)"); axs[0].legend(frameon=False, fontsize=5.5); fig.tight_layout(); fig.savefig(FIG / "fig_fixedpx_size.pdf"); plt.close(fig)
     print({ds: list(R[ds]) for ds in DS}, list(F.get("BOX_PAD6", {}))[:6])
 
 if __name__ == "__main__": main()

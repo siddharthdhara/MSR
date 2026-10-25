@@ -6,7 +6,9 @@ launch() { name=$1; shift; tmux has-session -t "$name" 2>/dev/null && { echo "sk
 launch rw3 "for m in internvl3_8b llavaov_7b; do scripts/retry.sh 80 results/raw/realworld/log_\$m.txt .venv/bin/python scripts/realworld_marker_transfer.py --model \$m; done"
 # fixed-pixel resizing study (V*Bench, TreeBench, COCO-SmallColor)
 launch fpx5 "scripts/retry.sh 80 results/raw/realworld_fixedpx/log_qwen3vl_4b.txt .venv/bin/python scripts/realworld_fixedpx_study.py --model qwen3vl_4b"
-for m in internvl3_8b qwen25vl_7b; do
+# InternVL3-8B needs ~16GB contiguous at load: run ONE process for it (two at once OOM at load on the shared GPU)
+launch fi_internvl3_8b "scripts/retry.sh 80 results/raw/realworld_fixedpx/log_internvl3_8b.txt .venv/bin/python scripts/realworld_fixedpx_study.py --model internvl3_8b"
+for m in qwen25vl_7b; do
   launch fa_$m "scripts/retry.sh 80 results/raw/realworld_fixedpx/log_${m}_a.txt .venv/bin/python scripts/realworld_fixedpx_study.py --model $m --datasets vstarbench,treebench"
   launch fb_$m "scripts/retry.sh 80 results/raw/realworld_fixedpx/log_${m}_b.txt .venv/bin/python scripts/realworld_fixedpx_study.py --model $m --datasets coco_smallcolor"
 done

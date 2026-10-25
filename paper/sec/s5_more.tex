@@ -3,7 +3,7 @@
 
 \paragraph{ADS-Core, 16-pixel decoys.} Table~\ref{tab:core-large} is the counterpart of the main paper's ADS-Core table for 4-pixel decoys.
 
-\begin{table*}[t]
+\begin{table*}[!t]
 \centering\small
 \input{../results/tables/table_marker_size_large.tex}
 \caption{ADS-Core, 16-px decoys, correct rate (\%), $n{=}52$ per cell; $^{*}$ Holm-significant vs.\ no marker.}
@@ -12,7 +12,7 @@
 
 \paragraph{ADS-Scale details.} Figure~\ref{fig:as-heat} gives the per-model rates for tiny and medium decoys, Table~\ref{tab:gee} the GEE coefficients (reference: no marker; $\ell d$ is $\log_2$ of the decoy diameter minus $2$).
 
-\begin{figure*}[t]
+\begin{figure*}[!t]
 \centering
 \includegraphics[width=0.48\linewidth]{figures/fig_adsscale_heat_tiny.pdf}\hfill
 \includegraphics[width=0.48\linewidth]{figures/fig_adsscale_heat_medium.pdf}
@@ -44,7 +44,7 @@
 \paragraph{Decoy count and transitions (A06/A15), question types (A22).}
 \input{../results/tables/table_a06_a22.tex}
 
-\begin{table*}[t]
+\begin{table*}[!t]
 \centering\small
 \input{../results/tables/table_realworld.tex}
 \caption{\textbf{Real-image transfer:} accuracy change (percentage points) versus no marker; first numeric column is the unmarked accuracy (\%). $^{*}$ Holm-significant (exact McNemar over the dataset's questions). Models that did not finish are omitted.}
@@ -57,3 +57,31 @@
 \caption{Correct rate (\%) on 4-px ADS-Scale scenes with larger gaps; models that completed all 200 scenes.}
 \label{tab:gapext}
 \end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig_mechanism_multi.pdf}
+\caption{Activation analysis, 4-px decoys, three architectures (rows). (a) Logit lens: decoy-vs-stale log-odds at the last prompt token by layer. (b) Restoring the clean activations at the decoy's $3{\times}3$ token block in the marked run. (c) The reverse patch. Medians with 95\% bootstrap intervals over cases where the marker lowers the margin by $>1$ nat.}
+\label{fig:mech-full}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering\small
+\input{../results/tables/table_marker_size_small.tex}
+\caption{ADS-Core, 4-px decoys, all conditions (including SAM3 set-of-marks, whose boxes mark the decoy only when SAM3 detects it: \num{core.sam3.recall.tiny}\% of these cases); $^{*}$ Holm-significant vs.\ no marker.}
+\label{tab:core-tiny-full}
+\end{table*}
+
+\begin{figure}[t]
+\centering\small
+\fbox{\begin{minipage}{0.95\linewidth}
+\textbf{Algorithm 1: Marker placement for small referents.}\\[2pt]
+\textit{Input:} image $x$, target box $b$, VLM $\pi$, token cell $c$ of $\pi$'s processor.\\[1pt]
+1.\ $s\leftarrow\min(\text{width},\text{height})(b)/c$ (size in cells).\\
+2.\ If $s\ge 2$: drawing is safe in our data (effects vanish for targets above $\approx64$\,px); keep strokes off the object's own pixels.\\
+3.\ If $s<2$: do not draw boxes or arrows near $b$ (gaps up to 96\,px did not restore accuracy). Give the target as text coordinates if $\pi$ uses them (check on a few marked/unmarked pairs; helps the Qwen models here), or crop and re-query.\\
+4.\ Always also query without the marker; treat disagreement as a warning, not as evidence.
+\end{minipage}}
+\caption{Placement guideline. Thresholds are approximate and come from the fixed-pixel study (Section~\ref{sec:real}).}
+\label{alg:rule}
+\end{figure}

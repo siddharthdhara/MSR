@@ -126,10 +126,17 @@ if RW:
     tv = [d_("vstarbench", m, "TEXT_COORD") for m in vs]; put("fix.real.vstar.text", f"{min(tv):+.0f} to {max(tv):+.0f} points")
 FP = J("realworld_fixedpx.json")
 if FP:
-    def cell(ds, lab):
-        v = [FP["BOX_PAD6"][k][lab]["delta_pp"] for k in FP.get("BOX_PAD6", {}) if k.startswith(ds) and lab in FP["BOX_PAD6"][k]]; return f"{np.mean(v):+.0f}" if v else "??"
-    put("fpx.coco.gap.small", cell("coco_smallcolor", "8-16")); put("fpx.vstar.gap.small", cell("vstarbench", "8-16")); put("fpx.coco.small", cell("coco_smallcolor", "8-16"))
-    put("real.vstar.boxon.lo", N.get("real.vstar.boxon.lo", "??"))
+    def cellm(c, ds, lab):
+        v = [FP[c][k][lab]["delta_pp"] for k in FP.get(c, {}) if k.startswith(ds) and lab in FP[c][k]]; return (np.mean(v), len(v)) if v else (None, 0)
+    for tag, ds in (("coco", "coco_smallcolor"), ("vstar", "vstarbench"), ("tree", "treebench")):
+        for lab, key in (("<8", "lt8"), ("8-16", "s16"), ("16-32", "s32"), ("32-64", "s64"), ("64-128", "s128")):
+            m_, n_ = cellm("BOX_ON", ds, lab)
+            if m_ is not None: put(f"fpx.{tag}.on.{key}", f"{m_:+.0f}")
+        m_, n_ = cellm("BOX_PAD6", ds, "8-16")
+        if m_ is not None: put(f"fpx.{tag}.gap.s16", f"{m_:+.0f}")
+    put("fpx.nmodels", str(len({k.split('|')[1] for k in FP.get("BOX_ON", {})})))
+    q = FP["BOX_PAD6"].get("coco_smallcolor|qwen25vl_3b", {}).get("8-16", {}).get("delta_pp")
+    if q is not None: put("fpx.coco.gap.q3b", f"{q:+.0f}")
 
 # ---------------- ablations (Qwen2.5-VL-3B)
 AB = J("ablations.json")

@@ -1,1 +1,9 @@
 Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:18<00:55, 18.51s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:37<00:37, 18.79s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:56<00:18, 18.89s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:02<00:00, 13.89s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:02<00:00, 15.69s/it]
+[1] L5_tight_cluster_offcenter|topmost|near_background_low_contrast|2|15 -> STALE tools=0 err=None
+[2] L5_tight_cluster_offcenter|topmost|yellow_high_contrast|2|60 -> CORRECT tools=0 err=None
+[3] L5_tight_cluster_offcenter|topmost|near_background_low_contrast|2|60 -> OTHER tools=0 err=None
+[4] L5_tight_cluster_offcenter|topmost|yellow_high_contrast|8|15 -> CORRECT tools=0 err=None
+[5] L5_tight_cluster_offcenter|topmost|near_background_low_contrast|8|15 -> OTHER tools=0 err=None
+[6] L5_tight_cluster_offcenter|topmost|yellow_high_contrast|8|60 -> CORRECT tools=0 err=None
+[7] L5_tight_cluster_offcenter|topmost|near_background_low_contrast|8|60 -> OTHER tools=0 err=None
+[8] L5_tight_cluster_offcenter|bottommost|yellow_high_contrast|2|15 -> STALE tools=0 err=None

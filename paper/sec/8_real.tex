@@ -3,19 +3,16 @@
 
 \paragraph{Transfer to V*Bench, TreeBench and COCO-SmallColor.} Fig.~\ref{fig:real} gives the accuracy change versus no marker with the target box(es) marked, on \num{real.nmodels} models (table in the supplement). On V*Bench, whose targets are tiny
 relative to the photograph, a box drawn on the target's edge costs \num{real.vstar.boxon.lo}--\num{real.vstar.boxon.hi} points on every model that completed it (Holm-significant on \num{real.vstar.nsig} of \num{real.vstar.nmod}), while a box at a gap, a gap of two token cells or an
-arrow does not hurt (changes between \num{real.vstar.gap.lo} and \num{real.vstar.gap.hi} points). On COCO-SmallColor an edge box changes accuracy by \num{real.coco.boxon.lo} to \num{real.coco.boxon.hi} points, and on TreeBench by \num{real.tree.boxon.lo} to \num{real.tree.boxon.hi} (within noise). TreeBench's targets are large (median area 5\%) and 69\% of its questions have several boxes, so we read it as a case where the size condition for harm is not met, not as counter-evidence.
-Oracle cropping is the strongest condition on V*Bench for the Qwen models (an upper bound, since it uses the annotation).
+arrow does not hurt (changes between \num{real.vstar.gap.lo} and \num{real.vstar.gap.hi} points). On COCO-SmallColor an edge box changes accuracy by \num{real.coco.boxon.lo} to \num{real.coco.boxon.hi} points, and on TreeBench by \num{real.tree.boxon.lo} to \num{real.tree.boxon.hi} (within noise). TreeBench's targets are large (median area 5\%), so the size condition for harm is not met there. Oracle cropping is the strongest condition on V*Bench (an upper bound: it uses the annotation).
 
-\paragraph{A resizing study isolates size.} Real targets differ from synthetic ones in many ways, so we kept the marker's pixel geometry fixed (2\,px line, 6\,px gap) and resized the same images to long sides $1792$ to $256$\,px, varying the target's size in pixels while holding everything else
-constant (Fig.~\ref{fig:fpx}). For a 6\,px-gap box the accuracy change relative to the unmarked image is largest where the target's short side is $8$--$32$\,px (COCO-SmallColor: \num{fpx.coco.gap.small} points at $8$--$16$\,px; V*Bench: \num{fpx.vstar.gap.small} points) and falls towards zero for targets above $64$\,px, as the
-synthetic results predict. Because the unmarked accuracy also falls with resolution, the figure shows differences within matched resolution bins. The effect sizes are smaller than in the synthetic setting (real objects have texture and context, and questions are multiple choice).
+\paragraph{A resizing study isolates size.} Real targets differ from synthetic ones in many ways, so we kept the marker's pixel geometry fixed (2\,px line) and resized the same images to long sides $1792$ to $256$\,px, varying the target's size in pixels while holding everything else constant (Fig.~\ref{fig:fpx}; \num{fpx.nmodels} models).
+For a box drawn on the target's edge, the accuracy change relative to the unmarked image (mean over models) is \num{fpx.coco.on.lt8} points for COCO-SmallColor targets under $8$\,px and \num{fpx.coco.on.s16} at $8$--$16$\,px, \num{fpx.coco.on.s32} at $16$--$32$\,px, and \num{fpx.coco.on.s64} at $32$--$64$\,px; on V*Bench it is \num{fpx.vstar.on.s16} at $8$--$16$\,px and \num{fpx.vstar.on.s32} at $16$--$32$\,px. Above $64$\,px the effect is gone or reversed on both. The effect of TreeBench's larger targets stays within a few points.
+A box with a $6$\,px gap costs far less (\num{fpx.coco.gap.s16} points at $8$--$16$\,px on COCO, mean over models); the largest single effect is Qwen2.5-VL-3B (\num{fpx.coco.gap.q3b}).
 
-
-
-\begin{figure*}[t]
+\begin{figure*}[!t]
 \centering
 \includegraphics[width=0.49\linewidth]{figures/fig_realworld_transfer.pdf}\hfill
 \includegraphics[width=0.49\linewidth]{figures/fig_fixedpx_size.pdf}
-\caption{\textbf{Real images.} \emph{Left:} accuracy change vs.\ no marker for each condition and model, three datasets (full table with unmarked accuracies and Holm tests in the supplement). \emph{Right:} fixed marker, varying target size: change for a 6\,px-gap box (2\,px line) vs.\ the unmarked image, binned by the target's short side at the fed resolution; bins with fewer than 15 matched questions omitted.}
+\caption{\textbf{Real images.} \emph{Left:} accuracy change vs.\ no marker for each condition and model, three datasets (full table with unmarked accuracies and Holm tests in the supplement). \emph{Right:} fixed marker, varying target size: change for a box on the target's edge (2\,px line) vs.\ the unmarked image, binned by the target's short side at the fed resolution; bins with fewer than 15 matched questions omitted.}
 \label{fig:real}\label{fig:fpx}
 \end{figure*}

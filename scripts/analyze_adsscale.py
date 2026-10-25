@@ -49,7 +49,7 @@ def main():
             M = pd.concat([D[m][D[m].condition == c].set_index("scene").c.rename(m) for m in full], axis=1); sz = D[full[0]].drop_duplicates("scene").set_index("scene").decoy_size_px.reindex(M.index)
             curves[c] = {int(s): [float(M[sz == s].mean().mean())] + [float(x) for x in cluster_boot(M[sz == s].mean(1).to_frame())[:, 0]] for s in sizes}
         R["curves_pooled_models"] = curves
-        fig, ax = plt.subplots(figsize=(3.5, 2.7)); xs = [2 * s for s in sizes]
+        fig, ax = plt.subplots(figsize=(3.2, 2.3)); xs = [2 * s for s in sizes]
         for c in ["NONE", "BOX6", "THIN_BOX", "ARROW", "PAD32", "TEXT_COORD", "DUAL_VIEW"]:
             y = [100 * curves[c][s][0] for s in sizes]; ax.plot(xs, y, "-o", ms=2.8, lw=1.3 if c in ("NONE", "BOX6") else 1.0, color=COL[c], label=LAB[c])
             if c in ("NONE", "BOX6"): ax.fill_between(xs, [100 * curves[c][s][1] for s in sizes], [100 * curves[c][s][2] for s in sizes], color=COL[c], alpha=0.14, lw=0)
@@ -102,7 +102,7 @@ def main():
             g = d[(d.condition == cnd) & d.scene.isin(tiny_sc)]; mk = g.answer.str.lower().str.contains(MARKW) & (g.outcome != "CORRECT")
             FM[m][cnd] = {"correct": float((g.outcome == "CORRECT").mean()), "stale": float(((g.outcome == "STALE") & ~mk).mean()), "marker": float(mk.mean()), "other": float(((g.outcome == "OTHER") & ~mk).mean()), "n": int(len(g))}
     R["failure_modes"] = FM
-    fig, ax = plt.subplots(figsize=(7.0, 2.7)); w = 0.38; xs = np.arange(len(models)); cols_fm = {"correct": BLUE, "stale": ORANGE, "marker": VIOLET, "other": GREY}
+    fig, ax = plt.subplots(figsize=(7.0, 2.3)); w = 0.38; xs = np.arange(len(models)); cols_fm = {"correct": BLUE, "stale": ORANGE, "marker": VIOLET, "other": GREY}
     for k, (cnd, off) in enumerate((("NONE", -w / 2 - 0.02), ("BOX6", w / 2 + 0.02))):
         bottom = np.zeros(len(models))
         for cat in ("correct", "stale", "marker", "other"):

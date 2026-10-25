@@ -4,7 +4,7 @@
 We compare ways of giving the model the same information without drawing on or next to a tiny object, on ADS-Scale (decoy diameter $\le4$\,px) and on the real datasets: a pointer that keeps a distance (\textsc{arrow}, boxes at $16$ and $32$\,px gaps), \textsc{text coordinates}, \textsc{dual-view}, and an oracle \textsc{crop} (real images).
 \emph{Recovery} is the fraction of the box-induced loss won back, $(\mathrm{acc}_c-\mathrm{acc}_{\text{box}})/(\mathrm{acc}_{\text{none}}-\mathrm{acc}_{\text{box}})$, per model (Table~\ref{tab:fix}; \num{fix.nmodels} models, 600 scenes each; mean accuracy \num{fix.none.mean}\% unmarked and \num{fix.box.mean}\% with a 6\,px box).
 
-\begin{table}[t]
+\begin{table}[!t]
 \centering\small
 \input{../results/tables/table_fixes.tex}
 \caption{\textbf{Recovery of the box-induced loss on tiny decoys} (ADS-Scale; median over models whose box loss exceeds 10 points; ``models $>$ unmarked'' counts models whose accuracy exceeds the unmarked accuracy).}
@@ -12,25 +12,11 @@ We compare ways of giving the model the same information without drawing on or n
 \end{table}
 
 \paragraph{Describing the target in words helps some models, not all.} Text coordinates recover a median of \num{fix.text.med}\% of the loss and exceed the unmarked accuracy for \num{fix.text.nabove} of \num{fix.nmodels} models. The gain is concentrated in the \num{fix.nqwen} Qwen models
-(\num{fix.text.qwen.lo} to \num{fix.text.qwen.hi} points over unmarked); for the other models the change is \num{fix.text.other.lo} to \num{fix.text.other.hi} points. A coordinate string costs no pixels, so it cannot occlude; why only some models use it is untested (a candidate explanation is that the Qwen models are trained with absolute-coordinate grounding).
+(\num{fix.text.qwen.lo} to \num{fix.text.qwen.hi} points over unmarked); for the other models the change is \num{fix.text.other.lo} to \num{fix.text.other.hi} points. A coordinate string costs no pixels, so it cannot occlude; why only some models use it is untested.
 On real images the effect of text coordinates on V*Bench ranges from \num{fix.real.vstar.text} across models, and is near zero on the other two datasets (Fig.~\ref{fig:real}).
 
 \paragraph{Keeping a distance or using a pointer is not enough at the distances we tried.} An arrow recovers a median of \num{fix.arrow.med}\%, a dual view \num{fix.dual.med}\%, and boxes at $16$ and $32$\,px gaps \num{fix.pad16.med}\% and \num{fix.pad32.med}\%; none of these exceeds the unmarked accuracy for more than \num{fix.arrow.nabove} models.
 A 32\,px gap is about one token cell. Extending the gaps to $48$, $64$ and $96$\,px (\num{gap.nmodels} models, 200 tiny scenes) gives mean accuracies of \num{gap.pad48.mean}\%, \num{gap.pad64.mean}\% and \num{gap.pad96.mean}\% against \num{gap.none.mean}\% unmarked and \num{gap.box6.mean}\% for the 6\,px box;
 the number of models that exceed their unmarked accuracy is \num{gap.pad48.nabove}, \num{gap.pad64.nabove} and \num{gap.pad96.nabove} respectively (supplement). An arrow $40$\,px away reaches \num{gap.arrow40.mean}\% and four corner ticks at $64$\,px \num{gap.corners64.mean}\%.
 
-\paragraph{Practical rule.} Fig.~\ref{alg:rule} states the procedure our results support. It is a guideline from these nine models and three real datasets, not a guarantee; its constants are rounded from the fixed-pixel results.
-
-\begin{figure}[t]
-\centering\small
-\fbox{\begin{minipage}{0.95\linewidth}
-\textbf{Algorithm 1: Marker placement for small referents.}\\[2pt]
-\textit{Input:} image $x$, target box $b$, VLM $\pi$, token cell $c$ of $\pi$'s processor.\\[1pt]
-1.\ $s\leftarrow\min(\text{width},\text{height})(b)/c$ (size in cells).\\
-2.\ If $s\ge 2$: drawing is safe in our data (effects vanish for targets above $\approx64$\,px); keep strokes off the object's own pixels.\\
-3.\ If $s<2$: do not draw boxes or arrows near $b$ (gaps up to 96\,px did not restore accuracy). Give the target as text coordinates if $\pi$ uses them (check on a few marked/unmarked pairs; helps the Qwen models here), or crop and re-query.\\
-4.\ Always also query without the marker; treat disagreement as a warning, not as evidence.
-\end{minipage}}
-\caption{Placement guideline. Thresholds are approximate and come from the fixed-pixel study (Section~\ref{sec:real}).}
-\label{alg:rule}
-\end{figure}
+\paragraph{Practical rule.} (Algorithm in the supplement.) Measure the target's short side in token cells $s$. If $s\ge2$ (about $64$\,px) drawing is safe in our data; if $s<2$ do not draw boxes or arrows near it (gaps up to 96\,px did not restore accuracy), give the target as text coordinates where the model uses them (check on a few pairs), or crop and re-query, and always compare with the unmarked answer. The constants are rounded from the fixed-pixel study of Section~\ref{sec:real}; this is a guideline from nine models and three datasets, not a guarantee.

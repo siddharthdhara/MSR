@@ -69,7 +69,7 @@ def main():
     (AGG / "audit_methods.json").write_text(json.dumps({"n_methods": len(methods), "rows": rows}, indent=1, default=float))
     # ---- dumbbell
     wc = [r for r in rows if "control" in r and r["method"] != "V*/SEAL (search forced)"]; wc.sort(key=lambda r: (r["k_hc"] - r["k_hc_ctl"]))
-    fig, ax = plt.subplots(figsize=(3.4, 0.17 * len(wc) + 0.7)); y = np.arange(len(wc))
+    fig, ax = plt.subplots(figsize=(3.4, 0.125 * len(wc) + 0.6)); y = np.arange(len(wc))
     for yi, r in zip(y, wc):
         col = ORANGE if (r["p"] < 0.05 and r["only_method"] < r["only_control"]) else BLUE if (r["p"] < 0.05) else GREY
         a_, b_ = 100 * r["k_hc_ctl"] / r["n_hc"], 100 * r["k_hc"] / r["n_hc"]; ax.plot([a_, b_], [yi, yi], color=col, lw=1.4); ax.plot(a_, yi, "o", mfc="white", mec=col, ms=3.5); ax.plot(b_, yi, "o", color=col, ms=3.5)

@@ -19,7 +19,7 @@ def boot(x, f=np.mean, B=1500):
     x = np.asarray(x, float); idx = rng.integers(0, len(x), (B, len(x))); v = f(x[idx], axis=1); return [float(f(x)), float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))]
 
 def main():
-    out = {}; fig, axs = plt.subplots(len(MODELS), 3, figsize=(7.2, 1.95 * len(MODELS)), squeeze=False)
+    out = {}; fig, axs = plt.subplots(len(MODELS), 3, figsize=(7.2, 1.3 * len(MODELS) + 0.15), squeeze=False)
     for mi, (key, pk, nz, name, nlayer, s) in enumerate(MODELS):
         rows = pickle.load(open(RAW / pk, "rb")); hc = [r for r in rows if r["color"] == "yellow_high_contrast"]; out[key] = {"name": name, "n_high_contrast": len(hc), "by_size": {}}
         for sz in (2, 8):
@@ -63,6 +63,16 @@ def main():
         ax2[0, mi].set_title(name, fontsize=8); ax2[0, mi].set_xlabel("Layer")
     ax2[0, 0].set_ylabel("Attention to decoy tokens"); h_, l_ = ax2[0, 0].get_legend_handles_labels(); fig2.legend(h_, l_, frameon=False, fontsize=6.5, ncol=4, loc="lower center"); fig2.tight_layout(rect=(0, 0.06, 1, 1)); fig2.savefig(FIG / "fig_mechanism_attention.pdf"); plt.close(fig2)
     for k in out: out[k]["attn_last8_mean"] = ar[k]
+    fig3, ax3 = plt.subplots(1, 2, figsize=(3.45, 1.9)); mcols = {"qwen25vl_3b": BLUE, "qwen3vl_4b": ORANGE, "internvl3_8b": VIOLET}; names_ = {m[0]: m[3] for m in MODELS}
+    for key, *_ in MODELS:
+        rr = out[key]["patching"].get("BOX")
+        if rr: xs_ = np.linspace(0, 1, len(rr["restore"])); ax3[0].plot(xs_, rr["restore"], color=mcols[key], lw=1.2, label=names_[key])
+    ax3[0].axhline(1, color=GRID, lw=0.6); ax3[0].axhline(0, color=GRID, lw=0.6); ax3[0].set_xlabel("Patched layer (relative depth)", fontsize=6.5); ax3[0].set_ylabel("Restoration of margin", fontsize=6.5); ax3[0].set_ylim(-0.2, 1.3); ax3[0].legend(frameon=False, fontsize=5.2, loc="lower left"); ax3[0].tick_params(labelsize=6)
+    wd = 0.26
+    for ci, (c, lab, col) in enumerate([("CLEAN", "No marker", INK), ("BOX", "Box", ORANGE), ("ARROW", "Arrow", BLUE)]):
+        ax3[1].bar(np.arange(3) + (ci - 1) * wd, [out[k]["by_size"][2]["margin"][c][0] for k, *_ in MODELS], wd, color=col, label=lab)
+    ax3[1].set_xticks(range(3)); ax3[1].set_xticklabels(["Q2.5-3B", "Q3-4B", "IVL3-8B"], fontsize=6); ax3[1].axhline(0, color=INK, lw=0.5); ax3[1].set_ylabel("Final margin (nats)", fontsize=6.5); ax3[1].legend(frameon=False, fontsize=5.2); ax3[1].tick_params(labelsize=6)
+    fig3.tight_layout(); fig3.savefig(FIG / "fig_mechanism_compact.pdf"); plt.close(fig3)
     (AGG / "mechanism_multi.json").write_text(json.dumps(out, indent=1, default=float))
     tex = [r"\begin{tabular}{llcccc}", r"\toprule", r"Model & Decoy & No marker & Box 6\,px & Box on edge & Arrow \\", r"\midrule"]
     for key, _, _, name, _, _ in MODELS:

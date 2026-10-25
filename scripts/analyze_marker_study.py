@@ -49,6 +49,16 @@ def by_size():
                 if c in P.columns and "NONE" in P.columns:
                     ok = P[[c, "NONE"]].dropna().astype(bool); oa, ob, p = mcnemar(ok[c], ok["NONE"]); out[m][sz]["tests"][f"{c} vs NONE"] = {"only_cond": oa, "only_none": ob, "p": p}; ps[f"{c} vs NONE"] = p
             for k, v in holm(ps).items(): out[m][sz]["tests"][k]["p_holm"] = v
+    CK = [("NONE", "None"), ("SENT_ONLY", "Sent."), ("ARROW_NEARBY", "Arrow"), ("THIN_BOX", "Edge box"), ("BOX_UNLABELED", "Box 6"), ("PAD32", "Box 32"), ("TEXT_HINT", "Text")]
+    tex = [r"\begin{tabular}{l" + "c" * len(CK) + "}", r"\toprule", "Model & " + " & ".join(l for _, l in CK) + r" \\", r"\midrule"]
+    for m in out:
+        cells = []
+        for c, _ in CK:
+            r = out[m][2]["rates"].get(c)
+            if r is None: cells.append("--"); continue
+            t = out[m][2]["tests"].get(f"{c} vs NONE"); cells.append(f"{r['rate']*100:.0f}" + (r"$^{*}$" if t and t.get("p_holm", 1.0) < 0.05 else ""))
+        tex.append(f"{NAME[m]} & " + " & ".join(cells) + r" \\")
+    tex += [r"\bottomrule", r"\end{tabular}"]; (TAB / "table_marker_size_small_compact.tex").write_text("\n".join(tex) + "\n")
     (AGG / "marker_study_by_size.json").write_text(json.dumps(out, indent=1, default=float))
     for sz, name in ((2, "small"), (8, "large")):
         tex = [r"\begin{tabular}{l" + "c" * len(KEY) + "}", r"\toprule", "Model & " + " & ".join(f"\\rotatebox{{60}}{{{l}}}" for _, l in KEY) + r" \\", r"\midrule"]
@@ -63,7 +73,7 @@ def by_size():
         tex += [r"\bottomrule", r"\end{tabular}"]; (TAB / f"table_marker_size_{name}.tex").write_text("\n".join(tex) + "\n")
     # geometry dose-response: correct rate vs distance from nearest marker pixel to decoy (decoy-targeting conditions only)
     TARGET = ["BOX_LABELED", "BOX_UNLABELED", "THIN_BOX", "ARROW_NEARBY"] + [f"PAD{g}" for g in PADS]; bins = [-1, 0, 3, 6, 10, 20, 40, 400]; labs = ["0", "1-3", "4-6", "7-10", "11-20", "21-40", ">40"]
-    fig, axs = plt.subplots(1, 2, figsize=(7.0, 2.4), sharey=True); res = {}
+    fig, axs = plt.subplots(1, 2, figsize=(7.0, 1.9), sharey=True); res = {}
     for ax, sz in zip(axs, (2, 8)):
         for i, (m, d) in enumerate(D.items()):
             h = d[(d.color == "yellow_high_contrast") & (d.decoy_size_px == sz) & d.condition.isin(TARGET)].copy(); h["dmin"] = h.row_id.map(lambda r: (geo.get(r) or {}).get("dmin")); h = h[h.dmin.notna()]
