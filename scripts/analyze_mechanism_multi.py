@@ -54,6 +54,15 @@ def main():
         out[key]["vision_token_relative_shift_4px"] = sh
     axs[0, 0].set_title("(a) Logit lens, 4-px decoys", fontsize=8); axs[0, 1].set_title("(b) Restoration by patching", fontsize=8); axs[0, 2].set_title("(c) Corruption by patching", fontsize=8)
     h_, l_ = axs[0, 0].get_legend_handles_labels(); fig.legend(h_, l_, frameon=False, fontsize=6.5, ncol=4, loc="lower center"); fig.tight_layout(rect=(0, 0.035, 1, 1)); fig.savefig(FIG / "fig_mechanism_multi.pdf"); plt.close(fig)
+    fig2, ax2 = plt.subplots(1, len(MODELS), figsize=(7.0, 1.8), squeeze=False); ar = {}
+    for mi, (key, pk, nz, name, nlayer, s_) in enumerate(MODELS):
+        rows_ = pickle.load(open(RAW / pk, "rb")); h2_ = [r for r in rows_ if r["color"] == "yellow_high_contrast" and r["size"] == 2]; ar[key] = {}
+        for c, lab, col in CONDS:
+            A_ = np.stack([r[f"{c}/attn_dec"] for r in h2_]).astype(float); ax2[0, mi].plot(np.arange(1, A_.shape[1] + 1), A_.mean(0), color=col, lw=1.1, label=lab)
+            ar[key][c] = float(A_[:, -8:].mean())
+        ax2[0, mi].set_title(name, fontsize=8); ax2[0, mi].set_xlabel("Layer")
+    ax2[0, 0].set_ylabel("Attention to decoy tokens"); h_, l_ = ax2[0, 0].get_legend_handles_labels(); fig2.legend(h_, l_, frameon=False, fontsize=6.5, ncol=4, loc="lower center"); fig2.tight_layout(rect=(0, 0.06, 1, 1)); fig2.savefig(FIG / "fig_mechanism_attention.pdf"); plt.close(fig2)
+    for k in out: out[k]["attn_last8_mean"] = ar[k]
     (AGG / "mechanism_multi.json").write_text(json.dumps(out, indent=1, default=float))
     tex = [r"\begin{tabular}{llcccc}", r"\toprule", r"Model & Decoy & No marker & Box 6\,px & Box on edge & Arrow \\", r"\midrule"]
     for key, _, _, name, _, _ in MODELS:

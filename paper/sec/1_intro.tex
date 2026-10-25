@@ -1,61 +1,35 @@
 \section{Introduction}
 \label{sec:intro}
 
-Vision--language models (VLMs) are increasingly deployed to answer referential and relational questions
-about images -- ``what color is the leftmost object,'' ``is there a sign that says X,'' ``which object is
-closest to the door.'' A natural safety question is whether an adversary who can lightly edit a scene --
-inserting a small, additive object -- can make the edited and original scenes \emph{indistinguishable} to
-the model's actual deployed visual input pipeline, thereby forcing an unsafe or stale answer. This
-question matters because post-edit referential correctness is not just a perception problem: inserting an
-object can change which referent is unique (Section~\ref{sec:problem}), and a model confident in a
-now-stale unique referent has no local incentive to look again.
+A common recipe for making a vision--language model (VLM) look at the right place is to draw on the image: numbered boxes from a detector (Set-of-Mark~\cite{som}), arrows, circles, or a crop.
+The recipe is attractive because it turns a hard localization problem into a visual cue the model can read. It is also used implicitly whenever a pipeline overlays detector output
+on an image before asking a question, and by the visual-search and ``thinking with images'' agents that annotate or crop as they reason~\cite{deepeyes,minio3,pixelreasoner,thyme}.
 
-\paragraph{Starting hypothesis and its falsification.} We set out to construct \emph{exact} collisions at
-a named, verifiable stage of a real VLM's image processor -- byte-identical tensors despite a
-semantically different, human-visible scene -- and to show that this collision class explains a
-broader small-object detection blind spot that existing tools do not already handle. A systematic,
-falsification-first protocol (Sections~\ref{sec:f1}--\ref{sec:sam3}) finds this hypothesis does
-\emph{not} hold under the conditions we tested: (i) no exact collisions were found across a 14-point
-decoy-size$\times$resolution sweep, including at the processor's most aggressive supported downscale;
-(ii) a real, off-the-shelf detector (SAM3) with a trivial symbolic recompute already resolves the large
-majority of a referential-decision benchmark we constructed, with the residual cleanly explained by an
-ordinary detection-sensitivity floor rather than an adversarial phenomenon. We report this as a genuine
-negative result (Section~\ref{sec:sam3}), consistent with the principle that a hypothesis should be
-abandoned, not rescued, once a strong existing baseline already explains the data
-(cf.\ discussion of null results in grounding and active-vision literature,
-Section~\ref{sec:related}).
+We ask what the cue does to the thing it points at. Our starting point was a different question. We set out to test whether a small additive edit to a scene could produce an
+exact collision at a VLM's image processor (Section~\ref{sec:audit}); it cannot, and a real detector~\cite{sam3} plus a symbolic recompute already solves most of the benchmark we built. Handing the
+VLM those correct detections as drawn marks, however, did \emph{not} help: it made accuracy fall. Following that thread, with controls for every confound we could think of, gave the results below.
 
-\paragraph{A narrower, confirmed finding.} Rather than stop at a negative result, we asked a more
-specific question that the detection-level analysis leaves open: \emph{does a VLM's own answer improve
-when it is shown correct, explicit visual evidence of where the relevant objects are?} This is the
-practically relevant question, because a deployed system must use the VLM's own output, not a symbolic
-bypass. Using real SAM3 detections rendered as set-of-marks-style annotations~\cite{som}, we find that
-grounding does \emph{not} reliably help, and on easier cases \emph{significantly hurts}, a VLM's accuracy
-on simple relational questions -- confirmed with strong statistical support on two architecturally
-distinct VLM families (Section~\ref{sec:grounding}). A controlled marker-style ablation
-(Section~\ref{sec:mechanism}) isolates the mechanism precisely: the effect is caused by the marker
-\emph{overlapping} the target's rendered pixels, not by proximity, labeling, or the information that an
-object is relevant. A pointer placed near but not touching the object avoids the effect almost entirely.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_qualitative_markers.pdf}
+\caption{\textbf{A marker next to a tiny referent can hide it.} Three scenes (rows) with a 4-pixel yellow object that is the answer to the question. Insets magnify the object.
+Letters under each panel give the outcome for Qwen2.5-VL-3B (Q), InternVL3-8B (I) and LLaVA-OV-0.5B (L): \checkmark\ correct, S\ stale answer (the pre-edit colour), ?\ other.
+Scenes are the first three in file order with a distinct predicate where Qwen2.5-VL-3B is correct without a marker and wrong with the 6\,px box; this rule holds for \num{fig1.frac} of the 4-pixel high-contrast cases (Section~\ref{sec:markers}).}
+\label{fig:teaser}
+\end{figure}
+
+\paragraph{Findings.} (i) Across \num{abs.nmodels} VLM checkpoints from five families, a box or arrow within a few pixels of a tiny (4-px) referent collapses the correct-answer rate
+(median \num{core.none.tiny.med}\% $\to$ \num{core.box.tiny.med}\%); a referent four times larger is mostly unaffected (Section~\ref{sec:markers}). A sentence-only control shows the text accompanying the marker is not the cause.
+(ii) The damage is a smooth function of two quantities in vision-token units, the referent's size and its distance to the nearest marker pixel; a logistic model of these predicts held-out answers with AUC \num{geom.cvauc}
+(Section~\ref{sec:mechanism}). (iii) Activation patching on three architectures localizes the failure to the visual tokens around the referent, and shows the referent token's feature is largely overwritten by the marker (Section~\ref{sec:mechanism}).
+(iv) On real images the effect transfers: a box on the target's edge costs \num{real.vstar.boxon.lo}--\num{real.vstar.boxon.hi} points on V*Bench~\cite{vstar}, and resizing experiments on three real datasets reproduce the size dependence (Section~\ref{sec:real}).
+(v) We evaluate fixes and give a placement rule (Section~\ref{sec:fixes}). (vi) Along the way, we run \num{audit.nmethods} published 2024--2026 visual-search and zoom methods on one benchmark with matched controls and report that only \num{audit.nsigpos} significantly improves on its control (Section~\ref{sec:audit}).
 
 \paragraph{Contributions.}
-\begin{itemize}
-  \item A falsification-first empirical study of exact VLM processor-level collisions under additive
-        decoy insertion, finding no exact collisions across a systematic sweep, and a baseline audit
-        showing a real detector (SAM3) already resolves 76--87.5\% of a constructed referential-decision
-        benchmark -- a negative result for the original hypothesis, reported honestly rather than
-        reframed to appear positive.
-  \item A cross-model-confirmed finding that explicit, \emph{correct} visual grounding (set-of-marks
-        prompting with real detections) does not reliably improve, and can significantly worsen, a VLM's
-        relational-question accuracy, on two architecturally distinct open VLMs
-        (Qwen2.5-VL-3B-Instruct~\cite{qwen25vl} and LLaVA-OneVision-0.5B~\cite{llavaov}).
-  \item A controlled mechanism ablation isolating marker--object \emph{boundary overlap}, rather than
-        marker presence or count, as the specific cause, with a practical mitigation (non-overlapping
-        pointers).
-  \item A fully reproducible artifact: synthetic benchmark generator, all model/detector runner code,
-        every raw result file, and the aggregation/figure-generation scripts used to produce every
-        number and figure in this paper.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
+\item \textbf{A controlled characterization of marker-induced erasure} on \num{abs.nmodels} VLMs and two synthetic benchmarks (ADS-Core, 208 matched cases; ADS-Scale, \num{adsscale.nscenes} random scenes, clustered inference by scene), with sentence-only, text-coordinate, arrow, dual-view and gap controls.
+\item \textbf{A token-geometry account}: a held-out-validated logistic law in vision-token cells, plus activation patching and probing on Qwen2.5-VL, Qwen3-VL and InternVL3.
+\item \textbf{Real-image evidence} on V*Bench, TreeBench~\cite{treebench} and a COCO-based small-object colour set, including a fixed-marker resizing study that isolates the size effect.
+\item \textbf{Mitigations and a placement rule}, evaluated by how much of the lost accuracy each recovers, with a candid account of where they fail.
+\item \textbf{The largest same-benchmark audit of 2024--2026 visual-search methods we are aware of} (\num{audit.nmethods} methods, matched controls, 0 errors), a falsified collision hypothesis, and a reproducible artifact.
 \end{itemize}
-
-We emphasize throughout which claims are classical/known versus newly measured, and we do not claim
-generality beyond the model families, detector, and scene distribution actually tested
-(Section~\ref{sec:limitations}).

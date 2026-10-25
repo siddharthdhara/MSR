@@ -1,0 +1,47 @@
+\section{Ablation matrix status (A01--A24)}
+\label{sec:s-ablation}
+
+Status key: \textbf{C} complete on the models named, \textbf{P} partial, \textbf{N/A} not applicable to the pivoted claim (reason given). ``Q25-3B'' and ``Q3-4B'' are Qwen2.5-VL-3B and Qwen3-VL-4B; files are under \texttt{results/raw/ablations/}.
+
+\begin{table*}[t]
+\centering\scriptsize
+\begin{tabular}{@{}llp{7.2cm}p{5.4cm}@{}}
+\toprule
+ID & Status & What was run & Evidence / reason \\
+\midrule
+A01 & P & Random vs.\ predicate-targeted decoy placement (ADS-Scale random scenes, \textsc{unchanged} decoys in A06/A15). Collision-targeted attack: not run. & \texttt{adsscale/}, \texttt{A06\_A15\_*}; no exact collisions exist to target (supp.\ S1) \\
+A02 & C (Q25-3B) & Exact processor equality (S1); pixel-tensor and vision-tower distances between clean and edited images for all 208 cases and their relation to correctness; marker-induced token shifts (main paper, mechanism section) & \texttt{pilot\_*}, \texttt{a02\_encoder\_distance.jsonl}, \texttt{mechanism/} \\
+A03 & C (Q25-3B, Q3-4B) & Resize kernels (nearest, bilinear, bicubic, lanczos, box) at $\times0.5,\times0.25$; JPEG 90/50/20; 6/4/3-bit quantization & \texttt{A03\_*} \\
+A04 & C (Q25-3B, Q3-4B) & Decoy shifts of 0--24 px against the token grid & \texttt{A04\_*} \\
+A05 & C (Q25-3B, Q3-4B) & Contrast $\times$ size grid ($\alpha\in\{.1,\ldots,1\}$, half-width 1--8 px), supersampled anti-aliasing, textured background; font-stroke/OCR not run & \texttt{A05\_A23\_*} \\
+A06 & C (Q25-3B, Q3-4B) & 0/1/2/4 decoys; same-colour vs.\ conflicting-colour decoys; ties & \texttt{A06\_A15\_*} \\
+A07 & C (Q25-3B, Q3-4B) & Input scale $0.25\times$--$3\times$; fixed-res vs.\ dynamic modes: Qwen only & \texttt{A07\_*} \\
+A08 & C (Q25-3B, Q3-4B) & No probe / 1,2,4,8 random tiles / uniform $2^2,3^2,4^2$ tiles / oracle tile with the global view & \texttt{A08\_*} \\
+A09 & P & Tile sizes via grid $2,3,4$; stride/overlap, pyramid, re-inspection scale not run & \texttt{A08\_*} \\
+A10 & P & Random tile selection with three seeds vs.\ deterministic uniform; attacker knowledge not modelled & \texttt{A08\_*} \\
+A11 & P & Candidate enumerators: SAM3, Florence-2, VLM-only, oracle (S2); SAM3-I not run & \texttt{enumerate\_*}, \texttt{sam3\_*}, \texttt{florence2\_*} \\
+A12 & N/A & Requires a proposed referent-reasoning/aggregation pipeline, which this paper does not propose & -- \\
+A13 & C (Q25-3B, Q3-4B) & Risk--coverage with first-token confidence for none/box/arrow; thresholds swept (no operating point chosen) & \texttt{A13\_A24\_*} \\
+A14 & N/A & Adaptive full-pipeline attacker vs.\ a proposed defence; no defence is proposed & -- \\
+A15 & C (Q25-3B, Q3-4B) & Transitions: clean, \textsc{unchanged}, \textsc{changed} (all predicates), same-answer tie, conflicting tie & \texttt{A06\_A15\_*} \\
+A16 & C & Clean (unattacked) accuracy; external real-image sets V*Bench, TreeBench, COCO-SmallColor & \texttt{A06\_A15\_*}, \texttt{realworld/} \\
+A17 & C (Q25-3B, Q3-4B) & Constrained, free-form and chain-of-thought prompts $\times$ none/box/arrow & \texttt{A17\_*} \\
+A18 & C & Real-image transfer, three datasets, five models, resizing study; textured backgrounds (A05) & \texttt{realworld/}, \texttt{realworld\_fixedpx/} \\
+A19 & P & Latency and token counts recorded in A03/A07/A08 rows; GPU memory and energy not logged & rows in \texttt{A0[378]\_*} \\
+A20 & N/A & No trained method & -- \\
+A21 & C & Oracle tile, oracle box/arrow/text coordinates, oracle crop as diagnostic upper bounds & \texttt{A08\_*}, \texttt{adsscale/}, \texttt{realworld/} \\
+A22 & P (Q25-3B, Q3-4B) & Count, existence (yes/no), negation, relational predicates; OCR not run & \texttt{A22\_*} \\
+A23 & P & Size/contrast detectability sweeps; no human visibility study & \texttt{A05\_A23\_*} \\
+A24 & P & Selective risk, unsafe-stale rate, error taxonomy; no calibration bound & \texttt{A13\_A24\_*} \\
+\bottomrule
+\end{tabular}
+\caption{Ablation matrix status.}
+\label{tab:ablation-status}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig_ablation_matrix.pdf}
+\caption{Ablation panels for Qwen2.5-VL-3B (A03, A04, A05/A23, A06/A15, A07, A08/A21, A13/A24, A17). Qwen3-VL-4B panels are in \texttt{results/aggregated/ablations.json}.}
+\label{fig:ablation-matrix}
+\end{figure*}

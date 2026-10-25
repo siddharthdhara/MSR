@@ -1,0 +1,34 @@
+\begin{abstract}
+We study whether small, additive visual edits to a scene can defeat vision--language models (VLMs) on
+referential and relational questions, and whether existing open tools already solve this. We began from
+the hypothesis that adversarially placed decoy objects could produce \emph{exact} collisions at a VLM's
+image-processing stage, exploiting a general small-object detection blind spot. A systematic falsification
+pass finds this hypothesis does not hold: no exact byte-identical processor-level collisions occur across
+a 14-point decoy size/resolution sweep on Qwen2.5-VL-3B-Instruct (Section~\ref{sec:f1}), and a real
+open-vocabulary detector (SAM3~\cite{sam3}) combined with a trivial symbolic recompute already resolves
+76--87.5\% of a constructed 80-case referential-decision benchmark, with the residual explained by an
+ordinary, smoothly-bounded detection-sensitivity floor rather than an adversarial blind spot; a
+published training-free active-search method (ZoomEye~\cite{zoomeye}), run independently on the same
+benchmark with the identical VLM backbone, reaches $72.1\%$ on high-contrast cases but likewise $0\%$ on
+low-contrast cases, and does not outperform the simplest direct-prompt baseline on the matched subset;
+ActiveScope~\cite{activescope}, compared with direct answering on a matched Qwen3-VL-4B backbone, is
+significantly \emph{worse} on high-contrast cases ($83.7\%\to71.2\%$, $p{=}0.024$), and across eight published methods
+(ZoomEye, ActiveScope, DeepEyes, V*, AdaptVision, Q-Zoom, Visual Funnel, Entropy-Gradient Grounding) only one improves on its
+matched control (Entropy-Gradient Grounding on LLaVA-1.6-7B, $25.0\%\to69.2\%$ on high-contrast cases, though still below Qwen2.5-VL-3B
+direct at $84.6\%$), three are significantly worse than their matched controls, and all eight score $0\%$ on low-contrast cases
+(Section~\ref{sec:sam3}). Pushing further, we isolate a different and more specific phenomenon: when a
+VLM is shown \emph{correct}, explicitly-marked object detections and asked a simple relational question
+(\emph{e.g.}, ``what color is the leftmost object''), it does not reliably do better than without any
+grounding, and on easier (high-contrast) cases its accuracy \emph{drops significantly}
+(Qwen2.5-VL-3B-Instruct: $84.6\%\!\to\!54.8\%$, $p\!=\!3.7\times10^{-8}$; LLaVA-OneVision-0.5B:
+$49.0\%\!\to\!26.9\%$, $p\!=\!3.4\times10^{-5}$; $n{=}104$ per model). A controlled marker-style ablation
+pinpoints the cause: the effect is specific to markers that \emph{overlap} the target object's rendered
+boundary (three overlapping styles each significantly hurt accuracy, $p<0.0003$), while a
+non-overlapping pointer is statistically indistinguishable from no marker at all ($p=0.375$) and
+significantly better than an overlapping box in a direct paired comparison ($p=0.00098$). We report both
+results plainly: a clean negative result for the original adversarial-collision hypothesis, and a
+positive, cross-model-confirmed, mechanistically-isolated finding that set-of-marks-style visual grounding
+can actively harm a VLM's relational reasoning when markers occlude the referent, with a practical
+mitigation (use non-overlapping pointers). Code, data, and all raw results are released for
+reproducibility.
+\end{abstract}

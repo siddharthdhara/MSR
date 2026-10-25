@@ -1,0 +1,15 @@
+\section{Reproduction}
+\label{sec:s-repro}
+
+Every number in the main text is a macro written by \texttt{scripts/make\_macros.py} from \texttt{results/aggregated/*.json}; those files are written by the analysis scripts below from the raw JSONL files in \texttt{results/raw/}. All run scripts are resumable (they skip row ids already present).
+\begin{itemize}[leftmargin=1.2em,itemsep=0pt]
+\item ADS-Core marker study: \texttt{marker\_study.py --make-dets}, then \texttt{marker\_study.py --model KEY}; analysis \texttt{analyze\_marker\_study.py}, \texttt{marker\_geometry.py}.
+\item ADS-Scale: \texttt{adsscale\_study.py --model KEY}; analysis \texttt{analyze\_adsscale.py}, \texttt{geometry\_law.py}.
+\item Mechanism: \texttt{mechanism\_analysis.py} (Qwen2.5-VL-3B), \texttt{mechanism\_analysis\_qwen3vl\_4b.py}, \texttt{mechanism\_analysis\_internvl3\_8b.py}; analysis \texttt{analyze\_mechanism.py}, \texttt{analyze\_mechanism\_multi.py}.
+\item Real images: \texttt{realworld\_datasets.py} (builders; COCO-SmallColor ids in \texttt{results/raw/realworld/datasets/}), \texttt{realworld\_marker\_transfer.py}, \texttt{realworld\_fixedpx\_study.py}; analysis \texttt{analyze\_realworld.py}.
+\item Ablations: \texttt{ablation\_matrix.py --model KEY}; analysis \texttt{analyze\_ablations.py}.
+\item Published methods: \texttt{<method>\_baseline.py} for each method in Table~\ref{tab:audit-all}; \texttt{make\_audit.py}. Methods without a licence are not redistributed; clone the original repository into \texttt{ads/models/vendor\_<method>/} and apply \texttt{LOCAL\_PATCHES.md}.
+\item Original-hypothesis audit: \texttt{find\_collisions.py}, \texttt{run\_baseline.py}, \texttt{sam3\_detect\_recompute\_baseline.py}, \texttt{adversarial\_search\_sam3.py}.
+\end{itemize}
+Hardware: one NVIDIA RTX PRO 6000 (97.9\,GB), shared by concurrent jobs; bf16, greedy decoding. Python 3.12, PyTorch 2.7.0+cu128, Transformers 5.16.1 for the main environment; separate environments (Python 3.10/3.11; Transformers 4.31--4.57) for individual baselines, listed in the code.
+Model checkpoints and datasets are downloaded from their hosts under their own terms; no weights or images are redistributed. SAM3 requires accepting Meta's gated terms.

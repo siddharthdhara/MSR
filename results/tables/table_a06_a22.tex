@@ -1,0 +1,23 @@
+\begin{tabular}{llcc}
+\toprule
+Variant (A06/A15) & Correct answer & Qwen2.5-VL-3B & Qwen3-VL-4B \\
+\midrule
+clean & pre-edit colour & 96\% correct, 0\% stale & -- \\
+unchanged & pre-edit colour & 98\% correct, 0\% stale & 100\% correct, 0\% stale \\
+n1 & yellow & 85\% correct, 15\% stale & 85\% correct, 15\% stale \\
+n2 same & yellow & 92\% correct, 8\% stale & 61\% correct, 39\% stale \\
+n4 same & yellow & 92\% correct, 8\% stale & 38\% correct, 62\% stale \\
+n2 conflict & yellow & 68\% correct, 19\% stale & 55\% correct, 36\% stale \\
+n4 conflict & yellow & 67\% correct, 16\% stale & 31\% correct, 50\% stale \\
+tie same answer & yellow & 87\% correct, 13\% stale & 57\% correct, 43\% stale \\
+tie conflict & ambiguous & 56/24/0\% Y/O/both & 33/36/0\% Y/O/both \\
+\midrule
+Question type (A22) & Correct answer & & \\
+\midrule
+count objects & 4 & 80\% & 88\% \\
+count (no decoy) & 3 & 100\% & -- \\
+'is there a yellow object?' & yes & 86\% & 100\% \\
+same, no decoy & no & 100\% & -- \\
+which object is not R/G/B? & yellow & 100\% & 88\% \\
+\bottomrule
+\end{tabular}

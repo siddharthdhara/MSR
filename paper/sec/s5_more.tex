@@ -1,0 +1,52 @@
+\section{Additional results}
+\label{sec:s-more}
+
+\paragraph{ADS-Core, 16-pixel decoys.} Table~\ref{tab:core-large} is the counterpart of the main paper's ADS-Core table for 4-pixel decoys.
+
+\begin{table*}[t]
+\centering\small
+\input{../results/tables/table_marker_size_large.tex}
+\caption{ADS-Core, 16-px decoys, correct rate (\%), $n{=}52$ per cell; $^{*}$ Holm-significant vs.\ no marker.}
+\label{tab:core-large}
+\end{table*}
+
+\paragraph{ADS-Scale details.} Figure~\ref{fig:as-heat} gives the per-model rates for tiny and medium decoys, Table~\ref{tab:gee} the GEE coefficients (reference: no marker; $\ell d$ is $\log_2$ of the decoy diameter minus $2$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.48\linewidth]{figures/fig_adsscale_heat_tiny.pdf}\hfill
+\includegraphics[width=0.48\linewidth]{figures/fig_adsscale_heat_medium.pdf}
+\caption{ADS-Scale correct rate (\%) by model and condition; left: decoy diameter 2--4\,px, right: 12--16\,px; $^{*}$ Holm-significant vs.\ no marker (scenes paired).}
+\label{fig:as-heat}
+\end{figure*}
+
+\begin{table}[t]
+\centering\scriptsize
+\input{../results/tables/table_adsscale_gee.tex}
+\caption{GEE logistic regression (binomial, exchangeable, clustered by scene, model fixed effects) on ADS-Scale rows of the models with all 600 scenes.}
+\label{tab:gee}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_qualitative_gap.pdf}
+\caption{A 4-px decoy with a box at gaps 0--32\,px (same scene as the first row of the main paper's Figure 1); letters give each model's outcome as in the teaser.}
+\label{fig:gap}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_mechanism_attention.pdf}
+\caption{Mean attention mass from the last prompt token to the decoy's $3{\times}3$ token block by layer (4-px decoys); markers do not reduce it.}
+\label{fig:attn}
+\end{figure}
+
+\paragraph{Decoy count and transitions (A06/A15), question types (A22).}
+\input{../results/tables/table_a06_a22.tex}
+
+\begin{table*}[t]
+\centering\small
+\input{../results/tables/table_realworld.tex}
+\caption{\textbf{Real-image transfer:} accuracy change (percentage points) versus no marker; first numeric column is the unmarked accuracy (\%). $^{*}$ Holm-significant (exact McNemar over the dataset's questions). Models that did not finish are omitted.}
+\label{tab:real}
+\end{table*}

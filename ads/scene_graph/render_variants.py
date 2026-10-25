@@ -23,7 +23,7 @@ def render_v(scene: Scene, decoy_rgb, n_decoys_in_scene=1, alpha=1.0, aa=1, text
     k = aa; w, h = scene.width, scene.height
     bg = Image.fromarray(texture_bg(w, h, texture_seed)) if texture_seed is not None else Image.new("RGB", (w, h), BACKGROUND_RGB)
     img = bg.resize((w * k, h * k), Image.NEAREST) if k > 1 else bg.copy(); d = ImageDraw.Draw(img)
-    objs = sorted(scene.objects, key=lambda o: o.z_order); dec = scene.objects[-1]
+    objs = sorted(scene.objects, key=lambda o: o.z_order); dec = scene.objects[-1] if scene.edit_op is not None else None   # clean (unedited) scenes have no decoy to recolour
     bgc = np.array(BACKGROUND_RGB, float)
     for o in objs:
         if o is dec:

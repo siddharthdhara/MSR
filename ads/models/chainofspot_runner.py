@@ -33,7 +33,8 @@ def load():
     from llava.model.builder import load_pretrained_model
     from llava.utils import disable_torch_init
     disable_torch_init()
-    tok, model, proc, _ = load_pretrained_model(MODEL_ID, None, "llava-CoS-13B")
+    tok, model, proc, _ = load_pretrained_model(MODEL_ID, None, "llava-CoS-13B", device_map=None)
+    model.to("cuda").eval()
     _s.update(tok=tok, model=model, proc=proc)
     return _s
 

@@ -1,0 +1,29 @@
+{
+ "n": 208,
+ "min_pix_l2": 1.5744704008102417,
+ "min_decoy_tok_rel": 0.19631436467170715,
+ "frac_decoy_tok_rel_lt_5pct": 0.0,
+ "auroc_pix_l2_hc": 0.6420454545454546,
+ "auroc_max_tok_rel_hc": 0.390625,
+ "auroc_decoy_tok_rel_hc": 0.46875000000000006,
+ "by_size_hc": {
+  "2": {
+   "decoy_tok_rel_median": 1.6864053010940552,
+   "correct_rate": 0.75
+  },
+  "8": {
+   "decoy_tok_rel_median": 1.8516348600387573,
+   "correct_rate": 0.9423076923076923
+  }
+ },
+ "by_size_lc": {
+  "2": {
+   "decoy_tok_rel_median": 1.3936782479286194,
+   "correct_rate": 0.0
+  },
+  "8": {
+   "decoy_tok_rel_median": 1.7797097563743591,
+   "correct_rate": 0.0
+  }
+ }
+}

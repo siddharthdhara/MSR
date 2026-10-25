@@ -1,0 +1,22 @@
+\section{Published-method audit: details}
+\label{sec:s-audit}
+
+All methods were run on the 208 ADS-Core cases at their official default settings, with greedy decoding where the method allows a choice. The question text is the benchmark question; where a method's own prompt requires a multiple-choice letter, the answer format was changed to a single colour word.
+Controls come from the same checkpoint without the method's search stage where the released code allows it (column \emph{Control}); for the 7B RL-trained systems with no such switch we use the unmarked Qwen2.5-VL-7B answer on the same case (the base model they start from).
+The table lists correct answers on the 104 high-contrast cases (all methods score $0/104$ on near-background cases), the control's count, the discordant pairs (method-only / control-only correct, over all 208 cases) and the exact two-sided McNemar $p$ (uncorrected).
+
+\input{../results/tables/table_audit_longtable.tex}
+
+\paragraph{Deviations from the official pipelines (all listed in the released \texttt{LOCAL\_PATCHES.md} files).} Several methods were served with Hugging Face generation instead of the official vLLM or verl rollout (DeepEyes, AdaptVision, Mini-o3, Pixel Reasoner, VisionThink, Chain-of-Focus, DyFo's LMM). Thyme's sandbox runs with a write guard and a patched network call but not a network jail (no \texttt{unshare} privilege), and Thyme emitted no code on any of our prompts.
+DyFo's final multiple-choice answer was replaced by weighted voting over answer strings with the official reward weights. HiDe's attention extraction under sdpa was not verified to match the flash-attention mask. V*'s own pipeline never triggered its search stage on our images; forcing a search for ``\texttt{<predicate> object}'' gave $5/104$.
+ViCrop and GRIT needed eager attention or an explicit \texttt{use\_cache} flag. Q-Zoom's processor was loaded from the base model, as its wrapper does.
+
+\paragraph{Candidates not run.} Table~\ref{tab:registry} lists every 2024--2026 candidate we found and its status. \emph{Not applicable} means the method is a dataset or diagnostic, needs a closed API, targets a different modality, or does not answer single-image questions.
+\input{../results/tables/table_registry.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig_qualitative_methods.pdf}
+\caption{\textbf{Qualitative comparison on four 4-pixel-decoy scenes} (the decoy is circled in red; first four predicates at margin 60\,px, no outcome-based selection). Each cell gives a method's outcome and the start of its answer.}
+\label{fig:qual-methods}
+\end{figure}

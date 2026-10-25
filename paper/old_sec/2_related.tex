@@ -1,0 +1,67 @@
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Active visual search and budgeted acquisition.} V*~\cite{vstar} introduces guided visual
+search as a core mechanism for multimodal LLMs, using a trained visual-search model to locate
+small/detailed regions relevant to a question, evaluated on V*Bench. ZoomEye~\cite{zoomeye} proposes a
+training-free, tree-structured image-exploration procedure that lets an MLLM zoom into or back out of
+regions, built on top of LLaVA-NeXT-style backbones and evaluated on V*Bench, HR-Bench, and
+MME-RealWorld. ActiveScope~\cite{activescope} is a training-free two-stage pipeline (semantic anchor
+localization followed by interference-suppressed refinement) targeting fine-grained perception in
+high-resolution images, built on ZoomEye for its answering stage. Entropy-Gradient
+Grounding~\cite{egg} treats grounding as test-time evidence retrieval, backpropagating next-token
+entropy to visual token embeddings to build a relevance map and iteratively re-grounding. These methods
+share our project's premise -- that small or spatially localized evidence can be missed by a single
+coarse forward pass -- but target the \emph{detection} side of the problem via active search or
+relevance scoring. Our Section~\ref{sec:sam3} results indicate that, for the additive-decoy construction
+we study, the detection side is largely solved by an off-the-shelf detector (SAM3) with no active search
+at all; our Section~\ref{sec:grounding}--\ref{sec:mechanism} results identify a different,
+\emph{reasoning-side} failure that persists even when detection is handed to the VLM for free, which to
+our knowledge the active-search line of work does not directly address, since it assumes that locating
+the right region is itself the bottleneck.
+
+\paragraph{Referential ambiguity and grounding.} GREx~\cite{grex} generalizes referring-expression
+tasks to admit zero, one, or multiple target objects (via the gRefCOCO benchmark and the ReLA baseline),
+directly relevant to our post-edit transition ontology (Section~\ref{sec:problem}) which also
+distinguishes unique, ambiguous, and no-target cases, though GREx's benchmark is constructed from natural
+images with human annotation rather than programmatically generated scene-graph edits.
+CLEVR-Ref+~\cite{clevrref} is the foundational synthetic scene-graph referring-expression benchmark that
+inspired our own (much smaller) controlled scene generator; we do not use CLEVR-Ref+'s renderer directly
+in this work; our scenes are simpler (flat-color 2D primitives) and this is an explicit limitation
+(Section~\ref{sec:limitations}), not a claim of equivalence.
+
+\paragraph{Visual prompting and set-of-marks grounding.} Set-of-Mark (SoM) prompting~\cite{som} shows that
+overlaying numbered visual marks on regions of an image substantially improves GPT-4V's grounding ability
+on referring and grounding tasks, by giving the model an explicit visual-to-symbolic correspondence it can
+refer to in text. Our Section~\ref{sec:grounding}--\ref{sec:mechanism} results are, at face value, in
+tension with this line of evidence: on the specific construction we study (small, low-contrast additive
+decoys requiring a relational, not purely referring, judgment), SoM-style marking with real detections
+does not help and, when the marker overlaps the target's boundary, significantly hurts. We do not claim
+this contradicts SoM's original findings, which were on natural images, larger/more salient regions, and
+GPT-4V rather than Qwen2.5-VL-3B-Instruct or LLaVA-OneVision-0.5B; rather, we identify a specific
+boundary-overlap condition under which marking can backfire, which (to our knowledge) is not analyzed in
+the original SoM work or its immediate follow-ons, and which open-weight practitioners using box-style
+SoM prompting on small/fine objects should be aware of.
+
+\paragraph{Image-processing-level adversarial manipulation.} Work on weaponizing image
+scaling~\cite{imagescaling} shows that a payload can be hidden in an image such that a production
+system's \emph{downscaling} step reveals content invisible at native resolution, exploiting a specific
+resampling-filter interaction. This is the closest prior art to our original exact-collision hypothesis
+(Section~\ref{sec:f1}): both target the image-processing pipeline rather than the model's semantics. Our
+finding that Qwen2.5-VL-3B-Instruct's dynamic-resolution processor does not produce exact collisions even
+under an aggressive forced downscale is not a contradiction of that work, which targets a different
+failure mode (a resize filter revealing a different \emph{rendered} payload, versus our search for
+byte-identical tensors from two genuinely different rendered scenes); we discuss the distinction in
+Section~\ref{sec:f1}.
+
+\paragraph{What we could not independently verify or include.} We began from a larger seed list of
+2024--2026 methods including AdaptVision, DeepEyes, Q-Zoom, BCEA, LensVLM, RACQUET, Ref-Adv,
+VQ-FocusAmbiguity/ClearVQA, RIO-Bench, and EVICT. Within this project's session time we verified (via
+live lookup of the primary source, not from training-data memory) that V*~\cite{vstar},
+ZoomEye~\cite{zoomeye}, ActiveScope~\cite{activescope}, Entropy-Gradient Grounding~\cite{egg},
+GREx~\cite{grex}, CLEVR-Ref+~\cite{clevrref}, and the image-scaling blog post~\cite{imagescaling} are
+real, correctly cited works; we did not complete the same verification-plus-reproduction pass for the
+remaining seed-list methods, and so do not cite or compare against them here rather than present
+unverified or unreproduced comparisons as settled baselines. We flag this explicitly as an incomplete
+literature audit (Section~\ref{sec:limitations}), not a claim of having exhausted the directly relevant
+2024--2026 literature.

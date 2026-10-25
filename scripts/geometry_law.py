@@ -15,7 +15,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupKFold
 from scipy.stats import spearmanr
 ROOT = Path(__file__).resolve().parents[1]; AGG = ROOT / "results" / "aggregated"
-CELL = {"qwen25vl_3b": 28.4, "qwen25vl_7b": 28.4, "qwen3vl_4b": 32.0, "qwen3vl_8b": 32.0, "internvl3_2b": 32.0, "internvl3_8b": 32.0, "llavaov_0.5b": 28.0, "llavaov_7b": 28.0, "smolvlm2_2b": 32.0}
+CELL = {"qwen25vl_3b": 28.4, "qwen25vl_7b": 28.4, "qwen3vl_4b": 32.0, "qwen3vl_8b": 32.0, "internvl3_2b": 32.0, "internvl3_8b": 32.0}  # verified token-cell sizes only (LLaVA-OV, SmolVLM2 excluded: tiling schemes not mapped)
 MARK_CONDS = ["NONE", "THIN_BOX", "BOX6", "PAD16", "PAD32", "ARROW"]; FAR = 3.0
 
 def feats(d, model):
@@ -33,11 +33,39 @@ def main():
     if not rows: print("no complete ADS-Scale models"); return
     A = pd.concat(rows); models = sorted(A.model.unique()); R["models"] = models
     M = pd.get_dummies(A.model).astype(float).values; Z = np.c_[A[["x1", "x2", "x3"]].values, M]
-    aucs = []; aucs_base = []
-    for tr, te in GroupKFold(5).split(Z, A.y, A.scene):
-        clf = LogisticRegression(max_iter=3000, C=10.0, fit_intercept=False).fit(Z[tr], A.y.values[tr]); aucs.append(roc_auc_score(A.y.values[te], clf.decision_function(Z[te])))
-        Zb = M; clf0 = LogisticRegression(max_iter=3000, C=10.0, fit_intercept=False).fit(Zb[tr], A.y.values[tr]); aucs_base.append(roc_auc_score(A.y.values[te], clf0.decision_function(Zb[te])))
-    R["cv_auc_geometry"] = [float(np.mean(aucs)), float(np.std(aucs))]; R["cv_auc_model_only"] = [float(np.mean(aucs_base)), float(np.std(aucs_base))]
+    present = (A.cond != "NONE").astype(float).values; ones = M
+    FS = {"model only": M, "+ size": np.c_[A[["x1"]].values, M], "+ size + marker present": np.c_[A[["x1"]].values, present, M],
+          "+ distance": np.c_[A[["x1"]].values, present, np.where(present > 0, A[["x2"]].values[:, 0], 0.0), M], "+ size x distance (full law)": Z}
+    R["cv_auc_ablation"] = {}
+    for name, X_ in FS.items():
+        a_ = []
+        for tr, te in GroupKFold(5).split(X_, A.y, A.scene):
+            c_ = LogisticRegression(max_iter=3000, C=10.0, fit_intercept=False).fit(X_[tr], A.y.values[tr]); a_.append(roc_auc_score(A.y.values[te], c_.decision_function(X_[te])))
+        R["cv_auc_ablation"][name] = [float(np.mean(a_)), float(np.std(a_))]
+    aucs = [R["cv_auc_ablation"]["+ size x distance (full law)"][0]]; aucs_base = [R["cv_auc_ablation"]["+ size + marker present"][0]]
+    R["cv_auc_geometry"] = R["cv_auc_ablation"]["+ size x distance (full law)"]; R["cv_auc_model_only"] = R["cv_auc_ablation"]["model only"]; R["cv_auc_size_present"] = R["cv_auc_ablation"]["+ size + marker present"]
+    # harm prediction: among (scene, model) pairs answered correctly WITHOUT a marker, which marker conditions break the answer?
+    Hs = []
+    for m in models:
+        d = pd.read_json(ROOT / f"results/raw/adsscale/{m}.jsonl", lines=True).drop_duplicates("row_id"); d = d[d.condition.isin(MARK_CONDS)]; d["c"] = (d.outcome == "CORRECT").astype(int)
+        P_ = d.pivot(index="scene", columns="condition", values="c"); okn = P_.index[P_["NONE"] == 1]
+        for cnd in [c for c in MARK_CONDS if c != "NONE"]:
+            sub = d[(d.condition == cnd) & d.scene.isin(okn)]; X = feats(sub, m); Hs.append(pd.DataFrame({"model": m, "scene": sub.scene.values, "cond": cnd, "harm": 1 - sub.c.values, "x1": X[:, 0], "x2": X[:, 1], "x3": X[:, 2]}))
+    H = pd.concat(Hs); Mh = pd.get_dummies(H.model).astype(float).values; CM = pd.get_dummies(H.cond).astype(float).values
+    FSH = {"model + condition type": np.c_[Mh, CM], "+ size": np.c_[H[["x1"]].values, Mh, CM], "+ size, distance": np.c_[H[["x1", "x2"]].values, Mh, CM], "+ size x distance": np.c_[H[["x1", "x2", "x3"]].values, Mh, CM],
+           "size, distance only": H[["x1", "x2", "x3"]].values}
+    Hb = H[H.cond.isin(["THIN_BOX", "BOX6", "PAD16", "PAD32"])]; Mb = pd.get_dummies(Hb.model).astype(float).values; R["cv_auc_harm_boxonly"] = {}
+    for name, X_ in {"model": Mb, "+ size": np.c_[Hb[["x1"]].values, Mb], "+ distance": np.c_[Hb[["x2"]].values, Mb], "+ size, distance": np.c_[Hb[["x1", "x2"]].values, Mb], "+ size x distance": np.c_[Hb[["x1", "x2", "x3"]].values, Mb]}.items():
+        a_ = []
+        for tr, te in GroupKFold(5).split(X_, Hb.harm, Hb.scene):
+            c_ = LogisticRegression(max_iter=3000, C=10.0, fit_intercept=False).fit(X_[tr], Hb.harm.values[tr]); a_.append(roc_auc_score(Hb.harm.values[te], c_.decision_function(X_[te])))
+        R["cv_auc_harm_boxonly"][name] = [float(np.mean(a_)), float(np.std(a_))]
+    R["harm_n_rows"] = int(len(H)); R["harm_rate"] = float(H.harm.mean()); R["cv_auc_harm"] = {}
+    for name, X_ in FSH.items():
+        a_ = []
+        for tr, te in GroupKFold(5).split(X_, H.harm, H.scene):
+            c_ = LogisticRegression(max_iter=3000, C=10.0, fit_intercept=("only" in name)).fit(X_[tr], H.harm.values[tr]); a_.append(roc_auc_score(H.harm.values[te], c_.decision_function(X_[te])))
+        R["cv_auc_harm"][name] = [float(np.mean(a_)), float(np.std(a_))]
     clf = LogisticRegression(max_iter=3000, C=10.0, fit_intercept=False).fit(Z, A.y); R["coef"] = {"b1_log2diam_cells": float(clf.coef_[0][0]), "b2_log2dist_cells": float(clf.coef_[0][1]), "b3_interaction": float(clf.coef_[0][2])}
     # binned predicted vs observed on ADS-Scale (calibration)
     A["p"] = clf.predict_proba(Z)[:, 1]; A["bin"] = pd.qcut(A.p, 10, duplicates="drop"); cal = A.groupby("bin", observed=True).agg(pred=("p", "mean"), obs=("y", "mean"), n=("y", "size")); R["calibration_ads"] = cal.reset_index(drop=True).to_dict("list")

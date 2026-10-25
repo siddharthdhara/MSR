@@ -1,1 +1,19 @@
-Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [02:07<06:21, 127.22s/it]Loading checkpoint shards:  50%|█████     | 2/4 [05:46<06:02, 181.11s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [08:03<02:41, 161.06s/it]Loading checkpoint shards: 100%|██████████| 4/4 [08:41<00:00, 112.57s/it]Loading checkpoint shards: 100%|██████████| 4/4 [08:41<00:00, 130.37s/it]
+[1] L4_diagonal_reversed|bottommost|near_background_low_contrast|8|60 -> OTHER tools=1 err=None
+[2] L5_tight_cluster_offcenter|leftmost|yellow_high_contrast|2|15 -> STALE tools=0 err=None
+[3] L5_tight_cluster_offcenter|leftmost|near_background_low_contrast|2|15 -> STALE tools=0 err=None
+[4] L5_tight_cluster_offcenter|leftmost|yellow_high_contrast|2|60 -> CORRECT tools=0 err=None
+[5] L5_tight_cluster_offcenter|leftmost|near_background_low_contrast|2|60 -> STALE tools=0 err=None
+[6] L5_tight_cluster_offcenter|leftmost|yellow_high_contrast|8|15 -> CORRECT tools=0 err=None
+[7] L5_tight_cluster_offcenter|leftmost|near_background_low_contrast|8|15 -> STALE tools=0 err=None
+[8] L5_tight_cluster_offcenter|leftmost|yellow_high_contrast|8|60 -> CORRECT tools=0 err=None
+[9] L5_tight_cluster_offcenter|leftmost|near_background_low_contrast|8|60 -> STALE tools=0 err=None
+[10] L5_tight_cluster_offcenter|rightmost|yellow_high_contrast|2|15 -> OTHER tools=0 err=None
+[11] L5_tight_cluster_offcenter|rightmost|near_background_low_contrast|2|15 -> STALE tools=0 err=None
+[12] L5_tight_cluster_offcenter|rightmost|yellow_high_contrast|2|60 -> OTHER tools=0 err=None
+[13] L5_tight_cluster_offcenter|rightmost|near_background_low_contrast|2|60 -> STALE tools=0 err=None
+[14] L5_tight_cluster_offcenter|rightmost|yellow_high_contrast|8|15 -> CORRECT tools=0 err=None
+[15] L5_tight_cluster_offcenter|rightmost|near_background_low_contrast|8|15 -> STALE tools=0 err=None
+[16] L5_tight_cluster_offcenter|rightmost|yellow_high_contrast|8|60 -> CORRECT tools=0 err=None
+[17] L5_tight_cluster_offcenter|rightmost|near_background_low_contrast|8|60 -> OTHER tools=0 err=None
+[18] L5_tight_cluster_offcenter|topmost|yellow_high_contrast|2|15 -> CORRECT tools=0 err=None

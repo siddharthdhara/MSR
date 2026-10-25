@@ -62,7 +62,8 @@ def main():
                             r = None
                             for attempt in range(6):  # GPU is shared: retry CUDA OOM
                                 try: r = V.ask(img, pred.question_template); break
-                                except torch.cuda.OutOfMemoryError:
+                                except (torch.cuda.OutOfMemoryError, RuntimeError) as oom:
+                                    if not any(k in str(oom) for k in ("out of memory", "CUBLAS", "CUDA")): raise
                                     torch.cuda.empty_cache(); time.sleep(60)
                             if r is None: raise RuntimeError("CUDA OOM after 6 retries")
                             row = {"row_id": rid, "status": "OK", "layout": layout, "predicate": pn, "color": cname,

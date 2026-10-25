@@ -1,0 +1,6 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+Drawing a marker next to a small object can remove the object from a VLM's answer, and the effect follows two quantities measured in vision-token units, the object's size and the distance to the nearest marker pixel. It appears in nine open VLMs, on 600 random scenes, and on real photographs
+once the target is small relative to the marker, and activation patching traces it to the few visual tokens around the object. Describing the target in text recovers accuracy for some models and not others, so the safe default is a placement rule: keep strokes more than about two token cells
+from tiny referents and verify with the unmarked image. Our audit of published visual-search methods adds a cautionary data point: on this benchmark most do not beat their own no-search control, and none finds a near-background object.

@@ -1,46 +1,13 @@
 \section{Problem setup}
 \label{sec:problem}
 
-\paragraph{Scenes, questions, and scene graphs.} A scene $x$ is a rendered image generated from an
-executable scene graph $G(x)$: a finite set of objects, each with a shape, color, pixel position, and
-size, on a fixed-size canvas (Section~\ref{sec:benchmark}). A question $q$ specifies a \emph{relational
-predicate} $R_q$ over objects in $G(x)$ (e.g., leftmost, rightmost, topmost, bottommost by pixel
-center), and the correct answer is the attribute (here, color) of the unique object satisfying $R_q$,
-when one exists.
+\paragraph{Scenes, edits, outcomes.} A scene $x$ is rendered from an executable scene graph $G$ (shape, colour, position, size per object). A question $q$ has a relational predicate $R_q$ (leftmost, rightmost, topmost, bottommost);
+its answer is the colour of the unique object satisfying $R_q$. An \emph{additive edit} appends one object, the decoy $o_\delta$, to $G$. We track the predicate's winner across the edit
+(\textsc{preserved\_unique}, \textsc{changed\_unique}, \textsc{ambiguous}, \textsc{no\_target}). Unless stated otherwise every case is \textsc{changed\_unique}: the decoy becomes the new unique winner, so the correct answer is the decoy's colour
+and the \emph{stale} answer is the pre-edit winner's colour, verified programmatically on $G'$ before any model is queried. A model's answer is scored \textsc{correct}, \textsc{stale}, or \textsc{other}.
+All decoding is greedy.
 
-\paragraph{Additive edits and pair-transition labels.} Given an original scene $x$, we construct an
-edited scene $x'$ by inserting exactly one additional object (a ``decoy'') into the scene graph before
-rendering; existing objects' graph entries and rendered pixels outside the decoy's footprint are left
-untouched (additive-only, verified post hoc by pixel comparison). Following standard practice for
-counterfactual scene edits, we track four possible transitions of the predicate's unique winner from
-$x$ to $x'$: \textsc{preserved\_unique} (the same object remains the unique winner), \textsc{changed\_unique}
-(the decoy becomes the new unique winner, changing the correct answer), \textsc{ambiguous} (the decoy
-creates a tie), and \textsc{no\_target} (no object satisfies $R_q$). All referential-decision cases
-evaluated in Sections~\ref{sec:grounding}--\ref{sec:mechanism} are constructed and programmatically
-verified to be \textsc{changed\_unique}: the decoy's insertion is confirmed, by direct computation over
-the scene graph (not by assumption), to produce a new, unique, different-colored winner of the
-predicate before the model is ever queried.
+\paragraph{Two evidence classes.} An \emph{exact collision} means byte-identical processor outputs (including grid metadata) for scenes with different answers; a \emph{behavioural failure} is a wrong answer by the deployed model, with or without any collision.
+We report them separately.
 
-\paragraph{Decision actions and the evidence this paper reports.} A model observing only the edited
-scene $x'$ may, in principle, \textsc{answer} with a color, \textsc{clarify} if it judges the scene
-ambiguous, or signal \textsc{no\_match}. All model-answer experiments in this paper use a frozen,
-greedy-decoded, single-word-color prompt (Appendix, reproduction scripts) and classify the model's output
-into exactly three outcomes relative to the post-edit ground truth: \textsc{correct} (names the decoy's
-color), \textsc{stale} (names the pre-edit winner's color -- i.e., behaves as if the edit never
-happened), or \textsc{other} (any other answer, including hallucinated colors absent from the scene).
-We do not evaluate an explicit \textsc{clarify}/\textsc{no\_match} action space in this paper's main
-experiments; every prompt asks for a single color word, so \textsc{other} is the closest observable
-proxy for a model declining to commit to either the correct or the stale answer, and should not be read
-as a measured abstention rate.
-
-\paragraph{What this paper does and does not claim about collisions.} We distinguish two evidence
-classes throughout, following the standard distinction between representation-level equality and
-model-level behavior: (i) \emph{exact collision} at a named, deterministic processor stage means
-byte-identical output tensors (including all shape/grid metadata) under a verified, versioned
-processor, checked by direct equality -- not cosine similarity or visual imperceptibility
-(Section~\ref{sec:f1}); (ii) \emph{behavioral failure} means the deployed model, given its actual input
-pipeline, produces an incorrect or stale answer, which can occur with or without an exact or even a
-near collision at any earlier stage (Sections~\ref{sec:sam3}--\ref{sec:mechanism}). A finding of no
-exact collision does not establish that a model cannot fail behaviorally, and a behavioral failure does
-not imply an exact or even approximate processor-level collision occurred; we report both evidence
-classes separately and do not conflate them into a single claim.
+\input{sec/3b_formal}

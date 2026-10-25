@@ -66,6 +66,21 @@ def main():
         d = load("A22", model)
         if d is not None: r["A22"] = {f"{v}|{c}": dict(zip(("rate", "lo", "hi", "n"), rate(g.c))) for (v, c), g in d.groupby(["variant", "color"])}
     (AGG / "ablations.json").write_text(json.dumps(R, indent=1, default=float))
+    order = ["clean", "unchanged", "n1", "n2_same", "n4_same", "n2_conflict", "n4_conflict", "tie_same_answer", "tie_conflict"]
+    truth = {"clean": "pre-edit colour", "unchanged": "pre-edit colour", "n1": "yellow", "n2_same": "yellow", "n4_same": "yellow", "n2_conflict": "yellow", "n4_conflict": "yellow", "tie_same_answer": "yellow", "tie_conflict": "ambiguous"}
+    tex = [r"\begin{tabular}{llcc}", r"\toprule", r"Variant (A06/A15) & Correct answer & Qwen2.5-VL-3B & Qwen3-VL-4B \\", r"\midrule"]
+    def cell(m, v):
+        o = R.get(m, {}).get("A06_A15", {}).get(v)
+        if not o: return "--"
+        n = o["n"]; k = {c: o["outcomes"].get(c, 0) for c in o["outcomes"]}
+        main = "CORRECT" if truth[v] != "ambiguous" else None
+        return (f"{100*k.get('CORRECT',0)/n:.0f}\\% correct, {100*k.get('STALE',0)/n:.0f}\\% stale" if main else f"{100*k.get('YELLOW_ONLY',0)/n:.0f}/{100*k.get('ORANGE_ONLY',0)/n:.0f}/{100*k.get('BOTH_MENTIONED',0)/n:.0f}\\% Y/O/both")
+    for v in order: tex.append(f"{v.replace('_', ' ')} & {truth[v]} & {cell('qwen25vl_3b', v)} & {cell('qwen3vl_4b', v)} \\\\")
+    tex += [r"\midrule", r"Question type (A22) & Correct answer & & \\", r"\midrule"]
+    for v, lab, tr in [("count", "count objects", "4"), ("count_clean", "count (no decoy)", "3"), ("exist_yellow", "'is there a yellow object?'", "yes"), ("exist_yellow_clean", "same, no decoy", "no"), ("negation", "which object is not R/G/B?", "yellow")]:
+        c2 = lambda m: (f"{100*R[m]['A22'][v + '|yellow_high_contrast']['rate']:.0f}\\%" if m in R and "A22" in R[m] and (v + "|yellow_high_contrast") in R[m]["A22"] else "--")
+        tex.append(f"{lab} & {tr} & {c2('qwen25vl_3b')} & {c2('qwen3vl_4b')} \\\\")
+    tex += [r"\bottomrule", r"\end{tabular}"]; (TAB / "table_a06_a22.tex").write_text("\n".join(tex) + "\n")
     # ---------------- Figure: ablation matrix (qwen25vl_3b primary) ----------------
     m = "qwen25vl_3b"; r = R[m]; fig = plt.figure(figsize=(7.2, 6.3)); gs = fig.add_gridspec(3, 3, hspace=0.62, wspace=0.55)
     if "A03" in r:

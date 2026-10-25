@@ -87,6 +87,12 @@ def main():
             if all(k in r for k in ("NONE", "BOX6", c)) and r["NONE"]["rate"] - r["BOX6"]["rate"] > 0.1: v.append((r[c]["rate"] - r["BOX6"]["rate"]) / (r["NONE"]["rate"] - r["BOX6"]["rate"]))
         rec[c] = {"median": float(np.median(v)) if v else None, "n_models": len(v), "values": [float(x) for x in v]}
     R["recovery_tiny"] = rec
+    tex = [r"\begin{tabular}{lccc}", r"\toprule", r"Condition & Recovery (median) & Models $>$ unmarked & Mean acc.\\ (\%) \\", r"\midrule"]
+    for c in ["THIN_BOX", "ALL_BOX_ORACLE", "PAD16", "PAD32", "ARROW", "DUAL_VIEW", "TEXT_COORD"]:
+        v = rec[c]; nb = sum(R["per_model"][m]["tiny (2-4 px)"]["rates"][c]["rate"] > R["per_model"][m]["tiny (2-4 px)"]["rates"]["NONE"]["rate"] for m in models if c in R["per_model"][m]["tiny (2-4 px)"]["rates"])
+        mean = np.mean([100 * R["per_model"][m]["tiny (2-4 px)"]["rates"][c]["rate"] for m in models]); tex.append(f"{LAB[c]} & {v['median']*100:.0f}\\% ($n{{=}}{v['n_models']}$) & {nb}/{len(models)} & {mean:.0f} \\\\" if v["median"] is not None else f"{LAB[c]} & -- & {nb}/{len(models)} & {mean:.0f} \\\\")
+    mn = np.mean([100 * R["per_model"][m]["tiny (2-4 px)"]["rates"]["NONE"]["rate"] for m in models]); mb = np.mean([100 * R["per_model"][m]["tiny (2-4 px)"]["rates"]["BOX6"]["rate"] for m in models])
+    tex += [r"\midrule", f"No marker / Box 6 px & -- & -- & {mn:.0f} / {mb:.0f} \\\\", r"\bottomrule", r"\end{tabular}"]; (TAB / "table_fixes.tex").write_text("\n".join(tex) + "\n")
     (AGG / "adsscale.json").write_text(json.dumps(R, indent=1, default=float))
     tex = [r"\begin{tabular}{l" + "c" * len(CONDS) + "}", r"\toprule", "Model & " + " & ".join(f"\\rotatebox{{60}}{{{LAB[c]}}}" for c in CONDS) + r" \\", r"\midrule"]
     for m in models:

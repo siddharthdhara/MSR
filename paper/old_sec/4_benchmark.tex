@@ -1,0 +1,48 @@
+\section{Benchmark construction}
+\label{sec:benchmark}
+
+\paragraph{Scene generator.} We implement a minimal, fully deterministic 2D scene generator: a
+$512\times512$ canvas with a uniform background color, populated by axis-aligned primitive shapes
+(circle, square, triangle) in one of four palette colors (red, blue, green, yellow), each with an
+explicit center, size, and z-order. All objects are rendered with hard edges (no anti-aliasing
+ambiguity) so that pixel-level comparisons are exact. We use 8 base layouts (exact coordinates in the
+supplementary material) with distinct, deliberately chosen object arrangements: 4 used throughout the
+paper's main
+results (\texttt{L0}--\texttt{L3}) and 4 added specifically to expand the sample size for the
+cross-model significance check in Section~\ref{sec:grounding} (\texttt{L4}--\texttt{L7}; genuinely new
+object positions, not re-seeded copies of \texttt{L0}--\texttt{L3}, since our generator's object
+positions are a deterministic function of the layout specification and do not vary with a random seed).
+
+\paragraph{Predicates and construction validity.} We define four relational predicates --
+\emph{leftmost}, \emph{rightmost}, \emph{topmost}, \emph{bottommost} -- each requiring a unique winner
+by pixel-center comparison. Not every (layout, predicate) pair admits a unique winner before or after a
+given edit (e.g., a layout with two objects at the same height has no unique topmost object); we check
+this programmatically, not by assumption, both before and after each candidate edit, and discard any
+combination that fails either check. Across the 8 layouts $\times$ 4 predicates, $26$ of $32$
+combinations pass (\emph{i.e.}, have a genuine unique winner both before and after the relevant edit);
+the 6 failures are all instances of a layout's objects sharing a coordinate on the relevant axis, and are
+excluded rather than forced.
+
+\paragraph{Decoy construction.} For each valid (layout, predicate) combination, we insert one additional
+circular decoy object, placed strictly beyond the current predicate-winning object on the relevant axis
+(by a margin of $15$ or $60$ pixels), at one of two sizes ($2$ or $8$ pixels) and one of two fill colors:
+\emph{high-contrast} (RGB $(220,190,30)$, the palette's yellow) or \emph{low-contrast}
+(RGB $(225,225,220)$, 10 RGB units from the background's $(235,235,230)$ on every channel). This yields
+$26 \times 2 \times 2 \times 2 = 208$ constructed cases for the main cross-model grounding experiments
+(Section~\ref{sec:grounding}); earlier experiments (Sections~\ref{sec:f1}--\ref{sec:sam3}) use a subset
+of this design before the 4 additional layouts were introduced ($n{=}80$, from the original
+4 layouts). Every decoy insertion is constructed as a pure scene-graph edit (append one object, append
+one edge in the z-order) and is verified, after rendering, to leave all other objects' rendered pixels
+byte-identical to the original scene outside the decoy's own bounding region.
+
+\paragraph{Human/source visibility.} All decoys used in the main experiments are, at minimum, a few
+pixels in native resolution and are directly, visually confirmed present by manual inspection of
+rendered images at multiple points in this project (Section~\ref{sec:f1}); we did not run a formal
+human-subjects visibility study, and report this as a limitation rather than implying one occurred
+(Section~\ref{sec:limitations}).
+
+\paragraph{What this benchmark is not.} This is a small, synthetic, 2D, flat-color-primitive benchmark,
+not a photorealistic or CLEVR-Ref+-grade~\cite{clevrref} 3D-rendered one, and not a human-annotated
+natural-image benchmark. We use it because it gives exact, programmatically checkable ground truth for
+every claim in this paper; we discuss the resulting limits on generality in
+Section~\ref{sec:limitations}.

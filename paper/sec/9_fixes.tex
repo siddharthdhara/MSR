@@ -1,0 +1,15 @@
+\section{What helps}
+\label{sec:fixes}
+
+We evaluate five ways of giving the model the same information without drawing next to a tiny object, on ADS-Scale (tiny decoys, $\le 4$\,px) and the real datasets: a pointer that keeps a gap (\textsc{arrow}, \textsc{box} at $16$ or $32$\,px), \textsc{text coordinates}, \textsc{dual-view}, and an oracle \textsc{crop}.
+We define \emph{recovery} as the fraction of the box-induced loss won back, $(\mathrm{acc}_c-\mathrm{acc}_{\text{box}})/(\mathrm{acc}_{\text{none}}-\mathrm{acc}_{\text{box}})$, computed per model on tiny decoys (Table~\ref{tab:fix}).
+
+\begin{table}[t]
+\centering\small
+\input{../results/tables/table_fixes.tex}
+\caption{\textbf{Recovery of the box-induced loss on tiny decoys} (ADS-Scale; median over models with a box loss $>10$ points, and the number of models in which each condition exceeds the unmarked accuracy).}
+\label{tab:fix}
+\end{table}
+
+\paragraph{Findings.} \num{fix.summary} We also checked the same conditions on real images (Fig.~\ref{fig:real}): text coordinates help on V*Bench (\num{fix.real.vstar.text}) and are neutral elsewhere; a dual view does not recover the lost accuracy.
+

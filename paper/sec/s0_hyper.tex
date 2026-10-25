@@ -1,0 +1,27 @@
+\section{Settings and notation}
+\label{sec:s-hyper}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{3cm}p{12cm}@{}}
+\toprule
+Item & Setting \\
+\midrule
+Decoding & greedy, bf16, 32 new tokens (8 for multiple-choice); no sampling, each model's default chat template \\
+Scenes & $512{\times}512$; background $(235,235,230)$; colours R$(200,30,30)$ G$(30,160,60)$ B$(30,60,200)$ Y$(220,190,30)$ \\
+Decoy & half-width $\{2,8\}$ (ADS-Core), $\{1,2,3,4,6,8\}$ (ADS-Scale) px; margin $\{15,60\}$ / $15$--$80$ px \\
+Marker & colour $(255,0,255)$; line $2$\,px; box gap $g\in\{0,2,4,6,8,16,32\}$; arrow $12$\,px, offset $10$\,px; label font: PIL default \\
+SAM3 & prompt ``colored shape'', threshold $0.3$ \\
+Statistics & Wilson 95\% CI; exact McNemar (paired); Holm over each model's contrasts; GEE (exchangeable) clustered by scene \\
+Token cell & $28$\,px (Qwen2.5-VL, $504$-px resize), $32$\,px (Qwen3-VL, InternVL3) \\
+\bottomrule
+\end{tabular}
+\caption{Fixed settings. Per-baseline settings are the official defaults (Table~\ref{tab:audit-all} and \texttt{LOCAL\_PATCHES.md}).}
+\label{tab:hyper}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\input{../results/tables/table_mechanism_margins.tex}
+\caption{Mean decoy-vs-stale log-odds (nats) at the last layer, 52 cases per row.}
+\label{tab:mech}
+\end{table}

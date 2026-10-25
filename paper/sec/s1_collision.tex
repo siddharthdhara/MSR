@@ -1,0 +1,59 @@
+\section{Exact-collision search at the processor level}
+\label{sec:s-f1}
+
+We first test the original, narrowest form of our hypothesis: can an additive decoy produce an
+\emph{exact}, byte-identical collision at a real VLM's image-processing stage? We use
+Qwen2.5-VL-3B-Instruct~\cite{qwen25vl}, a dynamic-resolution model, and capture its
+\texttt{Qwen2VLImageProcessor} output -- the \texttt{pixel\_values} tensor and \texttt{image\_grid\_thw}
+grid metadata -- for a fixed base scene (three well-separated objects on a $512\times512$ canvas) and
+for the same scene with an additive decoy at sizes $1$--$32$\,px in the processor's default
+dynamic-resolution mode, and $1$--$128$\,px with the processor forced toward its most aggressive
+supported downscale ($\texttt{min\_pixels}=\texttt{max\_pixels}=28^2\!\times\!4$, yielding a $4\times4$
+patch grid).
+
+\paragraph{Result: no exact collisions found.} Across all $14$ decoy-size/resolution configurations
+tested, \emph{zero} produced byte-identical \texttt{pixel\_values} tensors (Table~\ref{tab:f1}). Even a
+single-pixel decoy at default resolution ($512\times512 \to 504\times504$, an essentially lossless
+resize) perturbs the output tensor by $\ell_2 = 8.996$ relative to the clean scene. Forcing the
+processor to its coarsest supported grid ($112\times112$-equivalent) reduces but does not eliminate this:
+every decoy size from $1$ to $128$\,px still produces a nonzero, exact-equality-failing difference, with
+$\ell_\infty$ saturating near $3.0$ (one quantization step in the processor's normalized float output)
+while $\ell_2$ and the fraction of nonzero elements grow monotonically with decoy size.
+
+\paragraph{Positive control.} To rule out a broken equality check, we additionally resize the clean and
+1-pixel-decoy scenes with a naive \texttt{PIL.Image.resize} to $16\times16$ (not the real processor) and
+confirm this \emph{does} produce byte-identical images -- demonstrating the test harness correctly
+detects a genuinely information-destroying transform when one exists, and that the absence of exact
+collisions above is not an artifact of the comparison itself.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{rcc}
+\toprule
+Decoy size (px) & Default-res.\ $\ell_2$ & Forced-min-res.\ $\ell_2$ \\
+\midrule
+1   & 9.00   & 0.20 \\
+2   & 18.61  & 0.81 \\
+4   & 31.75  & 2.15 \\
+8   & 60.45  & 5.58 \\
+16  & 118.15 & 12.16 \\
+32  & 233.76 & 25.07 \\
+\bottomrule
+\end{tabular}
+\caption{$\ell_2$ distance between clean and decoy-inserted processor output tensors
+(\texttt{pixel\_values}), Qwen2.5-VL-3B-Instruct~\cite{qwen25vl}. No configuration (14 total, including
+8 additional forced-min-res.\ sizes up to 128\,px not shown for space; full table in the released raw
+results) produces an exact collision. Source: \texttt{results/raw/pilot\_collisions.json},
+\texttt{pilot\_forced\_minres.json}.}
+\label{tab:f1}
+\end{table}
+
+\paragraph{Interpretation.} For this one model's accessible preprocessing stage, on this toy scene, at
+every resolution tested, additive decoy insertion does not produce exact collisions -- including at the
+processor's most aggressive supported downscale. This is a narrow, negative result: we tested one model,
+one scene family, and arbitrary (not gradient- or evolutionary-optimized) decoy placement, so this does
+not establish that exact collisions are impossible in general, only that they did not occur in this
+specific, reasonably thorough search. We did not pursue a white-box or black-box optimization attack
+against the processor directly, which we flag as a natural next step we did not complete
+(main paper, Limitations).

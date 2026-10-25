@@ -1,8 +1,8 @@
-\subsection{Formalization and notation}
+\paragraph{Formalization and notation.}
 \label{sec:formal}
 
 Table~\ref{tab:notation} fixes the notation used from here on. We keep the formalization deliberately small: it
-defines exactly the quantities that are measured in Sections~\ref{sec:sam3}--\ref{sec:ablations}, and states the two
+defines exactly the quantities that are measured in Sections~\ref{sec:audit}--\ref{sec:ablations}, and states the two
 elementary facts (one classical, one a bookkeeping lemma) that frame the negative and positive results.
 
 \begin{table}[t]
@@ -41,7 +41,7 @@ central estimand is the paired \emph{marker effect}
 \end{equation}
 where $\sigma_\beta$ is the one-sentence notice (``I have marked $1$ object with a magenta marker'') that
 accompanies a marker, and $\mathcal C$ is the set of 104 high-contrast cases (the 104 low-contrast cases are at
-floor, Section~\ref{sec:sam3}). Because $\sigma_\beta$ changes the text, every comparison is also made against a
+floor, Section~\ref{sec:audit}). Because $\sigma_\beta$ changes the text, every comparison is also made against a
 \emph{sentence-only} control that keeps $\sigma_\beta$ but draws nothing. $\tau_\beta$ is estimated by the difference
 of two paired proportions; we report Wilson intervals for each arm and the exact two-sided McNemar test on the discordant
 pairs, with Holm correction over each model's family of contrasts. The \emph{dose--response} analysis sets
@@ -79,7 +79,7 @@ Le Cam's two-point bound: the Bayes error of testing $P_0$ vs.\ $P_1$ with equal
 sees only $z$ cannot do better. With an exact collision the two conditional laws coincide on that pair, so TV $=0$.
 \end{proof}
 Proposition~\ref{prop:floor} is textbook; we state it only to make precise what an exact collision would have
-implied and why Section~\ref{sec:f1}'s failure to find one removes the interface-level route to a floor.
+implied and why Section~\ref{sec:audit}'s failure to find one removes the interface-level route to a floor.
 
 \begin{lemma}[Detect-then-recompute accuracy]\label{lem:recompute}
 Consider a \textsc{changed\_unique} case and a pipeline that (i) obtains a set $D$ of detections from a detector, each with correct position and colour
@@ -92,5 +92,5 @@ answer is $a^{\star}$. If $o_\delta\notin D$, the extremum over $D\subseteq G$ i
 (or \textsc{other} if some other object is returned).
 \end{proof}
 Lemma~\ref{lem:recompute} is bookkeeping, not a new theorem; it is what licenses reading the SAM3-recompute accuracy in
-Section~\ref{sec:sam3} as the decoy recall of the detector, and the ``residual'' of that pipeline as a detection-sensitivity floor
+Section~\ref{sec:audit} as the decoy recall of the detector, and the ``residual'' of that pipeline as a detection-sensitivity floor
 rather than an interface-level phenomenon.

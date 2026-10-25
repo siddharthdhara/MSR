@@ -1,0 +1,35 @@
+\section{Why: a token-geometry account}
+\label{sec:mechanism}
+
+\paragraph{Harm decays with distance, not with touching.} Pooling every decoy-targeting marker condition in ADS-Core and binning by $d_{\min}$, the Chebyshev distance from the nearest marker pixel to the decoy's box (Fig.~\ref{fig:distance}),
+the 4-pixel decoys are lost whenever a marker pixel is within about \num{dist.thresh}\,px and recover only gradually beyond (mean over models \num{dist.mean.near}\% at $\le 6$\,px, \num{dist.mean.mid}\% at 11--20\,px, \num{dist.mean.far}\% at 21--40\,px),
+while for the 16-pixel decoys only markers \emph{on} the object matter. The harm therefore does not require a marker to cover the object; a box $8$\,px away from a 4-px decoy (outside it, not touching it) already removes it for most models.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_marker_distance.pdf}
+\caption{Correct rate vs.\ distance from the nearest marker pixel to the decoy (ADS-Core, high-contrast, decoy-targeting conditions pooled; one thin line per model, bold = mean over models). Left: 4-px decoys; right: 16-px decoys.}
+\label{fig:distance}
+\end{figure}
+
+\paragraph{Size is the main predictor; distance adds a smaller, consistent term.} Express the referent's size $x_1=\log_2(\text{diameter}/c)$ and the marker distance $x_2=\log_2((d_{\min}{+}1)/c)$ in vision-token cells ($c$ = token cell width in source pixels: $28$\,px for Qwen2.5-VL, $32$\,px for Qwen3-VL and InternVL3).
+Among the \num{geom.harm.rows} (scene, model, marker) cases in which a model answered correctly without a marker, \num{geom.harm.rate}\% are broken by the marker (\num{geom.nmodels} models with verified token geometry, ADS-Scale). Predicting which are broken with a logistic model and 5-fold cross-validation grouped by scene, for the four box styles (gaps $0$--$32$\,px):
+model identity alone gives AUC \num{geom.cvauc.base}; adding size, \num{geom.cvauc.size}; adding distance as well, \num{geom.cvauc} (\num{geom.cvauc.inter} with the interaction); distance alone, \num{geom.cvauc.dist}. So size in token cells accounts for most of the predictable harm, and distance adds a smaller term whose sign matches Fig.~\ref{fig:distance}.
+We do not claim a sharp law: the fit uses one stroke width and colour, and applied to the real-image rows (without refitting) the rank correlation between predicted and observed marker effects ranges from \num{geom.transfer.lo} to \num{geom.transfer.hi} across dataset--model pairs, i.e.\ it does not transfer quantitatively (Section~\ref{sec:real}).
+
+\paragraph{Activation patching localizes the failure.} We read out the margin $m$ (Eq.~\ref{eq:margin}) for the 4-px decoys under a clean image, a gap box, an edge box and an arrow, using identical text so token positions align, on Qwen2.5-VL-3B, Qwen3-VL-4B and InternVL3-8B (Fig.~\ref{fig:mech}; margins in the supplement's margins table).
+The box lowers the margin by \num{mech.dm.lo}--\num{mech.dm.hi} nats on all three models and does not on 16-px decoys, matching the behavioural result. Overwriting only the $3\times3$ block of tokens around the decoy ($\num{mech.ntok}\%$ of the image tokens) with their clean-run
+residual activations restores \num{mech.rest.lo}--\num{mech.rest.hi} of the margin at early layers on all three models, whereas patching $9$ random far tokens changes it by about \num{mech.rand} nats (Qwen3-VL, InternVL3). The reverse patch (marked $\to$ clean) removes \num{mech.corr.lo}--\num{mech.corr.hi} of it. Restoration decays
+with depth as information moves to the last position. Attention from the last token to the decoy's tokens is not reduced by the marker (supplement Fig.), so the marker changes \emph{what} is read from those tokens rather than whether they are read. Consistent with this,
+the box shifts the decoy token's vision-tower feature by \num{mech.shift.box.lo}--\num{mech.shift.box.hi} of its norm, an arrow by \num{mech.shift.arrow.lo}--\num{mech.shift.arrow.hi}.
+
+\paragraph{Is the information gone from the vision tower?} Not entirely. A linear probe trained on the marked images separates the decoy's token from marker-only tokens with AUC \num{probe.within} (4-px decoys, Qwen2.5-VL-3B), and a probe trained on clean images transfers at \num{probe.transfer.small} (\num{probe.transfer.large} for 16-px decoys).
+So a decodable trace of the object survives at the visual tokens and is lost downstream, or is not used. The probe may exploit position or geometry rather than the decoy's colour, so we do not claim colour is linearly recoverable.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig_mechanism_multi.pdf}
+\caption{\textbf{Activation analysis, 4-px decoys, three architectures} (rows). (a) Logit lens: decoy-vs-stale log-odds at the last prompt token by layer. (b) Restoring the clean activations at the decoy's $3{\times}3$ token block in the marked run. (c) The reverse patch.
+Medians with 95\% bootstrap intervals over cases where the marker lowers the margin by $>1$ nat.}
+\label{fig:mech}
+\end{figure*}
