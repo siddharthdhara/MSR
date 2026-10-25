@@ -1593,6 +1593,564 @@
         }
       },
       {
+        "method": "Qwen2.5-VL-7B direct (control)",
+        "backbone": "Qwen2.5-VL-7B",
+        "overall": {
+          "n": 208,
+          "k": 70,
+          "rate": 0.33653846153846156,
+          "ci": [
+            0.2758027458713519,
+            0.40320248578372164
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 70,
+          "rate": 0.6730769230769231,
+          "ci": [
+            0.578163230050884,
+            0.7556601472817287
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "HiDe",
+        "backbone": "Qwen2.5-VL-7B",
+        "overall": {
+          "n": 208,
+          "k": 89,
+          "rate": 0.42788461538461536,
+          "ci": [
+            0.36255288137291586,
+            0.49583177965138125
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 89,
+          "rate": 0.8557692307692307,
+          "ci": [
+            0.7755885748449446,
+            0.9106039230054263
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "InternVL3-8B stage-1 (control)",
+        "backbone": "InternVL3-8B",
+        "overall": {
+          "n": 208,
+          "k": 57,
+          "rate": 0.27403846153846156,
+          "ci": [
+            0.21793361904096617,
+            0.3383383188351649
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 57,
+          "rate": 0.5480769230769231,
+          "ci": [
+            0.4524179018768031,
+            0.6403108140489229
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "Zoom-Refine",
+        "backbone": "InternVL3-8B",
+        "overall": {
+          "n": 208,
+          "k": 51,
+          "rate": 0.24519230769230768,
+          "ci": [
+            0.19169750239433941,
+            0.30792829989151044
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 51,
+          "rate": 0.49038461538461536,
+          "ci": [
+            0.3963758564825951,
+            0.5850784003322598
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "Qwen2.5-VL-3B, no crop (ViCrop control)",
+        "backbone": "Qwen2.5-VL-3B",
+        "overall": {
+          "n": 208,
+          "k": 83,
+          "rate": 0.39903846153846156,
+          "ci": [
+            0.3349001504638699,
+            0.46683837497014613
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 83,
+          "rate": 0.7980769230769231,
+          "ci": [
+            0.7109532914424467,
+            0.8639647472970532
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "ViCrop",
+        "backbone": "Qwen2.5-VL-3B",
+        "overall": {
+          "n": 208,
+          "k": 82,
+          "rate": 0.3942307692307692,
+          "ci": [
+            0.3303139004858713,
+            0.46198360234976454
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 82,
+          "rate": 0.7884615384615384,
+          "ci": [
+            0.7004245425871797,
+            0.855947752967175
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "GRIT checkpoint, no grounding (control)",
+        "backbone": "GRIT-Qwen2.5-VL-3B",
+        "overall": {
+          "n": 208,
+          "k": 89,
+          "rate": 0.42788461538461536,
+          "ci": [
+            0.36255288137291586,
+            0.49583177965138125
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 89,
+          "rate": 0.8557692307692307,
+          "ci": [
+            0.7755885748449446,
+            0.9106039230054263
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "GRIT",
+        "backbone": "GRIT-Qwen2.5-VL-3B",
+        "overall": {
+          "n": 208,
+          "k": 88,
+          "rate": 0.4230769230769231,
+          "ci": [
+            0.3579281608030589,
+            0.491015477622858
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 88,
+          "rate": 0.8461538461538461,
+          "ci": [
+            0.7646197658147564,
+            0.9030269888504692
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "Qwen2-VL-7B direct (control)",
+        "backbone": "Qwen2-VL-7B",
+        "overall": {
+          "n": 208,
+          "k": 69,
+          "rate": 0.3317307692307692,
+          "ci": [
+            0.27130551635703026,
+            0.3982586926996631
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 69,
+          "rate": 0.6634615384615384,
+          "ci": [
+            0.5682662727360597,
+            0.747011361411408
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "DyFo",
+        "backbone": "Qwen2-VL-7B",
+        "overall": {
+          "n": 208,
+          "k": 14,
+          "rate": 0.0673076923076923,
+          "ci": [
+            0.04051373101162256,
+            0.1097942351341602
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 14,
+          "rate": 0.1346153846153846,
+          "ci": [
+            0.08191117076579206,
+            0.21335058819869201
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "Chain-of-Focus",
+        "backbone": "Qwen2.5-VL-7B (RL)",
+        "overall": {
+          "n": 208,
+          "k": 69,
+          "rate": 0.3317307692307692,
+          "ci": [
+            0.27130551635703026,
+            0.3982586926996631
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 69,
+          "rate": 0.6634615384615384,
+          "ci": [
+            0.5682662727360597,
+            0.747011361411408
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "Thyme checkpoint, plain chat (control)",
+        "backbone": "Qwen2.5-VL-7B (RL)",
+        "overall": {
+          "n": 208,
+          "k": 89,
+          "rate": 0.42788461538461536,
+          "ci": [
+            0.36255288137291586,
+            0.49583177965138125
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 89,
+          "rate": 0.8557692307692307,
+          "ci": [
+            0.7755885748449446,
+            0.9106039230054263
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "Thyme",
+        "backbone": "Qwen2.5-VL-7B (RL)",
+        "overall": {
+          "n": 208,
+          "k": 83,
+          "rate": 0.39903846153846156,
+          "ci": [
+            0.3349001504638699,
+            0.46683837497014613
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 83,
+          "rate": 0.7980769230769231,
+          "ci": [
+            0.7109532914424467,
+            0.8639647472970532
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "Pixel Reasoner checkpoint, no tools (control)",
+        "backbone": "Qwen2.5-VL-7B (RL)",
+        "overall": {
+          "n": 208,
+          "k": 86,
+          "rate": 0.41346153846153844,
+          "ci": [
+            0.3486977443182671,
+            0.4813638489108894
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 86,
+          "rate": 0.8269230769230769,
+          "ci": [
+            0.7429326899825908,
+            0.8876225783123446
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "Pixel Reasoner",
+        "backbone": "Qwen2.5-VL-7B (RL)",
+        "overall": {
+          "n": 208,
+          "k": 80,
+          "rate": 0.38461538461538464,
+          "ci": [
+            0.3211610583079132,
+            0.45225439933096223
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 80,
+          "rate": 0.7692307692307693,
+          "ci": [
+            0.6795448838800338,
+            0.8397359253040306
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "VisionThink, downsampled only (control)",
+        "backbone": "Qwen2.5-VL-7B (RL)",
+        "overall": {
+          "n": 208,
+          "k": 62,
+          "rate": 0.2980769230769231,
+          "ci": [
+            0.24003392463696438,
+            0.36344312623106756
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 62,
+          "rate": 0.5961538461538461,
+          "ci": [
+            0.500058706401711,
+            0.6853987254497405
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "VisionThink",
+        "backbone": "Qwen2.5-VL-7B (RL)",
+        "overall": {
+          "n": 208,
+          "k": 67,
+          "rate": 0.32211538461538464,
+          "ci": [
+            0.2623330218175591,
+            0.38834914204237386
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 67,
+          "rate": 0.6442307692307693,
+          "ci": [
+            0.5485904730681371,
+            0.7295956747090403
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "VisionThink, always full resolution (reference)",
+        "backbone": "Qwen2.5-VL-7B (RL)",
+        "overall": {
+          "n": 208,
+          "k": 77,
+          "rate": 0.3701923076923077,
+          "ci": [
+            0.3074816073339728,
+            0.43761078250976204
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 77,
+          "rate": 0.7403846153846154,
+          "ci": [
+            0.6486335151385043,
+            0.8150100644901246
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
         "method": "V*/SEAL (search never triggered)",
         "backbone": "LLaVA-1.5-7B-based",
         "overall": {
@@ -1690,6 +2248,51 @@
         "only_method_correct": 47,
         "only_control_correct": 1,
         "mcnemar_p": 3.481659405224491e-13
+      },
+      "HiDe vs its control": {
+        "only_method_correct": 20,
+        "only_control_correct": 1,
+        "mcnemar_p": 2.09808349609375e-05
+      },
+      "Zoom-Refine vs its control": {
+        "only_method_correct": 6,
+        "only_control_correct": 12,
+        "mcnemar_p": 0.237884521484375
+      },
+      "ViCrop vs its control": {
+        "only_method_correct": 1,
+        "only_control_correct": 2,
+        "mcnemar_p": 1.0
+      },
+      "GRIT vs its control": {
+        "only_method_correct": 4,
+        "only_control_correct": 5,
+        "mcnemar_p": 1.0
+      },
+      "DyFo vs its control": {
+        "only_method_correct": 1,
+        "only_control_correct": 56,
+        "mcnemar_p": 8.049116928532385e-16
+      },
+      "Thyme vs its control": {
+        "only_method_correct": 4,
+        "only_control_correct": 10,
+        "mcnemar_p": 0.1795654296875
+      },
+      "Pixel Reasoner vs its control": {
+        "only_method_correct": 6,
+        "only_control_correct": 12,
+        "mcnemar_p": 0.237884521484375
+      },
+      "VisionThink vs its control": {
+        "only_method_correct": 6,
+        "only_control_correct": 1,
+        "mcnemar_p": 0.125
+      },
+      "VisionThink vs always-full-res": {
+        "only_method_correct": 3,
+        "only_control_correct": 13,
+        "mcnemar_p": 0.021270751953125
       },
       "V* forced search vs V* default": {
         "only_method_correct": 5,

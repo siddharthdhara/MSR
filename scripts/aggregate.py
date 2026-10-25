@@ -537,6 +537,19 @@ def table_all_methods():
         entries.append(("LLaVA-1.6-Mistral-7B direct (control)", "LLaVA-1.6-Mistral-7B", eg.rename(columns={"direct_outcome": "outcome_d"}).assign(outcome=eg.direct_outcome)))
         entries.append(("Entropy-Gradient Grounding", "LLaVA-1.6-Mistral-7B", eg))
         paired["Entropy-Gradient Grounding vs LLaVA-1.6 direct (same weights)"] = _paired(eg.outcome, eg.direct_outcome)
+    # newer methods: (file stem, label, backbone, control label or None) -- control = same checkpoint without the method's refinement (direct_outcome)
+    for stem, label, bb, ctl in [("hide", "HiDe", "Qwen2.5-VL-7B", "Qwen2.5-VL-7B direct (control)"), ("zoomrefine", "Zoom-Refine", "InternVL3-8B", "InternVL3-8B stage-1 (control)"),
+                                  ("vicrop", "ViCrop", "Qwen2.5-VL-3B", "Qwen2.5-VL-3B, no crop (ViCrop control)"), ("grit", "GRIT", "GRIT-Qwen2.5-VL-3B", "GRIT checkpoint, no grounding (control)"),
+                                  ("dyfo", "DyFo", "Qwen2-VL-7B", "Qwen2-VL-7B direct (control)"), ("cof", "Chain-of-Focus", "Qwen2.5-VL-7B (RL)", None),
+                                  ("minio3", "Mini-o3", "Qwen2.5-VL-7B (RL)", None), ("thyme", "Thyme", "Qwen2.5-VL-7B (RL)", "Thyme checkpoint, plain chat (control)"),
+                                  ("pixelreasoner", "Pixel Reasoner", "Qwen2.5-VL-7B (RL)", "Pixel Reasoner checkpoint, no tools (control)"), ("visionthink", "VisionThink", "Qwen2.5-VL-7B (RL)", "VisionThink, downsampled only (control)")]:
+        dd = ok(f"{stem}_baseline.jsonl")
+        if dd is None or len(dd) < 208: continue
+        if ctl and "direct_outcome" in dd:
+            entries.append((ctl, bb, dd.assign(outcome=dd.direct_outcome))); entries.append((label, bb, dd)); paired[f"{label} vs its control"] = _paired(dd.outcome, dd.direct_outcome)
+            if "fullres_outcome" in dd: entries.append(("VisionThink, always full resolution (reference)", bb, dd.assign(outcome=dd.fullres_outcome))); paired["VisionThink vs always-full-res"] = _paired(dd.outcome, dd.fullres_outcome)
+        else:
+            entries.append((label, bb, dd))
     v0, v1 = ok("vstar_baseline.jsonl"), ok("vstar_forced_search_baseline.jsonl")
     if v0 is not None: entries.append(("V*/SEAL (search never triggered)", "LLaVA-1.5-7B-based", v0))
     if v1 is not None:

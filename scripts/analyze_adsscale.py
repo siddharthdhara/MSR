@@ -1,0 +1,101 @@
+"""ADS-Scale analysis: per-model stratified rates, scene-paired tests (Holm), GEE logistic geometry model, mitigation recovery, figures."""
+from __future__ import annotations
+import json, sys, glob, os, warnings
+from pathlib import Path
+import numpy as np, pandas as pd
+import matplotlib; matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+warnings.filterwarnings("ignore")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts.stats_util import wilson, mcnemar, holm
+ROOT = Path(__file__).resolve().parents[1]; RAW = ROOT / "results" / "raw" / "adsscale"; AGG = ROOT / "results" / "aggregated"; FIG = ROOT / "paper" / "figures"; TAB = ROOT / "results" / "tables"
+BLUE, ORANGE, AQUA, VIOLET, INK, GRID, GREY, YEL, PINK = "#2a78d6", "#eb6834", "#1baf7a", "#6250d6", "#33332f", "#d9d8d2", "#8b8a84", "#eda100", "#e87ba4"
+plt.rcParams.update({"font.size": 7.5, "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK, "xtick.color": INK, "ytick.color": INK, "axes.linewidth": 0.6, "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42})
+NAME = {"llavaov_0.5b": "LLaVA-OV-0.5B", "smolvlm2_2b": "SmolVLM2-2.2B", "internvl3_2b": "InternVL3-2B", "qwen25vl_3b": "Qwen2.5-VL-3B", "qwen3vl_4b": "Qwen3-VL-4B", "qwen25vl_7b": "Qwen2.5-VL-7B", "llavaov_7b": "LLaVA-OV-7B", "internvl3_8b": "InternVL3-8B", "qwen3vl_8b": "Qwen3-VL-8B"}
+CONDS = ["NONE", "SENT_ONLY", "THIN_BOX", "BOX6", "PAD16", "PAD32", "ARROW", "ALL_BOX_ORACLE", "TEXT_COORD", "DUAL_VIEW"]
+LAB = {"NONE": "No marker", "SENT_ONLY": "Sentence only", "THIN_BOX": "Box on edge", "BOX6": "Box, 6px gap", "PAD16": "Box, 16px gap", "PAD32": "Box, 32px gap", "ARROW": "Arrow", "ALL_BOX_ORACLE": "Boxes on all", "TEXT_COORD": "Text coordinates", "DUAL_VIEW": "Dual view"}
+COL = {"NONE": INK, "SENT_ONLY": GREY, "THIN_BOX": VIOLET, "BOX6": ORANGE, "PAD16": YEL, "PAD32": PINK, "ARROW": BLUE, "ALL_BOX_ORACLE": "#e34948", "TEXT_COORD": AQUA, "DUAL_VIEW": "#008300"}
+STRATA = {"tiny (2-4 px)": [1, 2], "small (6-8 px)": [3, 4], "medium (12-16 px)": [6, 8]}
+rng = np.random.default_rng(0)
+
+def load():
+    out = {}
+    for f in sorted(glob.glob(str(RAW / "*.jsonl"))):
+        m = os.path.basename(f)[:-6]
+        if m in NAME and os.path.getsize(f):
+            d = pd.read_json(f, lines=True).drop_duplicates("row_id"); d["c"] = (d.outcome == "CORRECT").astype(int); out[m] = d
+    return out
+
+def cluster_boot(P, B=1000):
+    """P: scenes x conditions 0/1 matrix per scene (already averaged over models); returns bootstrap CI of column means"""
+    idx = rng.integers(0, len(P), (B, len(P))); return np.percentile(P.values[idx].mean(1), [2.5, 97.5], axis=0)
+
+def main():
+    D = load(); models = [m for m in NAME if m in D]; R = {"models": models, "per_model": {}}; full = [m for m in models if D[m].scene.nunique() >= 600]
+    for m in models:
+        d = D[m]; P = d.pivot(index="scene", columns="condition", values="c"); size = d.drop_duplicates("scene").set_index("scene").decoy_size_px; R["per_model"][m] = {}
+        for sname, ss in STRATA.items():
+            Q = P[size.reindex(P.index).isin(ss)].dropna(); R["per_model"][m][sname] = {"n_scenes": len(Q), "rates": {}, "tests": {}}
+            for c in CONDS:
+                if c in Q: k = int(Q[c].sum()); lo, hi = wilson(k, len(Q)); R["per_model"][m][sname]["rates"][c] = {"k": k, "rate": k / len(Q), "ci": [lo, hi]}
+            ps = {}
+            for c in CONDS[1:]:
+                if c in Q and "NONE" in Q: a, b = Q[c].astype(bool), Q["NONE"].astype(bool); oa, ob, p = mcnemar(a, b); R["per_model"][m][sname]["tests"][f"{c} vs NONE"] = {"only_cond": oa, "only_none": ob, "p": p}; ps[f"{c} vs NONE"] = p
+            for k, v in holm(ps).items(): R["per_model"][m][sname]["tests"][k]["p_holm"] = v
+    # ---- pooled over models: accuracy vs decoy diameter per condition (scene-level mean over models, cluster bootstrap over scenes)
+    if full:
+        sizes = sorted(D[full[0]].decoy_size_px.unique()); curves = {}
+        for c in CONDS:
+            M = pd.concat([D[m][D[m].condition == c].set_index("scene").c.rename(m) for m in full], axis=1); sz = D[full[0]].drop_duplicates("scene").set_index("scene").decoy_size_px.reindex(M.index)
+            curves[c] = {int(s): [float(M[sz == s].mean().mean())] + [float(x) for x in cluster_boot(M[sz == s].mean(1).to_frame())[:, 0]] for s in sizes}
+        R["curves_pooled_models"] = curves
+        fig, ax = plt.subplots(figsize=(3.5, 2.7)); xs = [2 * s for s in sizes]
+        for c in ["NONE", "BOX6", "THIN_BOX", "ARROW", "PAD32", "TEXT_COORD", "DUAL_VIEW"]:
+            y = [100 * curves[c][s][0] for s in sizes]; ax.plot(xs, y, "-o", ms=2.8, lw=1.3 if c in ("NONE", "BOX6") else 1.0, color=COL[c], label=LAB[c])
+            if c in ("NONE", "BOX6"): ax.fill_between(xs, [100 * curves[c][s][1] for s in sizes], [100 * curves[c][s][2] for s in sizes], color=COL[c], alpha=0.14, lw=0)
+        ax.set_xlabel("Decoy diameter (px)"); ax.set_ylabel("Correct, mean over %d VLMs (%%)" % len(full)); ax.set_ylim(0, 100); ax.grid(axis="y", color=GRID, lw=0.4); ax.legend(frameon=False, fontsize=5.5, loc="lower right", ncol=2)
+        fig.tight_layout(); fig.savefig(FIG / "fig_adsscale_size_curves.pdf"); plt.close(fig)
+    # ---- heatmap per model x condition (tiny stratum) and medium
+    for sname, tag in (("tiny (2-4 px)", "tiny"), ("medium (12-16 px)", "medium")):
+        M = np.array([[100 * R["per_model"][m][sname]["rates"].get(c, {"rate": np.nan})["rate"] for c in CONDS] for m in models]); fig, ax = plt.subplots(figsize=(6.4, 0.34 * len(models) + 1.2))
+        im = ax.imshow(M, cmap="Blues", vmin=0, vmax=100, aspect="auto"); ax.set_xticks(range(len(CONDS))); ax.set_xticklabels([LAB[c] for c in CONDS], rotation=35, ha="right"); ax.set_yticks(range(len(models))); ax.set_yticklabels([NAME[m] for m in models])
+        for i in range(len(models)):
+            for j in range(len(CONDS)):
+                if np.isfinite(M[i, j]):
+                    t = R["per_model"][models[i]][sname]["tests"].get(f"{CONDS[j]} vs NONE"); star = "*" if t and t.get("p_holm", 1) < 0.05 and CONDS[j] != "NONE" else ""
+                    ax.text(j, i, f"{M[i,j]:.0f}{star}", ha="center", va="center", fontsize=6.2, color="white" if M[i, j] > 60 else INK)
+        for s_ in ax.spines.values(): s_.set_visible(False)
+        fig.tight_layout(); fig.savefig(FIG / f"fig_adsscale_heat_{tag}.pdf"); plt.close(fig)
+    # ---- GEE logistic: correct ~ condition * log2(diam) (+ model FE), cluster = scene (all models pooled)
+    try:
+        import statsmodels.api as sm, statsmodels.formula.api as smf
+        rows = pd.concat([D[m].assign(model=m) for m in full]); rows = rows[rows.condition.isin(["NONE", "BOX6", "THIN_BOX", "ARROW", "PAD32", "TEXT_COORD", "DUAL_VIEW"])].copy(); rows["ld"] = np.log2(rows.decoy_diam_px) - 2
+        gee = smf.gee("c ~ C(condition, Treatment('NONE')) * ld + C(model)", groups="scene", data=rows, family=sm.families.Binomial(), cov_struct=sm.cov_struct.Exchangeable()).fit()
+        tab = pd.DataFrame({"coef": gee.params, "se": gee.bse, "p": gee.pvalues}); R["gee"] = {k: {"coef": float(v.coef), "se": float(v.se), "p": float(v.p)} for k, v in tab.iterrows() if "model" not in k}
+        tex = [r"\begin{tabular}{lrrr}", r"\toprule", r"Term & $\beta$ & SE & $p$ \\", r"\midrule"]
+        for k, v in R["gee"].items():
+            nm = k.replace("C(condition, Treatment('NONE'))[T.", "").replace("]", "").replace(":ld", r" $\times$ log$_2$ diam").replace("_", r"\_")
+            tex.append(f"{nm} & {v['coef']:.2f} & {v['se']:.2f} & {v['p']:.1e} \\\\")
+        tex += [r"\bottomrule", r"\end{tabular}"]; (TAB / "table_adsscale_gee.tex").write_text("\n".join(tex) + "\n")
+    except Exception as e: R["gee_error"] = repr(e)
+    # ---- mitigation recovery on tiny stratum: (acc_c - acc_BOX6) / (acc_NONE - acc_BOX6), mean over models
+    rec = {}
+    for c in ["PAD16", "PAD32", "ARROW", "TEXT_COORD", "DUAL_VIEW", "THIN_BOX", "ALL_BOX_ORACLE"]:
+        v = []
+        for m in models:
+            r = R["per_model"][m]["tiny (2-4 px)"]["rates"]
+            if all(k in r for k in ("NONE", "BOX6", c)) and r["NONE"]["rate"] - r["BOX6"]["rate"] > 0.1: v.append((r[c]["rate"] - r["BOX6"]["rate"]) / (r["NONE"]["rate"] - r["BOX6"]["rate"]))
+        rec[c] = {"median": float(np.median(v)) if v else None, "n_models": len(v), "values": [float(x) for x in v]}
+    R["recovery_tiny"] = rec
+    (AGG / "adsscale.json").write_text(json.dumps(R, indent=1, default=float))
+    tex = [r"\begin{tabular}{l" + "c" * len(CONDS) + "}", r"\toprule", "Model & " + " & ".join(f"\\rotatebox{{60}}{{{LAB[c]}}}" for c in CONDS) + r" \\", r"\midrule"]
+    for m in models:
+        cells = []
+        for c in CONDS:
+            r = R["per_model"][m]["tiny (2-4 px)"]["rates"].get(c); t = R["per_model"][m]["tiny (2-4 px)"]["tests"].get(f"{c} vs NONE")
+            cells.append("--" if r is None else f"{100*r['rate']:.0f}" + (r"$^{*}$" if t and t.get("p_holm", 1) < 0.05 else ""))
+        tex.append(f"{NAME[m]} & " + " & ".join(cells) + r" \\")
+    tex += [r"\bottomrule", r"\end{tabular}"]; (TAB / "table_adsscale_tiny.tex").write_text("\n".join(tex) + "\n")
+    print({m: int(D[m].scene.nunique()) for m in models}); print(json.dumps(R["recovery_tiny"], default=float)[:400])
+
+if __name__ == "__main__": main()

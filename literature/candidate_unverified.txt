@@ -1,0 +1,10 @@
+Argus (arXiv 2505.23766, CVPR 2025): paper verified; no official code/checkpoint repo found (project page yunzeman.github.io/argus not fetched). A ResearchGate snippet pointing to clovaai/donut is a mismatch, ignore.
+Simple o3 (arXiv 2508.12109): paper verified; no GitHub link found on arXiv abs/pdf or HF papers.
+QuISE (arXiv 2608.13119): paper verified (training-free typographic defense); no code link found.
+VISER (arXiv 2506.22146, Visual Structures Helps Visual Reasoning): paper verified; no code link found. Relevant: low-level visual structure overlays help spatial relations (opposite direction to the marker-hurts claim).
+VLM-R3 (arXiv 2505.16192): paper exists per HF papers; no repo link found.
+Ferret-v2 (arXiv 2404.07973): apple/ml-ferret is Ferret v1 code; v2 code/ckpt not verified.
+Is Visual Prompting All You Need? (arXiv 2608.21170): verified abstract; SPaRC grid-planning scaffolds, no SoM comparison seen, no code found. Not a method for this setting.
+When More Is Less (arXiv 2602.21619): verified abstract (more spatial cues can hurt VSR); analysis only, no code checked.
+GUI-Primitives (arXiv 2608.21832), AbstainEQA (2512.04597), RoboAbstention (2605.20544), MM-AQA (2604.14799), AbstentionBench (2506.09038): appeared in search snippets only; abstracts not fetched, code not checked.
+DeepEyesV2 checkpoint, ACTIVE-o3 checkpoint, Visual-ARFT checkpoint, Ground-R1 checkpoint, ClearVQA model id: marked unclear in CSV.

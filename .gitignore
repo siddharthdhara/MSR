@@ -43,3 +43,32 @@ ads/models/vendor_activescope/
 ads/models/vendor_visual_funnel/
 ads/models/vendor_egg/
 .venv_egg/
+
+# ViCrop (saccharomycetes/mllms_know) and Chain-of-Focus (xtong-zhang/Chain-of-Focus) vendored source: upstream repos have NO top-level
+# LICENSE file (checked 2026-10-25; CoF only has verl/LICENSE from the bundled verl, not for the CoF code); not redistributable.
+ads/models/vendor_vicrop/
+ads/models/vendor_cof/
+.venv_vicrop/
+.venv_cof/
+# smoke-test outputs / new baseline venvs
+.venv_hide/
+.venv_zoomrefine/
+results/raw/hide_smoke.jsonl
+results/raw/zoomrefine_smoke.jsonl
+# DyFo (Apache-2.0) + Lang-SAM (Apache-2.0) vendored with LICENSE files and LOCAL_PATCHES.md -> committable; only the env is ignored
+.venv_dyfo/
+.venv_pixelreasoner/
+.venv_visionthink/
+.venv_grit/
+.venv_minio3/
+.venv_thyme/
+# RAP (DreamMr/RAP) has no LICENSE file upstream -> vendored code + env are NOT committable
+ads/models/vendor_rap/
+.venv_rap/
+.venv_viscot/
+.venv_chainofspot/
+# deepeyesv2 / graphofmark baseline venvs (MIT/Apache vendor code is tracked; venvs are not)
+.venv_deepeyesv2/
+.venv_graphofmark/
+results/raw/mechanism/*.npz
+results/raw/**/*smoke*
