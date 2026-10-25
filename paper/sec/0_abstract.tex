@@ -12,9 +12,10 @@ published training-free active-search method (ZoomEye~\cite{zoomeye}), run indep
 benchmark with the identical VLM backbone, reaches $72.1\%$ on high-contrast cases but likewise $0\%$ on
 low-contrast cases, and does not outperform the simplest direct-prompt baseline on the matched subset;
 ActiveScope~\cite{activescope}, compared with direct answering on a matched Qwen3-VL-4B backbone, is
-significantly \emph{worse} on high-contrast cases ($83.7\%\to71.2\%$, $p{=}0.024$), and across seven published methods
-(ZoomEye, ActiveScope, DeepEyes, V*, AdaptVision, Q-Zoom, Visual Funnel) none improves on its matched control
-(three are significantly worse than their matched controls) and all score $0\%$ on low-contrast cases
+significantly \emph{worse} on high-contrast cases ($83.7\%\to71.2\%$, $p{=}0.024$), and across eight published methods
+(ZoomEye, ActiveScope, DeepEyes, V*, AdaptVision, Q-Zoom, Visual Funnel, Entropy-Gradient Grounding) only one improves on its
+matched control (Entropy-Gradient Grounding on LLaVA-1.6-7B, $25.0\%\to69.2\%$ on high-contrast cases, though still below Qwen2.5-VL-3B
+direct at $84.6\%$), three are significantly worse than their matched controls, and all eight score $0\%$ on low-contrast cases
 (Section~\ref{sec:sam3}). Pushing further, we isolate a different and more specific phenomenon: when a
 VLM is shown \emph{correct}, explicitly-marked object detections and asked a simple relational question
 (\emph{e.g.}, ``what color is the leftmost object''), it does not reliably do better than without any

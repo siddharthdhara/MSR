@@ -30,6 +30,6 @@ Uncertainty-triggered crop,constructed baseline,baseline,CONTROLLED,DIRECT,,,esp
 Oracle boxes,classical,diagnostic,UPPER_BOUND,DIAGNOSTIC,,,not a deployable method; label upper bound,P0,,,,,,NOT_STARTED,,,
 ZoomEye,2025,EMNLP,ACTIVE_METHOD,DIRECT,https://aclanthology.org/2025.emnlp-main.335/,https://github.com/om-ai-lab/ZoomEye,"tree search visual zoom, official code",P1,,,,,,NOT_STARTED,,,
 ActiveScope,2026,ICML,ACTIVE_METHOD,DIRECT,https://proceedings.mlr.press/v306/wang26h.html,https://github.com/jasmine-ww/ActiveScope,multi-target distractor perception; code availability check,P1,,,,,,NOT_STARTED,,,
-Entropy-Gradient Grounding,2026,ECCV,ACTIVE_METHOD,DIRECT,https://arxiv.org/abs/2604.08456,https://entropy-gradient-grounding.github.io/,multi-region retrieval and iterative zoom,P1,,,,,,NOT_STARTED,,,
+Entropy-Gradient Grounding,2026,ECCV,ACTIVE_METHOD,DIRECT,https://arxiv.org/abs/2604.08456,https://entropy-gradient-grounding.github.io/,multi-region retrieval and iterative zoom,P1,,,,,,RUN_OK,,,
 Q-Zoom,2026,preprint,ACTIVE_METHOD,DIRECT,https://arxiv.org/abs/2604.06912,https://yuhengsss.github.io/Q-Zoom/,query-aware crop gated acquisition; assess code availability,P2,,,,,,NOT_STARTED,,,
 Visual Funnel,2026,CVPR Findings,ACTIVE_METHOD,DIRECT,https://openaccess.thecvf.com/content/CVPR2026F/papers/Jung_Visual_Funnel_Resolving_Contextual_Blindness_in_Multimodal_Large_Language_Models_CVPRF_2026_paper.pdf,,multi-scale crop portfolio; assess applicability,P2,,,,,,NOT_STARTED,,,

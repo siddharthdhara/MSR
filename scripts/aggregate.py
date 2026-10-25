@@ -532,6 +532,11 @@ def table_all_methods():
         entries.append(("Qwen3-VL-4B direct (control)", "Qwen3-VL-4B", asc.rename(columns={"outcome_direct": "outcome"})))
         entries.append(("ActiveScope", "Qwen3-VL-4B", asc.rename(columns={"outcome_activescope": "outcome"})))
         paired["ActiveScope vs Qwen3-VL-4B direct"] = _paired(asc.outcome_activescope, asc.outcome_direct)
+    eg = ok("egg_baseline.jsonl")
+    if eg is not None:
+        entries.append(("LLaVA-1.6-Mistral-7B direct (control)", "LLaVA-1.6-Mistral-7B", eg.rename(columns={"direct_outcome": "outcome_d"}).assign(outcome=eg.direct_outcome)))
+        entries.append(("Entropy-Gradient Grounding", "LLaVA-1.6-Mistral-7B", eg))
+        paired["Entropy-Gradient Grounding vs LLaVA-1.6 direct (same weights)"] = _paired(eg.outcome, eg.direct_outcome)
     v0, v1 = ok("vstar_baseline.jsonl"), ok("vstar_forced_search_baseline.jsonl")
     if v0 is not None: entries.append(("V*/SEAL (search never triggered)", "LLaVA-1.5-7B-based", v0))
     if v1 is not None:

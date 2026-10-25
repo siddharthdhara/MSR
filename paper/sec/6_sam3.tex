@@ -157,7 +157,7 @@ not test whether this rule explains the $2$\,px errors, so we offer it as contex
 
 \paragraph{All published methods on one table, with matched controls.} Table~\ref{tab:all-methods} collects every
 published method we ran on the same $208$ cases, together with its matched control wherever one exists (same weights
-or same backbone/resolution cap). Besides ZoomEye, ActiveScope and DeepEyes above, this adds four more: V*/SEAL~\cite{vstar}
+or same backbone/resolution cap). Besides ZoomEye, ActiveScope and DeepEyes above, this adds four more (Entropy-Gradient Grounding is described below): V*/SEAL~\cite{vstar}
 (LLaVA-1.5-7B-based VQA model plus a trained search model; official single-image pipeline), AdaptVision-7B~\cite{adaptvision}
 (RL-trained, starts from a $2\times$-downsampled view and may request a crop; we re-implemented the repository's evaluation loop
 with HF generation), Q-Zoom~\cite{qzoom} (released Qwen2.5-VL-3B checkpoint with a gated ROI re-decode; we run it with its ROI pass on
@@ -174,7 +174,7 @@ Source: \texttt{results/aggregated/table\_all\_methods.json}.}
 \label{tab:all-methods}
 \end{table*}
 
-\textbf{Result: no published method improves on its matched control, and three are significantly worse.} Paired McNemar tests
+\textbf{Result: of eight published methods only one (Entropy-Gradient Grounding, below) improves on its matched control; three are significantly worse.} Paired McNemar tests
 (cases where only the method is correct vs.\ only the control is correct): ZoomEye vs.\ the 3B direct baseline $1$ vs.\ $14$
 ($p{=}0.001$); Visual Funnel vs.\ its own original answer $0$ vs.\ $9$ ($p{=}0.004$); ActiveScope vs.\ Qwen3-VL-4B direct $8$ vs.\ $21$
 ($p{=}0.024$); Q-Zoom's ROI pass on vs.\ off (same weights) $7$ vs.\ $3$ ($p{=}0.34$, not significant); DeepEyes-7B vs.\ the 3B baseline
@@ -182,16 +182,21 @@ $10$ vs.\ $7$ ($p{=}0.63$). AdaptVision-7B is below the 3B baseline ($4$ vs.\ $3
 control, so we report it descriptively; it issued no crop request on any of the $208$ cases. V*'s own pipeline never triggered its
 search stage (its VQA model never flagged a missing object), giving $0/208$ correct; forcing a search for the target phrase
 ``\texttt{<predicate> object}'' raised this only to $5/208$ ($5/104$ high-contrast; $5$ vs.\ $0$ discordant, $p{=}0.06$), which is consistent with its LLaVA-1.5
-backbone not resolving the decoy (we did not test this). All methods are at $0/104$ on low-contrast cases. We did not analyze \emph{why} each method fails and
+backbone not resolving the decoy (we did not test this). Entropy-Gradient Grounding~\cite{egg} (training-free: backpropagates next-token entropy to visual-token embeddings to localize evidence,
+then iteratively zooms; official LLaVA-1.6-Mistral-7B inference code with default settings, vendored with two local syntax/import fixes)
+is the one method that helps: against the \emph{same} LLaVA-1.6 weights without refinement it raises the correct rate from $26/208$ to $72/208$
+(all gains on high-contrast cases, $26/104\to72/104$; $47$ vs.\ $1$ discordant cases, McNemar $p{=}3.5\times10^{-13}$). The control is weak, however:
+$72/104$ ($69.2\%$) remains below the Qwen2.5-VL-3B direct baseline ($84.6\%$), and we did not test whether the gain transfers to stronger backbones
+(the public code supports only LLaVA). All methods, including this one, are at $0/104$ on low-contrast cases. We did not analyze \emph{why} each method fails and
 make no mechanism claims for them.
 
 \paragraph{Conclusion for the original hypothesis: negative.} A real, previously-gated, off-the-shelf
 detector, combined with a trivial symbolic recompute (no training, no search, no active vision), already
 resolves this benchmark's \textsc{changed\_unique} cases to a large majority, and a dedicated search for a
 broader adversarial gap found none -- the residual is a narrow, smoothly-bounded, ordinary
-detection-sensitivity limit. Seven published methods (ZoomEye, ActiveScope, DeepEyes, V*, AdaptVision, Q-Zoom,
-Visual Funnel) run independently on the same benchmark do not change this picture: none outperforms its
-matched control, and none solves the low-contrast regime. Per the standard principle that a hypothesis
+detection-sensitivity limit. Eight published methods (ZoomEye, ActiveScope, DeepEyes, V*, AdaptVision, Q-Zoom,
+Visual Funnel, Entropy-Gradient Grounding) run independently on the same benchmark do not change this picture: only one improves on its
+matched control (and stays below the simple Qwen2.5-VL-3B direct baseline), and none solves the low-contrast regime. Per the standard principle that a hypothesis
 should be abandoned once a strong existing baseline already explains the data, we conclude the original
 exact-collision / general-small-decoy-blind-spot hypothesis is \textbf{not supported}: building a new
 acquisition method to chase the residual $2$\,px/low-contrast gap, when SAM3 plus a trivial recompute

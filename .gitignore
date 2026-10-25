@@ -41,3 +41,5 @@ ads/models/vendor_activescope/
 
 # Visual Funnel vendored source: upstream (wo0jun/Visual-Funnel) has NO LICENSE (checked 2026-10-25); not redistributable.
 ads/models/vendor_visual_funnel/
+ads/models/vendor_egg/
+.venv_egg/

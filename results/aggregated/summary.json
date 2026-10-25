@@ -1531,6 +1531,68 @@
         }
       },
       {
+        "method": "LLaVA-1.6-Mistral-7B direct (control)",
+        "backbone": "LLaVA-1.6-Mistral-7B",
+        "overall": {
+          "n": 208,
+          "k": 26,
+          "rate": 0.125,
+          "ci": [
+            0.08674893047397436,
+            0.17685130685237072
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 26,
+          "rate": 0.25,
+          "ci": [
+            0.176696403553832,
+            0.341114273632394
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
+        "method": "Entropy-Gradient Grounding",
+        "backbone": "LLaVA-1.6-Mistral-7B",
+        "overall": {
+          "n": 208,
+          "k": 72,
+          "rate": 0.34615384615384615,
+          "ci": [
+            0.284818786987894,
+            0.41306848986393985
+          ]
+        },
+        "high_contrast": {
+          "n": 104,
+          "k": 72,
+          "rate": 0.6923076923076923,
+          "ci": [
+            0.5980794776445407,
+            0.7728353860583624
+          ]
+        },
+        "low_contrast": {
+          "n": 104,
+          "k": 0,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.03562135437245191
+          ]
+        }
+      },
+      {
         "method": "V*/SEAL (search never triggered)",
         "backbone": "LLaVA-1.5-7B-based",
         "overall": {
@@ -1623,6 +1685,11 @@
         "only_method_correct": 8,
         "only_control_correct": 21,
         "mcnemar_p": 0.0241195447742939
+      },
+      "Entropy-Gradient Grounding vs LLaVA-1.6 direct (same weights)": {
+        "only_method_correct": 47,
+        "only_control_correct": 1,
+        "mcnemar_p": 3.481659405224491e-13
       },
       "V* forced search vs V* default": {
         "only_method_correct": 5,

@@ -476,3 +476,8 @@ All on the same 208 cases, 0 errors each. Unified table: results/aggregated/tabl
   BCEA (no code link found), LensVLM (rendered-text specific), ZoomEarth (geospatial). Main marker-overlap finding still on 2 VLM families
   (a 3rd family, e.g. Qwen3-VL-4B via .venv_as, is the natural next experiment). A01-A24 and activation-level analysis not done.
 - Envs are git-ignored: .venv_as .venv_vstar .venv_qz (recipes in this file and in each runner docstring).
+
+## Update (2026-10-25): Entropy-Gradient Grounding DONE
+- `.venv_egg` (py3.10, torch 2.7.0+cu128, transformers 4.37.2); official code vendored git-ignored at `ads/models/vendor_egg/` (no license; 2 local fixes in LOCAL_PATCHES.md: upstream SyntaxError refine.py:194, unused undefined import). Wrapper `ads/models/egg_runner.py`, script `scripts/egg_baseline.py` -> `results/raw/egg_baseline.jsonl` (208 rows, 0 errors). Checkpoint liuhaotian/llava-v1.6-mistral-7b, official default args.
+- Result: EGG 72/208 vs same-weights direct 26/208 (47 vs 1 discordant, p=3.5e-13); all gain on high-contrast (26->72 of 104); low-contrast 0/104. Still below Qwen2.5-VL-3B direct (84.6% HC). First published method that beats its matched control; paper text updated (abstract, Sec 6, limitations; 13 pages).
+- Remaining not run: BCEA (no code found), LensVLM (rendered-text), ZoomEarth (geospatial). Next: 3rd VLM family for marker-overlap finding, activation-level mechanism, A01-A24.
