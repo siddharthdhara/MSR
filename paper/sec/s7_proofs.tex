@@ -1,0 +1,13 @@
+\section{Proofs}
+\label{sec:s-proofs}
+
+\paragraph{Proposition 1 (interface floor).} Let $y\in\{0,1\}$ with prior $\tfrac12$ and $z=\psi(x)$. 
+Le Cam's two-point bound: the Bayes error of testing $P_0$ vs.\ $P_1$ with equal priors is $\tfrac12(1-\mathrm{TV}(P_0,P_1))$, and any rule that
+sees only $z$ cannot do better. With an exact collision the two conditional laws coincide on that pair, so TV $=0$.
+
+
+\paragraph{Lemma 1 (detect-then-recompute accuracy).} 
+By construction $o_\delta$ is the unique $R_q$-extremal object of $G'$. If $o_\delta\in D$ the extremum over $D\subseteq G'$ is $o_\delta$ and the
+answer is $a^{\star}$. If $o_\delta\notin D$, the extremum over $D\subseteq G$ is a pre-edit object, whose colour is $a_{\mathrm{stale}}$ whenever it is the pre-edit winner, so the answer is \textsc{stale}
+(or \textsc{other} if some other object is returned).
+

@@ -1,96 +1,55 @@
-\paragraph{Formalization and notation.}
-\label{sec:formal}
-
-Table~\ref{tab:notation} fixes the notation used from here on. We keep the formalization deliberately small: it
-defines exactly the quantities that are measured in Sections~\ref{sec:audit}--\ref{sec:ablations}, and states the two
-elementary facts (one classical, one a bookkeeping lemma) that frame the negative and positive results.
+\paragraph{Formalization and notation.} Table~\ref{tab:notation} fixes the notation. We define only what is measured in Sections~\ref{sec:audit}--\ref{sec:ablations} and state two elementary facts (one classical, one bookkeeping) that frame the negative result.
 
 \begin{table}[t]
-\centering\small
-\begin{tabular}{@{}p{1.55cm}p{5.9cm}@{}}
+\centering\footnotesize
+\begin{tabular}{@{}p{1.45cm}p{6cm}@{}}
 \toprule
 Symbol & Meaning \\
 \midrule
-$G,\,G'$ & scene graph before / after the additive edit; $G'=G\cup\{o_\delta\}$ \\
-$o_\delta$ & inserted decoy (yellow disc, half-width $s\in\{2,8\}$\,px, placement margin $\mu\in\{15,60\}$\,px) \\
-$q,\,R_q$ & question and its relational predicate (leftmost / rightmost / topmost / bottommost) \\
-$a^{\star}(x',q)$ & ground-truth answer from the \emph{post-edit} graph $G'$ ($=$ colour of $o_\delta$ on every case) \\
-$a_{\mathrm{stale}}$ & pre-edit answer, the colour of the unique winner of $R_q$ in $G$ \\
-$\pi_\theta$ & frozen VLM with greedy decoding; $\pi_\theta(x,t)$ is its answer to image $x$ and text $t$ \\
-$\psi$ & observation map (processor): $z=\psi(x)$, pixels and grid metadata fed to the model \\
-$\mathcal M_{\beta}(x;S)$ & marker operator: draws marker style $\beta$ on pixel set $S$ of $x$ (magenta, $(255,0,255)$) \\
-$g(S,o)$ & gap: Chebyshev distance between marker mask $S$ and object $o$'s bounding box; $g\le 0$ means the marker overlaps the object \\
-$\mathrm{Corr}$ & indicator that $\pi_\theta(x,t)$ names $a^{\star}$ (and not $a_{\mathrm{stale}}$) \\
+$G,\,G'$ & scene graph before / after the additive edit, $G'=G\cup\{o_\delta\}$ \\
+$o_\delta$ & decoy: yellow disc, half-width $s$, placed $\mu$\,px beyond the extreme object \\
+$q,\,R_q$ & question and its relational predicate \\
+$a^{\star},\,a_{\mathrm{stale}}$ & answer from $G'$ (the decoy's colour) / pre-edit answer from $G$ \\
+$\pi_\theta$ & frozen VLM, greedy decoding; $\pi_\theta(x,t)$ its answer to image $x$, text $t$ \\
+$\psi$ & processor: $z=\psi(x)$, pixels and grid metadata fed to the model \\
+$\mathcal M_{\beta}(x;S)$ & marker operator: draws style $\beta$ on pixel set $S$ (magenta) \\
+$g(S,o)$ & Chebyshev distance from marker pixels $S$ to object $o$'s box; $g\le0$: overlap \\
+$\mathrm{Corr}$ & $\pi_\theta$'s answer names $a^{\star}$ and not $a_{\mathrm{stale}}$ \\
 $\tau_\beta$ & marker effect (Eq.~\ref{eq:tau}) \\
-$m^{\ell}(x,t)$ & decoy-vs-stale log-odds read out at layer $\ell$ (Eq.~\ref{eq:margin}); $m=m^{L}$ \\
-$\rho_\ell,\kappa_\ell$ & normalised restoration / corruption of activation patching at layer $\ell$ (Eq.~\ref{eq:patch}) \\
-$\mathcal N(o_\delta)$ & the $3\times3$ block of image tokens around the decoy's centre token \\
+$m^{\ell}$ & decoy-vs-stale log-odds at layer $\ell$ (Eq.~\ref{eq:margin}); $m=m^{L}$ \\
+$\rho_\ell,\kappa_\ell$ & restoration / corruption by patching at layer $\ell$ (Eq.~\ref{eq:patch}) \\
+$\mathcal N(o_\delta)$ & $3{\times}3$ image tokens around the decoy's centre token \\
 \bottomrule
 \end{tabular}
 \caption{Notation.}
 \label{tab:notation}
 \end{table}
 
-\paragraph{Outcomes and marker effect.} For a case $c$ with edited image $x'_c$ and question text $q_c$, a model
-outcome is \textsc{correct} if the answer contains $a^{\star}$ and not $a_{\mathrm{stale}}$, \textsc{stale} in the
-opposite case, and \textsc{other} otherwise. For a marker style $\beta$ on the decoy's box $S_\delta$ the paper's
-central estimand is the paired \emph{marker effect}
+\paragraph{Marker effect.} For a marker style $\beta$ on the decoy's box $S_\delta$, the central estimand is the paired effect over the set $\mathcal C$ of high-contrast cases (the near-background cases are at floor):
 \begin{equation}
-\tau_\beta \;=\; \frac1{|\mathcal C|}\sum_{c\in\mathcal C}\Big(\mathrm{Corr}\big[\pi_\theta(\mathcal M_\beta(x'_c;S_\delta),\,q_c\!\oplus\!\sigma_\beta)\big]-\mathrm{Corr}\big[\pi_\theta(x'_c,\,q_c)\big]\Big),
+\tau_\beta=\frac1{|\mathcal C|}\sum_{c\in\mathcal C}\Big(\mathrm{Corr}\big[\pi_\theta(\mathcal M_\beta(x'_c;S_\delta),\,q_c\!\oplus\!\sigma_\beta)\big]-\mathrm{Corr}\big[\pi_\theta(x'_c,\,q_c)\big]\Big),
 \label{eq:tau}
 \end{equation}
-where $\sigma_\beta$ is the one-sentence notice (``I have marked $1$ object with a magenta marker'') that
-accompanies a marker, and $\mathcal C$ is the set of 104 high-contrast cases (the 104 low-contrast cases are at
-floor, Section~\ref{sec:audit}). Because $\sigma_\beta$ changes the text, every comparison is also made against a
-\emph{sentence-only} control that keeps $\sigma_\beta$ but draws nothing. $\tau_\beta$ is estimated by the difference
-of two paired proportions; we report Wilson intervals for each arm and the exact two-sided McNemar test on the discordant
-pairs, with Holm correction over each model's family of contrasts. The \emph{dose--response} analysis sets
-$S=\partial\,\mathrm{bbox}(o_\delta)\oplus B_g$ (a $2$\,px outline at gap $g\in\{0,2,4,8,16,32\}$\,px), so that
-$\tau$ becomes a function $\tau(g)$ whose sign change at positive $g$ would indicate a proximity rather than an
-overlap effect.
+where $\sigma_\beta$ is the notice ``I have marked 1 object with a magenta marker''. Since $\sigma_\beta$ changes the text, every comparison is also made against a \emph{sentence-only} control. We report Wilson intervals per arm, exact McNemar tests on discordant pairs (Holm-corrected per model), and
+the dose--response $\tau(g)$ for a $2$\,px box outline at gap $g$.
 
-\paragraph{Margin, logit lens and activation patching.} Let $W_y$ and $W_s$ be the first-token variants
-(\texttt{yellow, Yellow, \_yellow, \_Yellow}, and likewise for the stale colour). With $p_\ell(w)$ the softmax of the
-unembedding applied to the final-norm of the residual stream at layer $\ell$ at the last prompt position,
+\paragraph{Margin and activation patching.} With $W_y,W_s$ the first-token variants of the decoy and stale colour words and $p_\ell$ the softmax of the unembedding applied to the final-normed residual stream at layer $\ell$, last prompt position,
 \begin{equation}
-m^{\ell}(x,t)=\log\!\!\sum_{w\in W_y}p_\ell(w\mid x,t)-\log\!\!\sum_{w\in W_s}p_\ell(w\mid x,t),
+m^{\ell}(x,t)=\log\!\!\sum_{w\in W_y}p_\ell(w\mid x,t)-\log\!\!\sum_{w\in W_s}p_\ell(w\mid x,t),\quad m=m^{L}.
 \label{eq:margin}
 \end{equation}
-and $m=m^{L}$ at the last layer. For clean image $x$ and marked image $\tilde x$ with \emph{identical text}
-(so token positions align), let $h_\ell(\cdot)[\mathcal N]$ be the residual stream after layer $\ell$ at the
-decoy-neighbourhood tokens $\mathcal N=\mathcal N(o_\delta)$ and write $m(\tilde x\,|\,h_\ell\!\leftarrow\!h_\ell(x))$
-for the margin of the marked run when those activations are overwritten by the clean run's. The normalised effects are
+For a clean image $x$ and marked image $\tilde x$ with identical text, write $m(\tilde x\,|\,h_\ell\!\leftarrow\!h_\ell(x))$ for the marked run's margin when the residual stream after layer $\ell$ at the tokens $\mathcal N$ is overwritten by the clean run's. Then
 \begin{equation}
 \rho_\ell=\frac{m(\tilde x\,|\,h_\ell\!\leftarrow\!h_\ell(x))-m(\tilde x)}{m(x)-m(\tilde x)},\qquad
 \kappa_\ell=\frac{m(x)-m(x\,|\,h_\ell\!\leftarrow\!h_\ell(\tilde x))}{m(x)-m(\tilde x)},
 \label{eq:patch}
 \end{equation}
-restoration and corruption respectively, computed only on cases with $m(x)-m(\tilde x)>1$ nat to avoid dividing by
-noise; we report medians with bootstrap intervals over cases.
+computed on cases with $m(x)-m(\tilde x)>1$ nat; we report medians with bootstrap intervals.
 
 \begin{proposition}[Interface floor; classical]\label{prop:floor}
-Let $y\in\{0,1\}$ be a binary decision-relevant label with prior $\tfrac12$, and let a decision rule (possibly randomised)
-depend on the scene only through $z=\psi(x)$. Then its error probability is at least
-$\tfrac12\bigl(1-\mathrm{TV}(P_{z\mid y=0},P_{z\mid y=1})\bigr)$. In particular, if some scene pair with different labels has $\psi(x)=\psi(x')$
-(an \emph{exact} collision), the error on that pair is at least $\tfrac12$.
+Let $y\in\{0,1\}$ have prior $\tfrac12$ and let a (possibly randomised) rule depend on the scene only through $z=\psi(x)$. Its error is at least $\tfrac12(1-\mathrm{TV}(P_{z\mid y=0},P_{z\mid y=1}))$; an exact collision between scenes with different labels forces error $\ge\tfrac12$ on that pair.
 \end{proposition}
-\begin{proof}
-Le Cam's two-point bound: the Bayes error of testing $P_0$ vs.\ $P_1$ with equal priors is $\tfrac12(1-\mathrm{TV}(P_0,P_1))$, and any rule that
-sees only $z$ cannot do better. With an exact collision the two conditional laws coincide on that pair, so TV $=0$.
-\end{proof}
-Proposition~\ref{prop:floor} is textbook; we state it only to make precise what an exact collision would have
-implied and why Section~\ref{sec:audit}'s failure to find one removes the interface-level route to a floor.
-
-\begin{lemma}[Detect-then-recompute accuracy]\label{lem:recompute}
-Consider a \textsc{changed\_unique} case and a pipeline that (i) obtains a set $D$ of detections from a detector, each with correct position and colour
-when the object is detected, and (ii) answers with the colour of the $R_q$-extremal element of $D$. Then the pipeline answers correctly iff $o_\delta\in D$ (assuming the objects of $G$ that are more extreme than $o_\delta$ do not exist, which holds by construction),
-so its accuracy over cases equals the detector's recall on $o_\delta$.
+\begin{lemma}[Detect-then-recompute]\label{lem:recompute}
+For a \textsc{changed\_unique} case, a pipeline that takes detections $D$ (correct position and colour whenever an object is detected) and answers with the $R_q$-extremal element of $D$ is correct iff $o_\delta\in D$; its accuracy equals the detector's recall on $o_\delta$.
 \end{lemma}
-\begin{proof}
-By construction $o_\delta$ is the unique $R_q$-extremal object of $G'$. If $o_\delta\in D$ the extremum over $D\subseteq G'$ is $o_\delta$ and the
-answer is $a^{\star}$. If $o_\delta\notin D$, the extremum over $D\subseteq G$ is a pre-edit object, whose colour is $a_{\mathrm{stale}}$ whenever it is the pre-edit winner, so the answer is \textsc{stale}
-(or \textsc{other} if some other object is returned).
-\end{proof}
-Lemma~\ref{lem:recompute} is bookkeeping, not a new theorem; it is what licenses reading the SAM3-recompute accuracy in
-Section~\ref{sec:audit} as the decoy recall of the detector, and the ``residual'' of that pipeline as a detection-sensitivity floor
-rather than an interface-level phenomenon.
+Both are elementary (proofs in the supplement). Proposition~\ref{prop:floor} says what an exact collision would have implied; Lemma~\ref{lem:recompute} licenses reading SAM3-plus-recompute accuracy as decoy recall (Section~\ref{sec:audit}).

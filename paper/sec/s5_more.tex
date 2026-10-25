@@ -50,3 +50,10 @@
 \caption{\textbf{Real-image transfer:} accuracy change (percentage points) versus no marker; first numeric column is the unmarked accuracy (\%). $^{*}$ Holm-significant (exact McNemar over the dataset's questions). Models that did not finish are omitted.}
 \label{tab:real}
 \end{table*}
+\paragraph{Larger gaps (supplement to Sec.~\ref{sec:fixes}).} Table~\ref{tab:gapext} reports tiny-decoy scenes (200 per model; decoy diameter $\le4$\,px) with boxes at larger gaps, an arrow $40$\,px away, and four corner ticks at $64$\,px.
+\begin{table}[t]
+\centering\scriptsize
+\input{../results/tables/table_gapext.tex}
+\caption{Correct rate (\%) on 4-px ADS-Scale scenes with larger gaps; models that completed all 200 scenes.}
+\label{tab:gapext}
+\end{table}

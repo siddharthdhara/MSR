@@ -21,8 +21,12 @@ Chain-of-Focus~\cite{cof} & Run & Qwen2.5-VL-7B (RL) \\
 Pixel Reasoner~\cite{pixelreasoner} & Run & Qwen2.5-VL-7B (RL) \\
 VisionThink~\cite{visionthink} & Run & Qwen2.5-VL-7B (RL) \\
 Thyme~\cite{thyme} & Run & Qwen2.5-VL-7B (RL) \\
-Mini-o3~\cite{minio3} & Run (partial, $n{=}115$) & Qwen2.5-VL-7B (RL) \\
+Mini-o3~\cite{minio3} & Run (partial, $n{=}129$) & Qwen2.5-VL-7B (RL) \\
 Visual CoT~\cite{viscot} & Run & LLaVA-1.5 (VisCoT) \\
+DeepEyesV2~\cite{deepeyesv2} & Run & Qwen2.5-VL-7B (RL) \\
+Chain-of-Spot~\cite{chainofspot} & Run & LLaVA-1.5-13B \\
+RAP~\cite{rap} & Run & LLaVA-1.5-7B + VisRAG retriever \\
+Graph-of-Mark~\cite{gom} & Run & LLaVA-1.5-7B + YOLOv8x/SAM-HQ \\
 Set-of-Mark prompting~\cite{som} & Re-implemented & our marker conditions (boxes from SAM3) are SoM-style; the original pipeline needs GPT-4V + SEEM/SAM \\
 DC$^2$ / HR-Bench~\cite{dcc} & Not run & LLaVA-1.5 training-free framework, no licence; not attempted for time \\
 Visual-ARFT & Not run & checkpoint availability unclear; agentic tool eval not set up \\
@@ -32,6 +36,8 @@ Scaffold prompting & N/A & requires GPT-4V API \\
 Rex-Thinker & N/A & referring-object detector with custom licence; outputs boxes, not answers \\
 Dyslexify, SamplingTAR, DPS, SceneTAP & N/A & CLIP concept localization, typographic or scene-text attacks; not single-image VQA methods \\
 ClearVQA / Ask-LLaVA & N/A & clarification-question task; checkpoint id not verified \\
+ACTIVE-o3~\cite{activeo3} & N/A & repo only demos box prediction plus grounding; no crop-then-answer VQA pipeline; weights only on ModelScope; no LICENSE file \\
+Ground-R1~\cite{groundr1} & Blocked & no LICENSE file and no documented released checkpoint \\
 BCEA & Blocked & no public code found \\
 LensVLM & N/A & specific to rendered-text expansion \\
 ZoomEarth & N/A & geospatial \\

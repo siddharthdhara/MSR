@@ -2,17 +2,14 @@
 \label{sec:related}
 
 \paragraph{Visual prompting and set-of-marks.} Set-of-Mark~\cite{som} showed that numbered marks over segmented regions improve GPT-4V's grounding, and SoM-style overlays are now standard in agents and benchmarks. Graph-of-Mark~\cite{gom}
-adds scene-graph edges to the overlay to improve spatial reasoning. These works study when marks help; we study when they hurt, and show the effect has a clear geometric cause. Typographic and visual-prompt-injection work
-shows that text drawn on images can override a model's answer; our markers carry no text that conflicts with the question, so the mechanism is occlusion of the referent's visual features, not instruction following.
-We did not find prior work that varies the marker's distance to the referent against the referent's size in token units; we have not read the full text of every set-of-marks follow-up.
+adds scene-graph edges to the overlay to improve spatial reasoning. These works study when marks help; we study when they hurt, and show the effect has a clear geometric cause. We did not find prior work that varies the marker's distance to the referent against the referent's size in token units (we have not read the full text of every set-of-marks follow-up).
 
 \paragraph{High-resolution perception, visual search and thinking with images.} V*~\cite{vstar}, ZoomEye~\cite{zoomeye}, ActiveScope~\cite{activescope}, DyFo~\cite{dyfo}, Zoom-Refine~\cite{zoomrefine}, HiDe~\cite{hide},
 ViCrop~\cite{vicrop}, RAP~\cite{rap}, DC$^2$~\cite{dcc}, Visual CoT~\cite{viscot}, Chain-of-Spot~\cite{chainofspot}, and entropy-gradient grounding~\cite{egg} locate and crop evidence without or with light training;
 DeepEyes~\cite{deepeyes,deepeyesv2}, Mini-o3~\cite{minio3}, Pixel Reasoner~\cite{pixelreasoner}, Chain-of-Focus~\cite{cof}, Thyme~\cite{thyme}, GRIT~\cite{grit}, Ground-R1~\cite{groundr1}, ACTIVE-o3~\cite{activeo3}, VisionThink~\cite{visionthink}, AdaptVision~\cite{adaptvision} and Q-Zoom~\cite{qzoom}
 train a model to call crop, zoom or code tools. Section~\ref{sec:audit} runs the subset with released single-image inference code on our benchmark. Their evidence concerns recall of small content; we show a distinct failure when the \emph{answer-bearing} object is visible but annotated.
 
-\paragraph{Referring ambiguity and synthetic scene benchmarks.} GREx~\cite{grex} admits zero, one or many targets; our transition ontology (Section~\ref{sec:problem}) follows it. CLEVR-Ref+~\cite{clevrref} motivates our programmatic ground truth; our scenes are simpler, which we state as a limitation.
-V*Bench~\cite{vstar}, TreeBench~\cite{treebench} (annotated evidence boxes) and COCO~\cite{coco} provide the real-image tests.
+\paragraph{Benchmarks.} GREx~\cite{grex} (zero, one or many targets) and CLEVR-Ref+~\cite{clevrref} (programmatic ground truth) inspired our setup; our scenes are simpler. V*Bench~\cite{vstar}, TreeBench~\cite{treebench} and COCO~\cite{coco} provide the real-image tests.
 
 \paragraph{Image-processing-level manipulation.} Image-scaling attacks~\cite{imagescaling} hide a payload revealed by a resizing filter. Our original hypothesis, exact byte-identical processor outputs for different human-visible scenes, is a stricter condition; we found none (Section~\ref{sec:audit}, supplement).
 

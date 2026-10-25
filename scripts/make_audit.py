@@ -19,7 +19,7 @@ SPEC = [
  ("ZoomEye", "zoomeye", "2025", "Qwen2.5-VL-3B", "none", "zoomeye_baseline", "outcome", ("zoo", "qwen25vl_3b", "Qwen2.5-VL-3B direct")),
  ("ActiveScope", "activescope", "2026", "Qwen3-VL-4B", "none", "activescope_baseline", "outcome_activescope", ("col", "outcome_direct", "Qwen3-VL-4B direct")),
  ("DeepEyes-7B", "deepeyes", "2026", "Qwen2.5-VL-7B (RL)", "Apache-2.0", "deepeyes_baseline", "outcome", ("zoo", "qwen25vl_7b", "Qwen2.5-VL-7B direct")),
- ("AdaptVision-7B", "adaptvision", "2026", "Qwen2.5-VL-7B (RL)", "see supp.", "adaptvision_baseline", "outcome", ("zoo", "qwen25vl_7b", "Qwen2.5-VL-7B direct")),
+ ("AdaptVision-7B", "adaptvision", "2026", "Qwen2.5-VL-7B (RL)", "see repo", "adaptvision_baseline", "outcome", ("zoo", "qwen25vl_7b", "Qwen2.5-VL-7B direct")),
  ("Q-Zoom", "qzoom", "2026", "Qwen2.5-VL-3B", "Apache-2.0", "qzoom_baseline", "outcome_qzoom", ("col", "outcome_vanilla", "same weights, ROI off")),
  ("Visual Funnel", "visualfunnel", "2026", "Qwen2.5-VL-3B", "none", "visual_funnel_baseline", "outcome_vf", ("col", "outcome_original", "its original answer")),
  ("Entropy-Gradient Grounding", "egg", "2026", "LLaVA-1.6-7B", "none", "egg_baseline", "outcome", ("col", "direct_outcome", "same weights, no refinement")),
@@ -36,10 +36,8 @@ SPEC = [
  ("Visual CoT", "viscot", "2024", "LLaVA-1.5 (VisCoT)", "Apache-2.0", "viscot_baseline", "outcome", ("col", "direct_outcome", "same weights, no box step")),
  ("DeepEyesV2", "deepeyesv2", "2025", "Qwen2.5-VL-7B (RL)", "Apache-2.0", "deepeyesv2_baseline", "outcome", ("col", "direct_outcome", "same weights, no tools")),
  ("Chain-of-Spot", "chainofspot", "2024", "LLaVA-1.5-13B", "Apache-2.0", "chainofspot_baseline", "outcome", ("col", "direct_outcome", "same weights")),
- ("RAP", "rap", "2025", "see supp.", "none", "rap_baseline", "outcome", ("col", "direct_outcome", "same weights")),
- ("ACTIVE-o3", "activeo3", "2025", "Qwen2.5-VL", "none", "activeo3_baseline", "outcome", ("col", "direct_outcome", "same weights")),
- ("Ground-R1", "groundr1", "2025", "Qwen2.5-VL-7B", "none", "groundr1_baseline", "outcome", ("col", "direct_outcome", "same weights")),
- ("Graph-of-Mark", "gom", "2026", "see supp.", "MIT", "graphofmark_baseline", "outcome", ("col", "direct_outcome", "same weights, no marks")),
+ ("RAP", "rap", "2025", "LLaVA-1.5-7B + VisRAG retriever", "none", "rap_baseline", "outcome", ("col", "direct_outcome", "same weights")),
+ ("Graph-of-Mark", "gom", "2026", "LLaVA-1.5-7B + YOLOv8x/SAM-HQ", "MIT", "graphofmark_baseline", "outcome", ("col", "direct_outcome", "same weights, no marks")),
 ]
 
 def load(name):

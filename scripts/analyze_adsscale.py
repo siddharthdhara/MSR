@@ -31,7 +31,7 @@ def cluster_boot(P, B=1000):
     idx = rng.integers(0, len(P), (B, len(P))); return np.percentile(P.values[idx].mean(1), [2.5, 97.5], axis=0)
 
 def main():
-    D = load(); models = [m for m in NAME if m in D]; R = {"models": models, "per_model": {}}; full = [m for m in models if D[m].scene.nunique() >= 600]
+    D = load(); models = [m for m in NAME if m in D and D[m].scene.nunique() >= 600]; R = {"models": models, "per_model": {}}; full = list(models)
     for m in models:
         d = D[m]; P = d.pivot(index="scene", columns="condition", values="c"); size = d.drop_duplicates("scene").set_index("scene").decoy_size_px; R["per_model"][m] = {}
         for sname, ss in STRATA.items():
@@ -93,6 +93,36 @@ def main():
         mean = np.mean([100 * R["per_model"][m]["tiny (2-4 px)"]["rates"][c]["rate"] for m in models]); tex.append(f"{LAB[c]} & {v['median']*100:.0f}\\% ($n{{=}}{v['n_models']}$) & {nb}/{len(models)} & {mean:.0f} \\\\" if v["median"] is not None else f"{LAB[c]} & -- & {nb}/{len(models)} & {mean:.0f} \\\\")
     mn = np.mean([100 * R["per_model"][m]["tiny (2-4 px)"]["rates"]["NONE"]["rate"] for m in models]); mb = np.mean([100 * R["per_model"][m]["tiny (2-4 px)"]["rates"]["BOX6"]["rate"] for m in models])
     tex += [r"\midrule", f"No marker / Box 6 px & -- & -- & {mn:.0f} / {mb:.0f} \\\\", r"\bottomrule", r"\end{tabular}"]; (TAB / "table_fixes.tex").write_text("\n".join(tex) + "\n")
+    # failure modes on tiny decoys: correct / stale / marker-colour answer / other
+    import re as _re
+    MARKW = _re.compile(r"magenta|pink|purple|violet|fuchsia"); FM = {}
+    for m in models:
+        d = D[m]; tiny_sc = d[(d.decoy_size_px <= 2)].scene.unique(); FM[m] = {}
+        for cnd in ("NONE", "BOX6", "THIN_BOX", "ARROW"):
+            g = d[(d.condition == cnd) & d.scene.isin(tiny_sc)]; mk = g.answer.str.lower().str.contains(MARKW) & (g.outcome != "CORRECT")
+            FM[m][cnd] = {"correct": float((g.outcome == "CORRECT").mean()), "stale": float(((g.outcome == "STALE") & ~mk).mean()), "marker": float(mk.mean()), "other": float(((g.outcome == "OTHER") & ~mk).mean()), "n": int(len(g))}
+    R["failure_modes"] = FM
+    fig, ax = plt.subplots(figsize=(7.0, 2.7)); w = 0.38; xs = np.arange(len(models)); cols_fm = {"correct": BLUE, "stale": ORANGE, "marker": VIOLET, "other": GREY}
+    for k, (cnd, off) in enumerate((("NONE", -w / 2 - 0.02), ("BOX6", w / 2 + 0.02))):
+        bottom = np.zeros(len(models))
+        for cat in ("correct", "stale", "marker", "other"):
+            v = np.array([100 * FM[m][cnd][cat] for m in models]); ax.bar(xs + off, v, w, bottom=bottom, color=cols_fm[cat], edgecolor="white", lw=0.4, label=({"correct": "Correct", "stale": "Stale answer", "marker": "Names marker colour", "other": "Other"}[cat] if k == 0 else None)); bottom += v
+    ax.set_xticks(xs); ax.set_xticklabels([NAME[m] for m in models], rotation=25, ha="right", fontsize=6.5); ax.set_ylabel("Answers on 4-px decoys (%)"); ax.set_ylim(0, 100)
+    ax.text(0, -38, "left bar: no marker, right bar: 6 px box", fontsize=6, transform=ax.get_xaxis_transform(), ha="left"); ax.legend(frameon=False, fontsize=6, ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.15))
+    fig.tight_layout(); fig.savefig(FIG / "fig_failure_modes.pdf", bbox_inches="tight"); plt.close(fig)
+    # gap extension (tiny scenes only)
+    EXT = {}; ec = ["NONE", "BOX6", "PAD32", "PAD48", "PAD64", "PAD96", "ARROW40", "CORNERS64"]
+    for f in sorted(glob.glob(str(ROOT / "results/raw/adsscale_ext/*.jsonl"))):
+        m = os.path.basename(f)[:-6]
+        if m not in NAME or not os.path.getsize(f): continue
+        d = pd.read_json(f, lines=True).drop_duplicates("row_id"); d["c"] = (d.outcome == "CORRECT").astype(int); P_ = d.pivot(index="scene", columns="condition", values="c").dropna()
+        if len(P_) < 190: continue
+        EXT[m] = {c: float(P_[c].mean()) for c in ec if c in P_}; EXT[m]["n_scenes"] = int(len(P_))
+    R["gap_extension"] = EXT
+    if EXT:
+        tex = [r"\begin{tabular}{l" + "c" * len(ec) + "}", r"\toprule", "Model & " + " & ".join(f"\\rotatebox{{60}}{{{x}}}" for x in ["None", "Box 6", "Box 32", "Box 48", "Box 64", "Box 96", "Arrow 40", "Corners 64"]) + r" \\", r"\midrule"]
+        for m in EXT: tex.append(f"{NAME[m]} & " + " & ".join(f"{100*EXT[m][c]:.0f}" if c in EXT[m] else "--" for c in ec) + r" \\")
+        tex += [r"\bottomrule", r"\end{tabular}"]; (TAB / "table_gapext.tex").write_text("\n".join(tex) + "\n")
     (AGG / "adsscale.json").write_text(json.dumps(R, indent=1, default=float))
     tex = [r"\begin{tabular}{l" + "c" * len(CONDS) + "}", r"\toprule", "Model & " + " & ".join(f"\\rotatebox{{60}}{{{LAB[c]}}}" for c in CONDS) + r" \\", r"\midrule"]
     for m in models:

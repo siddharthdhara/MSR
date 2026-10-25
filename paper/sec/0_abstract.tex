@@ -1,14 +1,11 @@
 \begin{abstract}
-Set-of-marks prompting and box or arrow overlays are widely used to point a vision--language model (VLM) at the object a question is about.
-We show that this can erase the very object it points at. Across \num{abs.nmodels} open VLM checkpoints from five families, a marker drawn within a few
-pixels of a \num{abs.tinydiam}-pixel referent drives the rate of correct answers from a median of \num{core.none.tiny.med}\% to \num{core.box.tiny.med}\%, while
-a 16-pixel referent is largely unaffected. On \num{adsscale.nscenes} randomly generated scenes the damage is a smooth function of how many vision-token cells the referent spans and how far the nearest
-marker pixel is (size in vision-token cells alone predicts held-out marker failures with AUC \num{geom.cvauc.size}, versus \num{geom.cvauc.base} for model identity alone).
-Activation patching on three architectures localizes the effect to the $3\times3$ block of visual tokens around the referent: restoring only those
-\num{mech.ntok}\% of the image tokens recovers the lost answer margin, and the marker changes the referent token's visual feature by \num{mech.shift.box.lo}--\num{mech.shift.box.hi} of its norm.
-The same effect appears on real photographs: on V*Bench a box on the target's edge costs \num{real.vstar.boxon.lo}--\num{real.vstar.boxon.hi} points, and a controlled resizing study on COCO and
-V*Bench reproduces the size dependence (\num{fpx.coco.small} points at 8--16-pixel targets, nothing above 64\,px). Describing the referent in text (box coordinates) is the only fix that
-helps across tasks but not across models, so we give a placement rule rather than a universal remedy.
-We also audit \num{audit.nmethods} published 2024--2026 visual-search and zoom methods on one benchmark: only \num{audit.nsigpos} significantly improves on its matched control, and none solves low-contrast decoys.
+Set-of-marks prompting, boxes and arrows are widely used to point a vision--language model (VLM) at the object a question is about. We show that on small objects this can erase the very object it points at.
+Across \num{abs.nmodels} open VLMs from five families, a box drawn $6$\,px from a \num{abs.tinydiam}-pixel referent lowers the median correct-answer rate from \num{core.none.tiny.med}\% to \num{core.box.tiny.med}\%
+(Holm-significant for \num{core.nsig.tiny} of \num{abs.nmodels} models), while a $16$-pixel referent is largely unaffected for the larger models; a sentence-only control rules out the accompanying text.
+On \num{adsscale.nscenes} random scenes, the referent's size in vision-token cells predicts which marked answers break (held-out AUC \num{geom.cvauc.size}; \num{geom.cvauc} with the marker's distance), and
+activation patching on three architectures localizes the failure to the $3{\times}3$ block of visual tokens around the referent.
+On real photographs a box on a V*Bench target's edge costs \num{real.vstar.boxon.lo}--\num{real.vstar.boxon.hi} points, and holding the marker's pixel size fixed while shrinking the image reproduces the size dependence on COCO and V*Bench.
+Remedies are model-specific: giving the target's coordinates in text recovers accuracy for the four Qwen models but not for the others, and arrows, larger gaps and dual views recover less.
+A same-benchmark audit of \num{audit.nmethods} published 2024--2026 visual-search methods finds \num{audit.nsigpos} significantly better than their own controls, \num{audit.nsigneg} significantly worse, and none that solves near-background decoys.
 Code, data builders and every raw result are released.
 \end{abstract}

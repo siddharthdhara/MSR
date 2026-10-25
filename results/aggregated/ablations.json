@@ -1722,6 +1722,12 @@
    }
   },
   "A06_A15": {
+   "clean": {
+    "outcomes": {
+     "CORRECT": 104
+    },
+    "n": 104
+   },
    "n1": {
     "outcomes": {
      "CORRECT": 88,
@@ -2647,6 +2653,18 @@
     "hi": 0.9327502237018642,
     "n": 104
    },
+   "count_clean|near_background_low_contrast": {
+    "rate": 1.0,
+    "lo": 0.964378645627548,
+    "hi": 1.0,
+    "n": 104
+   },
+   "count_clean|yellow_high_contrast": {
+    "rate": 1.0,
+    "lo": 0.964378645627548,
+    "hi": 1.0,
+    "n": 104
+   },
    "exist_yellow|near_background_low_contrast": {
     "rate": 0.0,
     "lo": 0.0,
@@ -2654,6 +2672,18 @@
     "n": 104
    },
    "exist_yellow|yellow_high_contrast": {
+    "rate": 1.0,
+    "lo": 0.964378645627548,
+    "hi": 1.0,
+    "n": 104
+   },
+   "exist_yellow_clean|near_background_low_contrast": {
+    "rate": 1.0,
+    "lo": 0.964378645627548,
+    "hi": 1.0,
+    "n": 104
+   },
+   "exist_yellow_clean|yellow_high_contrast": {
     "rate": 1.0,
     "lo": 0.964378645627548,
     "hi": 1.0,

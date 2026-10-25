@@ -17,6 +17,8 @@ EXTRA = [
  ("Rex-Thinker", "", "N/A", "referring-object detector with custom licence; outputs boxes, not answers"),
  ("Dyslexify, SamplingTAR, DPS, SceneTAP", "", "N/A", "CLIP concept localization, typographic or scene-text attacks; not single-image VQA methods"),
  ("ClearVQA / Ask-LLaVA", "", "N/A", "clarification-question task; checkpoint id not verified"),
+ ("ACTIVE-o3", "activeo3", "N/A", "repo only demos box prediction plus grounding; no crop-then-answer VQA pipeline; weights only on ModelScope; no LICENSE file"),
+ ("Ground-R1", "groundr1", "Blocked", "no LICENSE file and no documented released checkpoint"),
  ("BCEA", "", "Blocked", "no public code found"),
  ("LensVLM", "", "N/A", "specific to rendered-text expansion"),
  ("ZoomEarth", "", "N/A", "geospatial"),
