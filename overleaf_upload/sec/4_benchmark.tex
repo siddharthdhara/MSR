@@ -1,0 +1,19 @@
+\section{Benchmarks, models and protocol}
+\label{sec:benchmark}
+
+\paragraph{ADS-Core (208 matched cases).} Eight hand-set layouts of three flat-colour shapes on a $512{\times}512$ canvas, four predicates, $26$ valid (layout, predicate) pairs, a yellow circular decoy of half-width $2$ or $8$\,px (diameter $4$ or $16$\,px)
+placed $15$ or $60$\,px beyond the current extreme object, in a high-contrast colour $(220,190,30)$ or a near-background colour $(225,225,220)$: $26\times2\times2\times2=208$ cases, $104$ per contrast. Near-background decoys are at floor for every model and method ($0/104$),
+so all marker analyses use the $104$ high-contrast cases ($52$ per size). Every edit is verified to leave other pixels unchanged.
+
+\paragraph{ADS-Scale (\num{adsscale.nscenes} random scenes).} Scenes are generated from a seed: $3$--$5$ base objects with random shape, colour, size ($25$--$55$\,px half-width) and non-overlapping positions; one decoy with half-width in $\{1,2,3,4,6,8\}$\,px (100 scenes per size)
+placed $15$--$80$\,px beyond the extreme at a random cross-axis position; plain or textured background (50/50); three question paraphrases. Independent scenes are the unit of replication: all tests are paired by scene and clustered inference (GEE) is by scene.
+
+\paragraph{Real images.} \emph{V*Bench}~\cite{vstar}: 191 multiple-choice questions on high-resolution photographs with annotated target boxes (attribute and relative-position). \emph{TreeBench}~\cite{treebench}: 405 questions with annotated evidence boxes (median target area 5\%, 69\% with two or more boxes).
+\emph{COCO-SmallColor}: 600 four-way colour questions built from COCO val2017~\cite{coco} objects with box area $\le2\%$, unique category per image and a rule-based colour label (HSV rules in the released builder, no human check; 43\% of labels are ``black''; see Limitations for a hand audit).
+Images are resized to a fixed long side (1792 for V*/Tree, 1024 for COCO) and markers are drawn on the annotated target box(es); a separate fixed-pixel study keeps the marker's pixel geometry constant while resizing the image to long sides $1792$--$256$.
+
+\paragraph{Markers and conditions.} Markers are magenta $(255,0,255)$ (a colour absent from every scene) and refer to the \emph{answer-bearing} object, i.e.\ a perfect detector. Conditions: \textsc{none}; \textsc{sentence-only} (marker sentence, nothing drawn); \textsc{box} outlines ($2$\,px line)
+at gap $g\in\{0,2,4,6,8,16,32\}$\,px from the object; \textsc{arrow} (non-overlapping pointer $10$\,px away); boxes on all objects; the SAM3~\cite{sam3} set-of-marks pipeline (numbered boxes); \textsc{text-coordinates} (box coordinates in words, nothing drawn); \textsc{dual-view}
+(clean image plus marked image); oracle \textsc{crop} (real images).
+
+\paragraph{Models.} Nine open checkpoints, bf16, own chat templates, greedy decoding (settings in the supplement): Qwen2.5-VL-3B/7B~\cite{qwen25vl}, Qwen3-VL-4B/8B~\cite{qwen3vl}, InternVL3-2B/8B~\cite{internvl3}, LLaVA-OneVision-0.5B/7B~\cite{llavaov}, SmolVLM2-2.2B~\cite{smolvlm}.

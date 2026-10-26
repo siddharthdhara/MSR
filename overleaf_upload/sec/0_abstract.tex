@@ -1,0 +1,14 @@
+\begin{abstract}
+Set-of-marks prompting, boxes and arrows are widely used to point a vision--language model (VLM) at the object a question is about. We show that on small objects a non-occluding marker can disrupt the answer about the very referent it points at.
+Across \num{abs.nmodels} open VLMs from five families, a box drawn $6$\,px from a \num{abs.tinydiam}-pixel referent lowers the median correct-answer rate from \num{core.none.tiny.med}\% to \num{core.box.tiny.med}\%
+(Holm-significant for \num{core.nsig.tiny} of \num{abs.nmodels} models), while a $16$-pixel referent is largely unaffected for the larger models; a sentence-only control rules out the accompanying text.
+On \num{adsscale.nscenes} random scenes, the referent's size in vision-token cells predicts which marked answers break (held-out AUC \num{geom.cvauc.size}; \num{geom.cvauc} with the marker's distance), and
+activation patching on three architectures localizes answer sensitivity to the $3{\times}3$ block of visual tokens around the referent. A colour probe remains highly decodable after marking, so these results do not establish literal loss of object features; they support localized interference or evidence-binding failure.
+On real photographs a box on a V*Bench target's edge costs \num{real.vstar.boxon.lo}--\num{real.vstar.boxon.hi} points, and holding the marker's pixel size fixed while shrinking the image reproduces the size dependence on COCO and V*Bench.
+Remedies are model-specific: giving the target's coordinates in text significantly helps \num{fix.text.nsigpos} of \num{fix.nmodels} models (the Qwen models and LLaVA-OV-7B) but hurts the InternVL3 models, and arrows, larger gaps and dual views recover less.
+A leakage-controlled, model-specific router calibrated on even-numbered scenes and evaluated on held-out odd-numbered scenes selects among no marker and non-occluding interventions by target size; it improves macro accuracy by 1.41 points without a model-level regression.
+An independent cross-fitted paired-uplift safety variant improves accuracy by 1.31 points (paired bootstrap 95\% CI: 0.96--1.69) while intervening on only 28.44\% of scenes.
+Frozen transfer to 5,980 questions from three real-image datasets gives a weighted gain of 0.32 points, while intervening on only 22.22\% of held-out scenes on average.
+A same-benchmark audit of \num{audit.nmethods} published 2024--2026 visual-search methods finds most are statistically indistinguishable from their own matched control; \num{audit.nsigpos} of \num{audit.nwithctl} with a control are significantly better, \num{audit.nsigneg} significantly worse, and none solves near-background decoys.
+Code, data builders and every raw result are released.
+\end{abstract}

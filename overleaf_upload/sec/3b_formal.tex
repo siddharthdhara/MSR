@@ -1,0 +1,64 @@
+\paragraph{Formalization and notation.} The notation table is in the supplement. We define only what is measured in Sections~\ref{sec:audit}--\ref{sec:ablations} and state two elementary facts (one classical, one bookkeeping) that frame the negative result.
+
+
+
+\paragraph{Marker effect.} For a marker style $\beta$ on the decoy's box $S_\delta$, the central estimand is the paired effect over the set $\mathcal C$ of high-contrast cases (the near-background cases are at floor):
+\begin{equation}
+\begin{aligned}
+\tau_\beta={1\over|\mathcal C|}\sum_{c\in\mathcal C}\Big(&
+\mathrm{Corr}\big[\pi_\theta(\mathcal M_\beta(x'_c;S_\delta),
+q_c\!\oplus\!\sigma_\beta)\big]\\[-2pt]
+&-\mathrm{Corr}\big[\pi_\theta(x'_c,q_c)\big]\Big),
+\end{aligned}
+\label{eq:tau}
+\end{equation}
+where $\sigma_\beta$ is the notice ``I have marked 1 object with a magenta marker''. Since $\sigma_\beta$ changes the text, every comparison is also made against a \emph{sentence-only} control. We report Wilson intervals per arm, exact McNemar tests on discordant pairs (Holm-corrected per model), and
+the dose--response $\tau(g)$ for a $2$\,px box outline at gap $g$.
+
+\paragraph{Margin and activation patching.} With $W_y,W_s$ the first-token variants of the decoy and stale colour words and $p_\ell$ the softmax of the unembedding applied to the final-normed residual stream at layer $\ell$, last prompt position,
+\begin{equation}
+\begin{aligned}
+m^{\ell}(x,t)&=\log\!\sum_{w\in W_y}p_\ell(w\mid x,t)
+-\log\!\sum_{w\in W_s}p_\ell(w\mid x,t),\\
+m&=m^{L}.
+\end{aligned}
+\label{eq:margin}
+\end{equation}
+For a clean image $x$ and marked image $\tilde x$ with identical text, write $m(\tilde x\,|\,h_\ell\!\leftarrow\!h_\ell(x))$ for the marked run's margin when the residual stream after layer $\ell$ at the tokens $\mathcal N$ is overwritten by the clean run's. Then
+\begin{equation}
+\begin{aligned}
+\rho_\ell&={m(\tilde x\,|\,h_\ell\!\leftarrow\!h_\ell(x))-m(\tilde x)
+\over m(x)-m(\tilde x)},\\
+\kappa_\ell&={m(x)-m(x\,|\,h_\ell\!\leftarrow\!h_\ell(\tilde x))
+\over m(x)-m(\tilde x)},
+\end{aligned}
+\label{eq:patch}
+\end{equation}
+computed on cases with $m(x)-m(\tilde x)>1$ nat; we report medians with bootstrap intervals.
+
+\begin{proposition}[Interface floor; classical]\label{prop:floor}
+Let $y\in\{0,1\}$ have prior $\tfrac12$ and let a (possibly randomised) rule depend on the scene only through $z=\psi(x)$. Its error is at least $\tfrac12(1-\mathrm{TV}(P_{z\mid y=0},P_{z\mid y=1}))$; an exact collision between scenes with different labels forces error $\ge\tfrac12$ on that pair.
+\end{proposition}
+\begin{lemma}[Detect-then-recompute]\label{lem:recompute}
+For a \textsc{changed\_unique} case, a pipeline that takes detections $D$ (correct position and colour whenever an object is detected) and answers with the $R_q$-extremal element of $D$ is correct iff $o_\delta\in D$; its accuracy equals the detector's recall on $o_\delta$.
+\end{lemma}
+Both are elementary (proofs in the supplement). Proposition~\ref{prop:floor} says what an exact collision would have implied; Lemma~\ref{lem:recompute} licenses reading SAM3-plus-recompute accuracy as decoy recall (Section~\ref{sec:audit}).
+
+\begin{proposition}[Selective routing utility]\label{prop:routing}
+Let $A_{\rm int}$ be a finite set of intervention actions, let \textsc{none} be the zero-cost baseline, let $\hat\tau_{m,s}(a)$ be a calibration estimate of paired correctness uplift for model $m$ and size bin $s$, and let $C(a)\ge0$ be an intervention cost. Define
+\[
+\mathcal F_{m,s}=\{a\in A_{\rm int}:\hat\tau_{m,s}(a)\ge\delta\}.
+\]
+The constrained router is
+\[
+a^*_{m,s}=
+\begin{cases}
+\displaystyle\arg\max_{a\in\mathcal F_{m,s}}
+\{\hat\tau_{m,s}(a)-\lambda C(a)\},&\mathcal F_{m,s}\ne\varnothing,\\
+\textsc{none},&\mathcal F_{m,s}=\varnothing.
+\end{cases}
+\]
+Thus utility maximization is performed only over actions that satisfy the minimum-uplift constraint; \textsc{none} is the explicit abstention action when no intervention is feasible.
+\end{proposition}
+
+This proposition is intentionally a statement about the empirical decision problem, not a population guarantee; its value is to make the deployment rule and abstention criterion explicit.

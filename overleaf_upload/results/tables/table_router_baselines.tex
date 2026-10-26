@@ -1,0 +1,16 @@
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Policy & Accuracy (\%) & $\Delta$ vs.\ none (pp) \\
+\midrule
+\textsc{none} & 96.52 & 0.00 \\
+Always \textsc{box6} & 94.37 & -2.15 \\
+Always \textsc{arrow} & 96.26 & -0.26 \\
+Always \textsc{text\_coord} & 95.59 & -0.93 \\
+Always \textsc{pad16} & 93.67 & -2.85 \\
+Always \textsc{dual\_view} & 92.93 & -3.59 \\
+Geometry-only threshold & 95.67 & -0.85 \\
+Calibrated router & \textbf{97.93} & \textbf{+1.41} \\
+Paired-uplift router & \textbf{97.93} & \textbf{+1.41} \\
+Per-scene oracle & 99.19 & +2.67 \\
+\bottomrule
+\end{tabular}

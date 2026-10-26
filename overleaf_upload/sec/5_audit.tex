@@ -1,0 +1,22 @@
+\section{Audit: collisions, detectors and published search methods}
+\label{sec:audit}
+
+\paragraph{No exact collisions.} We captured Qwen2.5-VL's processor output (\texttt{pixel\_values}, grid metadata) for a base scene and for the same scene with a decoy of $1$--$128$\,px at default and at the processor's coarsest forced resolution.
+None of $14$ configurations yields byte-identical tensors (a 1-pixel decoy changes the tensor by $\ell_2=9.0$; a naive $16{\times}16$ resize does collide, so the check can fire; supplement).
+Proposition~\ref{prop:floor} says what a collision would have implied. Nor is there an encoder-level near-collision: in all 208 cases the decoy's vision-tower token differs from its clean counterpart by at least \num{a02.min.rel}\% of the token's norm (median \num{a02.med.hc}$\times$ for high-contrast and \num{a02.med.lc}$\times$ for near-background decoys), and this distance does not predict whether the model answers correctly (AUROC \num{a02.auroc}). The failures are therefore not an interface-level collision.
+
+\paragraph{A detector plus recompute solves most of the original benchmark.} On the 80-case original benchmark with Qwen2.5-VL-3B, a direct prompt is correct on $42.5\%$ of cases, VLM enumeration then recompute on $12.5\%$, Florence-2~\cite{florence2} plus recompute on $0/80$,
+and SAM3~\cite{sam3} plus recompute on $76.2\%$ ($61/80$). By Lemma~\ref{lem:recompute} the recompute pipeline's accuracy equals the detector's recall on the decoy, and the residual
+is a smoothly bounded detection-sensitivity limit at $\le$2\,px and near-background contrast, not an adversarial blind spot (supplement). We therefore abandon the exact-collision hypothesis.
+
+\paragraph{Published visual-search and zoom methods.} We ran \num{audit.nmethods} published 2024--2026 methods on the 208 ADS-Core cases, each at official default settings, with a matched control from the same checkpoint where one exists
+(Fig.~\ref{fig:audit}; per-method details, licenses, deviations and a qualitative grid in the supplement). Of the \num{audit.nwithctl} methods that have a control, \num{audit.nsigpos} are significantly better (McNemar, $p<0.05$),
+\num{audit.nsigneg} are significantly worse, and the rest are indistinguishable after correction. All score $0/104$ on near-background decoys. DyFo, for example, falls from \num{audit.dyfo.ctl} to \num{audit.dyfo.m} correct of 104 relative to its own control. Graph-of-Mark~\cite{gom}, a published set-of-marks-style overlay, is retained as a qualitative comparison; its corrected comparison is not significant (\num{audit.gom.m} vs.\ \num{audit.gom.ctl} of 104, on a weak LLaVA-1.5 backbone; its boxes overlap the decoy in 43 of 208 cases). We did not analyse why individual methods fail.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/fig_audit_dumbbell.pdf}
+\caption{\textbf{Published methods vs.\ matched controls} on ADS-Core (104 high-contrast cases; low-contrast is $0$ for all). Each row: control (open circle) $\to$ method (filled); orange = significantly worse, blue = significantly better, grey = not significant (exact McNemar with Holm correction over 22 matched-control comparisons, $n{=}208$ pairs).
+Backbones differ across rows. }
+\label{fig:audit}
+\end{figure}

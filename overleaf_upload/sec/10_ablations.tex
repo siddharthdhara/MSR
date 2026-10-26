@@ -1,0 +1,6 @@
+\section{Ablation matrix}
+\label{sec:ablations}
+
+We ran the applicable part of the planned 24-item ablation matrix on Qwen2.5-VL-3B and Qwen3-VL-4B (supplement: status of every item, with the evidence file; A12, A14, A20 presuppose a proposed method and are not applicable).
+Key results (Qwen2.5-VL-3B): halving the input resolution (bicubic) lowers accuracy from \num{abl.q25.native}\% to \num{abl.q25.half}\% and JPEG-90 compression costs \num{abl.q25.jpeg} points (A03); grid position does not matter (A04). Extra tiles do not rescue 4-px decoys (global image \num{abl.q25.global}\%, uniform $4{\times}4$ tiles \num{abl.q25.g4}\%, oracle tile \num{abl.q25.oracle}\%; A08/A21), so missing resolution alone is not the problem.
+Markers produce confident errors: average risk is \num{abl.q25.risk.none}\% unmarked and \num{abl.q25.risk.box}\% with a box, and the selective-risk area goes from \num{abl.q25.aurc.none} to \num{abl.q25.aurc.box}, so abstaining on low confidence does not undo the damage (A13/A24). Chain-of-thought lowers unmarked accuracy to \num{abl.q25.cot.none}\% and leaves the box effect (\num{abl.q25.cot.box}\%; A17).

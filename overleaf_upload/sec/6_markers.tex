@@ -1,0 +1,34 @@
+\section{Markers erase small referents}
+\label{sec:markers}
+
+\paragraph{ADS-Core: nine models, 104 matched cases.} Table~\ref{tab:core-tiny} reports the correct-answer rate for the 4-pixel decoys ($n{=}52$ cases per cell). With no marker the models' median is \num{core.none.tiny.med}\% (range \num{core.none.tiny.min}--\num{core.none.tiny.max}\%).
+A $2$\,px box outline at a $6$\,px gap takes the median to \num{core.box.tiny.med}\% (maximum \num{core.box.tiny.max}\%), and a box on the object's edge to \num{core.thin.tiny.med}\% (maximum \num{core.thin.tiny.max}\%).
+The drop is Holm-significant for \num{core.nsig.tiny} of \num{abs.nmodels} models ($p<0.05$, exact McNemar, \num{core.nsig.tiny.cmp} contrasts per model). An arrow that never touches the object is less harmful for some models (median \num{core.arrow.tiny.med}\% vs.\ \num{core.none.tiny.med}\% unmarked) but is still significantly below the unmarked rate for \num{core.nsig.arrow.tiny} of \num{abs.nmodels} models.
+For the 16-pixel decoys (supplement) a gap box leaves accuracy essentially unchanged for the seven larger models (median \num{core.none.large.med7}\% $\to$ \num{core.box.large.med7}\%); a box \emph{on} the edge hurts them (median \num{core.thin.large.med7}\%), and the two smallest models drop under any box.
+
+\begin{table}[!tbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\input{../results/tables/table_marker_size_small_compact.tex}%
+}
+\caption{\textbf{ADS-Core, 4-pixel decoys:} correct rate (\%) of nine VLMs by marker condition ($n{=}52$ cases each; $^{*}$ Holm-significant vs.\ no marker, exact McNemar). All markers refer to the answer-bearing object.
+\emph{Sent.} keeps the marker sentence and draws nothing; \emph{Box 6/32} are $2$\,px outlines at that gap in px; SAM3-mark results are in the supplement; \emph{Text hint} states the object's approximate pixel position. Source: \texttt{results/aggregated/marker\_study\_by\_size.json}.}
+\label{tab:core-tiny}
+\end{table}
+
+\paragraph{Two failure modes.} Fig.~\ref{fig:fm} classifies the answers on the 4-pixel ADS-Scale scenes. The 6\,px box turns correct answers into two different errors. Some models revert to the \emph{stale} answer, as if the decoy were not there
+(LLaVA-OV-0.5B \num{fm.stale.llava05}\%, Qwen2.5-VL-3B \num{fm.stale.q25}\%). Others answer with the \emph{marker's colour}: the Qwen3-VL models name magenta, pink or purple in \num{fm.marker.q3.lo}--\num{fm.marker.q3.hi}\% of box-marked answers, so the marker, not the decoy, becomes the object the question picks out
+(for \num{fm.nmajority.marker} of \num{fm.n} models this is the commonest error). We therefore distinguish stale-evidence and marker-capture failures; both lose the correct answer without implying that the underlying object representation is literally erased.
+
+\paragraph{Controls.} The marker sentence alone moves accuracy by a median of \num{core.sent.tiny.delta} points (individual models \num{core.sent.tiny.dmin} to \num{core.sent.tiny.dmax}), far less than the drawing itself. A text hint with the object's coordinates helps several models (largest: LLaVA-OV-7B \num{core.text.llavaov7}\% vs.\ \num{core.none.llavaov7}\%) but not InternVL3-8B (\num{core.text.ivl8}\% vs.\ \num{core.none.ivl8}\%), a model-dependence we revisit in Section~\ref{sec:fixes}.
+
+\paragraph{ADS-Scale: \num{adsscale.nscenes} random scenes.} Fig.~\ref{fig:adsscale} pools the \num{adsscale.nmodels} models. Accuracy without a marker rises with decoy diameter, from \num{as.none.d2}\% at 2\,px to \num{as.none.d16}\% at 16\,px; the 6\,px box stays below it at every size: \num{as.box6.d2}\% at 2\,px, \num{as.box6.d8}\% at 8\,px (unmarked \num{as.none.d8}\%) and \num{as.box6.d16}\% at 16\,px. Tiny referents are the regime where markers fail: in a GEE logistic model clustered by scene, the box $\times$ log-diameter interaction is
+$\beta=\num{gee.box.int}$ ($p=\num{gee.box.int.p}$).
+
+\begin{figure*}[!tbp]
+\centering
+\includegraphics[width=0.60\linewidth]{figures/fig_failure_modes.pdf}\hfill
+\includegraphics[width=0.37\linewidth]{figures/fig_adsscale_size_curves.pdf}
+\caption{\textbf{ADS-Scale.} \emph{Left:} what answers become on 4-pixel decoys, no marker (left bar of each pair) vs.\ 6\,px box (right bar); stale = pre-edit colour, marker colour = the answer names magenta, pink, purple or violet. \emph{Right:} correct rate vs.\ decoy diameter, mean over \num{adsscale.nmodels} VLMs; bands are 95\% scene-cluster bootstrap intervals ($n{=}100$ scenes per size).}
+\label{fig:fm}\label{fig:adsscale}
+\end{figure*}

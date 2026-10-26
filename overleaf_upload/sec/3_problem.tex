@@ -1,0 +1,13 @@
+\section{Problem setup}
+\label{sec:problem}
+
+\paragraph{Scenes, edits, outcomes.} A scene $x$ is rendered from an executable scene graph $G$ (shape, colour, position, size per object). A question $q$ has a relational predicate $R_q$ (leftmost, rightmost, topmost, bottommost);
+its answer is the colour of the unique object satisfying $R_q$. An \emph{additive edit} appends one object, the decoy $o_\delta$, to $G$. We track the predicate's winner across the edit
+(\textsc{preserved\_unique}, \textsc{changed\_unique}, \textsc{ambiguous}, \textsc{no\_target}). Unless stated otherwise every case is \textsc{changed\_unique}: the decoy becomes the new unique winner, so the correct answer is the decoy's colour
+and the \emph{stale} answer is the pre-edit winner's colour, verified programmatically on $G'$ before any model is queried. A model's answer is scored \textsc{correct}, \textsc{stale}, or \textsc{other}.
+All decoding is greedy.
+
+\paragraph{Two evidence classes.} An \emph{exact collision} means byte-identical processor outputs (including grid metadata) for scenes with different answers; a \emph{behavioural failure} is a wrong answer by the deployed model, with or without any collision.
+We report them separately.
+
+\input{sec/3b_formal}

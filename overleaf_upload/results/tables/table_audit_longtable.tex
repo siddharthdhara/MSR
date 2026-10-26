@@ -1,0 +1,32 @@
+\begingroup\scriptsize\begin{longtable}{@{}p{.19\linewidth} p{.04\linewidth} p{.13\linewidth} p{.07\linewidth} r p{.16\linewidth} r r r@{}}
+\caption{\textbf{All published-method runs} on ADS-Core (104 high-contrast cases; every method scores $0/104$ on near-background cases). $n$ in parentheses marks a partial run. Licence refers to the vendored repository; ``none'' means no LICENSE file, so the integration code is not redistributed. Only/ctl.: cases correct only for the method / only for the control (all 208 cases); $p_{\rm raw}$ is exact two-sided McNemar and $p_{\rm Holm}$ is corrected over the 22 matched-control comparisons. The forced-search V*/SEAL configuration is retained as a separate non-headline configuration.}\\
+\toprule
+Method & Year & Backbone & Licence & High-contrast & Control & Only m./ctl. & $p_{\rm raw}$ & $p_{\rm Holm}$ \\
+\midrule
+\endhead
+V*/SEAL (search never triggered)~\cite{vstar} & 2024 & LLaVA-1.5-7B-based & MIT & 0/104 &  -- & -- & -- & -- \\
+V*/SEAL (search forced)~\cite{vstar} & 2024 & LLaVA-1.5-7B-based & MIT & 5/104 & 0 (V* default) & 5/0 & 0.0625 & -- \\
+ZoomEye~\cite{zoomeye} & 2025 & Qwen2.5-VL-3B & none & 75/104 & 88 (Qwen2.5-VL-3B direct) & 1/14 & 0.000977 & 0.0176 \\
+ActiveScope~\cite{activescope} & 2026 & Qwen3-VL-4B & none & 74/104 & 87 (Qwen3-VL-4B direct) & 8/21 & 0.0241 & 0.314 \\
+DeepEyes-7B~\cite{deepeyes} & 2026 & Qwen2.5-VL-7B (RL) & Apache-2.0 & 91/104 & 70 (Qwen2.5-VL-7B direct) & 21/0 & 9.54e-07 & 1.91e-05 \\
+AdaptVision-7B~\cite{adaptvision} & 2026 & Qwen2.5-VL-7B (RL) & see repo & 60/104 & 70 (Qwen2.5-VL-7B direct) & 8/18 & 0.0755 & 0.906 \\
+Q-Zoom~\cite{qzoom} & 2026 & Qwen2.5-VL-3B & Apache-2.0 & 90/104 & 86 (same weights, ROI off) & 7/3 & 0.344 & 1 \\
+Visual Funnel~\cite{visualfunnel} & 2026 & Qwen2.5-VL-3B & none & 74/104 & 83 (its original answer) & 0/9 & 0.00391 & 0.0625 \\
+Entropy-Gradient Grounding~\cite{egg} & 2026 & LLaVA-1.6-7B & none & 72/104 & 26 (same weights, no refinement) & 47/1 & 3.48e-13 & 7.31e-12 \\
+HiDe~\cite{hide} & 2025 & Qwen2.5-VL-7B & MIT & 89/104 & 70 (same weights, no HiDe) & 20/1 & 2.1e-05 & 0.000399 \\
+Zoom-Refine~\cite{zoomrefine} & 2025 & InternVL3-8B & Apache-2.0 & 51/104 & 57 (stage-1 answer) & 6/12 & 0.238 & 1 \\
+ViCrop~\cite{vicrop} & 2025 & Qwen2.5-VL-3B & none & 82/104 & 83 (same weights, no crop) & 1/2 & 1 & 1 \\
+GRIT~\cite{grit} & 2025 & GRIT-Qwen2.5-VL-3B & MIT & 88/104 & 89 (same weights, no grounding) & 4/5 & 1 & 1 \\
+DyFo~\cite{dyfo} & 2025 & Qwen2-VL-7B & Apache-2.0 & 14/104 & 69 (Qwen2-VL-7B direct) & 1/56 & 8.05e-16 & 1.77e-14 \\
+Chain-of-Focus~\cite{cof} & 2025 & Qwen2.5-VL-7B (RL) & none & 69/104 & 70 (Qwen2.5-VL-7B direct) & 11/12 & 1 & 1 \\
+Pixel Reasoner~\cite{pixelreasoner} & 2025 & Qwen2.5-VL-7B (RL) & MIT & 80/104 & 86 (same weights, no tools) & 6/12 & 0.238 & 1 \\
+VisionThink~\cite{visionthink} & 2025 & Qwen2.5-VL-7B (RL) & Apache-2.0 & 67/104 & 62 (downsampled only) & 6/1 & 0.125 & 1 \\
+Thyme~\cite{thyme} & 2025 & Qwen2.5-VL-7B (RL) & Apache-2.0 & 83/104 & 89 (same weights, plain chat) & 4/10 & 0.18 & 1 \\
+Mini-o3~\cite{minio3} & 2025 & Qwen2.5-VL-7B (RL) & Apache-2.0 & 69/104 & 84 (same weights, no tools) & 7/22 & 0.00813 & 0.114 \\
+Visual CoT~\cite{viscot} & 2024 & LLaVA-1.5 (VisCoT) & Apache-2.0 & 33/104 & 38 (same weights, no box step) & 5/10 & 0.302 & 1 \\
+DeepEyesV2~\cite{deepeyesv2} & 2025 & Qwen2.5-VL-7B (RL) & Apache-2.0 & 95/104 & 97 (same weights, no tools) & 5/7 & 0.774 & 1 \\
+Chain-of-Spot~\cite{chainofspot} & 2024 & LLaVA-1.5-13B & Apache-2.0 & 63/104 & 48 (same weights) & 18/3 & 0.00149 & 0.0253 \\
+RAP~\cite{rap} & 2025 & LLaVA-1.5-7B + VisRAG retriever & none & 6/104 & 12 (same weights) & 3/9 & 0.146 & 1 \\
+Graph-of-Mark~\cite{gom} & 2026 & LLaVA-1.5-7B + YOLOv8x/SAM-HQ & MIT & 2/104 & 11 (same weights, no marks) & 0/9 & 0.00391 & 0.0625 \\
+\bottomrule
+\end{longtable}\endgroup

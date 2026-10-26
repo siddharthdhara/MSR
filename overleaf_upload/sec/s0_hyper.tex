@@ -1,0 +1,58 @@
+\section{Settings and notation}
+\label{sec:s-hyper}
+
+Table~\ref{tab:hyper} lists the settings held fixed across every experiment in the main paper; Table~\ref{tab:notation} repeats the main paper's notation for reference; Table~\ref{tab:mech} gives the per-architecture, per-condition margins behind Figure~5 of the main paper.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{3cm}p{12cm}@{}}
+\toprule
+Item & Setting \\
+\midrule
+Decoding & greedy, bf16, 32 new tokens (8 for multiple-choice); no sampling, each model's default chat template \\
+Scenes & $512{\times}512$; background $(235,235,230)$; colours R$(200,30,30)$ G$(30,160,60)$ B$(30,60,200)$ Y$(220,190,30)$ \\
+Decoy & half-width $\{2,8\}$ (ADS-Core), $\{1,2,3,4,6,8\}$ (ADS-Scale) px; margin $\{15,60\}$ / $15$--$80$ px \\
+Marker & colour $(255,0,255)$; line $2$\,px; box gap $g\in\{0,2,4,6,8,16,32\}$; arrow $12$\,px, offset $10$\,px; label font: PIL default \\
+SAM3 & prompt ``colored shape'', threshold $0.3$ \\
+Statistics & Wilson 95\% CI; exact McNemar (paired); Holm over each model's contrasts; GEE (exchangeable) clustered by scene \\
+Token cell & $28$\,px (Qwen2.5-VL, $504$-px resize), $32$\,px (Qwen3-VL, InternVL3) \\
+\bottomrule
+\end{tabular}
+\caption{Fixed settings. Per-baseline settings are the official defaults (Table~\ref{tab:audit-all} and \texttt{LOCAL\_PATCHES.md}).}
+\label{tab:hyper}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\input{../results/tables/table_mechanism_margins.tex}
+\caption{Mean decoy-vs-stale log-odds (nats) at the last layer, 52 cases per row.}
+\label{tab:mech}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{3cm}p{12cm}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$G,\,G'$ & scene graph before / after the additive edit, $G'=G\cup\{o_\delta\}$ \\
+$o_\delta$ & decoy: yellow disc, half-width $s$, placed $\mu$\,px beyond the extreme object \\
+$q,\,R_q$ & question and its relational predicate \\
+$a^{\star},\,a_{\mathrm{stale}}$ & answer from $G'$ (the decoy's colour) / pre-edit answer from $G$ \\
+$\pi_\theta$ & frozen VLM, greedy decoding; $\pi_\theta(x,t)$ its answer to image $x$, text $t$ \\
+$\psi$ & processor: $z=\psi(x)$, pixels and grid metadata fed to the model \\
+$\mathcal M_{\beta}(x;S)$ & marker operator: draws style $\beta$ on pixel set $S$ (magenta) \\
+$g(S,o)$ & Chebyshev distance from marker pixels $S$ to object $o$'s box; $g\le0$: overlap \\
+$\mathrm{Corr}$ & $\pi_\theta$'s answer names $a^{\star}$ and not $a_{\mathrm{stale}}$ \\
+$\tau_\beta$ & marker effect (Eq.\ (1) of the main paper) \\
+$m^{\ell}$ & decoy-vs-stale log-odds at layer $\ell$ (Eq.\ (2) of the main paper); $m=m^{L}$ \\
+$\rho_\ell,\kappa_\ell$ & restoration / corruption by patching at layer $\ell$ (Eq.\ (3) of the main paper) \\
+$\mathcal N(o_\delta)$ & $3{\times}3$ image tokens around the decoy's centre token \\
+$C(a),\,\lambda$ & intervention cost and cost weight in the router objective \\
+$\delta$ & minimum paired uplift required before an intervention is selected \\
+$\hat\tau_{m,s}(a)$ & calibration estimate of action $a$'s paired uplift for model $m$ and size bin $s$ \\
+\bottomrule
+\end{tabular}
+\caption{Notation.}
+\label{tab:notation}
+\end{table}

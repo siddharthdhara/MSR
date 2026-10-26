@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering\scriptsize
+\caption{Matched routing comparison on the standard tiny-object and large-target ADS-Scale populations. Both use scene-paired candidate actions and grouped evaluation; the populations and denominators are separate. Confidence-constrained routing is unavailable for the standard raw rows because they contain no confidence field.}
+\label{tab:tiny-large-router}
+\begin{tabular}{lrr}
+\toprule
+Policy & Tiny 1--8 px & Large 16--80 px\\
+\midrule
+None & 63.85 & 96.52\\
+Always box & 34.80 & 94.37\\
+Always arrow & 51.94 & 96.26\\
+Always text coordinates & 70.20 & 95.59\\
+Always dual view & 49.39 & 92.93\\
+Geometry-only & 63.85 & 95.67\\
+Calibrated & 73.59 & 97.93\\
+Paired uplift & 73.59 & 97.93\\
+Per-scene oracle & 79.72 & 99.19\\
+\bottomrule
+\end{tabular}
+\end{table}

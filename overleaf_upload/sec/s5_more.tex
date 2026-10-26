@@ -1,0 +1,156 @@
+\section{Additional results}
+\label{sec:s-more}
+
+\paragraph{ADS-Core, 16-pixel decoys.} Table~\ref{tab:core-large} is the counterpart of the main paper's ADS-Core table for 4-pixel decoys.
+
+\begin{table*}[!t]
+\centering\small
+\input{../results/tables/table_marker_size_large.tex}
+\caption{ADS-Core, 16-px decoys, correct rate (\%), $n{=}52$ per cell; $^{*}$ Holm-significant vs.\ no marker.}
+\label{tab:core-large}
+\end{table*}
+
+\paragraph{ADS-Scale details.} Figure~\ref{fig:as-heat} gives the per-model rates for tiny and medium decoys, Table~\ref{tab:gee} the GEE coefficients (reference: no marker; $\ell d$ is $\log_2$ of the decoy diameter minus $2$).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.48\linewidth]{figures/fig_adsscale_heat_tiny.pdf}\hfill
+\includegraphics[width=0.48\linewidth]{figures/fig_adsscale_heat_medium.pdf}
+\caption{ADS-Scale correct rate (\%) by model and condition; left: decoy diameter 2--4\,px, right: 12--16\,px; $^{*}$ Holm-significant vs.\ no marker (scenes paired).}
+\label{fig:as-heat}
+\end{figure*}
+
+\begin{table}[t]
+\centering\scriptsize
+\input{../results/tables/table_adsscale_gee.tex}
+\caption{GEE logistic regression (binomial, exchangeable, clustered by scene, model fixed effects) on ADS-Scale rows of the models with all 600 scenes.}
+\label{tab:gee}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_qualitative_gap.pdf}
+\caption{A 4-px decoy with a box at gaps 0--32\,px (same scene as the first row of the main paper's Figure 1); letters give each model's outcome as in the teaser.}
+\label{fig:gap}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_mechanism_attention.pdf}
+\caption{Mean attention mass from the last prompt token to the decoy's $3{\times}3$ token block by layer (4-px decoys); markers do not reduce it.}
+\label{fig:attn}
+\end{figure}
+
+Figure~\ref{fig:gap} shows one scene's answers across box gaps directly, and Figure~\ref{fig:attn} checks whether markers reduce attention to the decoy's tokens (they do not).
+
+\paragraph{Decoy count and transitions (A06/A15), question types (A22).}
+\begin{table}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\input{../results/tables/table_a06_a22.tex}
+}
+\caption{Decoy-count transitions (A06/A15) and question-type accuracy (A22) for Qwen2.5-VL-3B and Qwen3-VL-4B.}
+\label{tab:a06-a22}
+\end{table}
+
+Table~\ref{tab:real} gives the full real-image transfer results (unmarked accuracies and Holm tests) behind the main paper's Figure~6.
+
+\begin{table*}[!t]
+\centering
+\resizebox{\linewidth}{!}{%
+\input{../results/tables/table_realworld.tex}%
+}
+\caption{\textbf{Real-image transfer:} accuracy change (percentage points) versus no marker; first numeric column is the unmarked accuracy (\%). $^{*}$ Holm-significant (exact McNemar over the dataset's questions). Models that did not finish are omitted.}
+\label{tab:real}
+\end{table*}
+\paragraph{Larger gaps (supplement to the main paper's "What helps" section).} Table~\ref{tab:gapext} reports tiny-decoy scenes (200 per model; decoy diameter $\le4$\,px) with boxes at larger gaps, an arrow $40$\,px away, and four corner ticks at $64$\,px.
+\begin{table}[t]
+\centering\scriptsize
+\input{../results/tables/table_gapext.tex}
+\caption{Correct rate (\%) on 4-px ADS-Scale scenes with larger gaps; models that completed all 200 scenes.}
+\label{tab:gapext}
+\end{table}
+
+Figure~\ref{fig:mech-full} gives the full per-architecture activation panels behind the main paper's compact Figure~5. Table~\ref{tab:core-tiny-full} is the full ADS-Core marker-condition table (all conditions, including the SAM3 set-of-marks column) behind the main paper's Table~2, and Figure~\ref{alg:rule} is the placement-guideline algorithm referenced from the main paper's "What helps" section; Table~\ref{tab:fix} gives the recovery numbers behind that same section.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig_mechanism_multi.pdf}
+\caption{Activation analysis, 4-px decoys, three architectures (rows). (a) Logit lens: decoy-vs-stale log-odds at the last prompt token by layer. (b) Restoring the clean activations at the decoy's $3{\times}3$ token block in the marked run. (c) The reverse patch. Medians with 95\% bootstrap intervals over cases where the marker lowers the margin by $>1$ nat.}
+\label{fig:mech-full}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering\small
+\input{../results/tables/table_marker_size_small.tex}
+\caption{ADS-Core, 4-px decoys, all conditions (including SAM3 set-of-marks, whose boxes mark the decoy only when SAM3 detects it: \num{core.sam3.recall.tiny}\% of these cases); $^{*}$ Holm-significant vs.\ no marker.}
+\label{tab:core-tiny-full}
+\end{table*}
+
+\begin{figure}[t]
+\centering\small
+\fbox{\begin{minipage}{0.95\linewidth}
+\textbf{Algorithm 1: Marker placement for small referents.}\\[2pt]
+\textit{Input:} image $x$, target box $b$, VLM $\pi$, token cell $c$ of $\pi$'s processor.\\[1pt]
+1.\ $s\leftarrow\min(\text{width},\text{height})(b)/c$ (size in cells).\\
+2.\ If $s\ge 2$: drawing is safe in our data (effects vanish for targets above $\approx64$\,px); keep strokes off the object's own pixels.\\
+3.\ If $s<2$: do not draw boxes or arrows near $b$ (gaps up to 96\,px did not restore accuracy). Give the target as text coordinates if $\pi$ uses them (check on a few marked/unmarked pairs; helps the Qwen models and LLaVA-OV-7B here), or crop and re-query.\\
+4.\ Always also query without the marker; treat disagreement as a warning, not as evidence.
+\end{minipage}}
+\caption{Placement guideline. Thresholds are approximate and come from the fixed-pixel study (the main paper's "Real images" section).}
+\label{alg:rule}
+\end{figure}
+
+\begin{figure}[t]
+\centering\small
+\fbox{\begin{minipage}{0.95\linewidth}
+\textbf{Algorithm 2: Leakage-controlled calibrated router.}\\[2pt]
+\textit{Input:} model $\pi$, target-size bin $s$, calibration scenes $D_{\rm cal}$.\\[1pt]
+1.\ Evaluate each candidate action on $D_{\rm cal}$, recording paired correctness and intervention cost.\\
+2.\ Form $\mathcal F_s=\{a:\hat\tau_s(a)\ge\delta\}$, excluding \textsc{none}; select the highest-scoring action in $\mathcal F_s$ after cost adjustment.\\
+3.\ Freeze this lookup table before evaluating the odd-indexed test scenes.\\
+4.\ If $\mathcal F_s$ is empty, abstain to \textsc{none}; otherwise apply the selected action. For high marker-risk geometry, replace a box with text coordinates.\\
+5.\ Report paired accuracy, intervention count, and the exact paired test against \textsc{none}.
+\end{minipage}}
+\caption{Model-specific routing procedure used for the held-out ADS-Scale result in the main paper. Calibration and evaluation scenes are disjoint.}
+\label{alg:router}
+\end{figure}
+
+\paragraph{Routing ablation.} The primary lookup uses the cost-adjusted empirical accuracy above. On the same fixed split, an uncertainty-aware lower-confidence-bound variant gives $+1.37$\,pp at $z{=}0.5$, $+1.19$\,pp at $z{=}1.0$, and $+1.04$\,pp at $z{=}1.5$, while the conservative $z{=}1.96$ version gives $0.00$\,pp. These variants are evaluated without changing the split or action costs; the point-estimate router remains the reported primary method.
+
+\paragraph{Paired-uplift safety layer.} The cross-fitted risk-constrained implementation is in \texttt{ads/risk\_constrained\_policy.py}, with results in \texttt{results/aggregated/risk\_constrained\_policy.json}. It fits on four folds and evaluates on the fifth, with fold assignment independent of the scene-size cycle. Across 5,400 held-out scenes and nine models it reaches 97.96\% versus 96.65\% for \textsc{none} (+1.31\,pp; paired bootstrap 95\% CI $[+0.96,+1.69]$), intervening on 28.44\% of scenes on average. Unlike the primary lookup, it selects an action from paired action-minus-\textsc{none} outcomes and abstains when the estimated uplift does not clear the safety margin.
+
+\paragraph{Tiny-object routing.} To test the router on the paper's actual 1--8\,px population, we reran the same candidate-action analysis on the standard ADS-Scale raw rows. Every model has all seven candidate actions for all 600 scenes. Five grouped folds keep every condition for a scene together; calibration never uses the held-out fold. The macro comparison is in Table~\ref{tab:tiny-large-router}: \textsc{none} reaches 63.85\%, text coordinates 70.20\%, calibrated routing 73.59\%, paired-uplift routing 73.59\%, and the per-scene oracle 79.72\%. The gain is therefore not confined to the large-target population, although it is model- and size-dependent. The raw rows do not contain confidence estimates, so a confidence-constrained policy is not reported for this population.
+
+\input{../results/tables/table_tiny_large_router.tex}
+
+\paragraph{Tiny-router uncertainty and policy identity.} The scene-clustered 95\% bootstrap interval for the calibrated router versus \textsc{none} is $[+8.83,+10.67]$\,pp; versus always text coordinates it is $[+2.69,+4.09]$\,pp. The corresponding model-only and size-only held-out policies reach 72.11\% and 73.11\%, compared with 73.59\% for model-and-size routing. In the prespecified three-comparison family, model-and-size versus size-only is $+0.48$\,pp (CI $[+0.07,+0.89]$\,pp; Holm-adjusted exact McNemar $p=0.0221$), versus model-only is $+1.48$\,pp (CI $[+0.94,+2.02]$\,pp), and model-only versus size-only is $-1.00$\,pp (CI $[-1.41,-0.59]$\,pp). These intervals resample the 600 shared scene clusters and condition on the cross-fitted policies; they do not include refitting uncertainty. The calibrated and paired-uplift policies select the same action on 99.6\% of model--fold--size lookups and have the same macro accuracy; this is expected because paired uplift subtracts the same \textsc{none} outcome from each candidate action. We therefore interpret paired uplift as a safety-oriented formulation, not as an independent accuracy gain.
+
+\paragraph{Risk--coverage frontier.} The complete margin sweep is in \texttt{results/aggregated/risk\_coverage.json}. Margins $\delta=0,.01,.02,.05,.10$ give macro gains of $+1.41,+1.41,+1.32,+1.13,$ and $+0.80$\,pp, with intervention rates of 41.33, 41.33, 28.44, 11.11, and 5.78\%, respectively. The corresponding bootstrap intervals are $[+0.59,+2.22]$, $[+0.61,+2.24]$, $[+0.54,+2.11]$, $[+0.65,+1.63]$, and $[+0.57,+1.04]$\,pp. Thus the method supports explicit safety--coverage selection rather than hiding a single threshold.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_router_risk_coverage.pdf}
+\caption{Risk--coverage frontier for paired-uplift routing. Points vary the minimum uplift $\delta$; the shaded band is the mean paired bootstrap 95\% interval across models.}
+\label{fig:router-frontier}
+\end{figure}
+
+\paragraph{Matched baseline comparison.} The complete comparison is in \texttt{results/aggregated/router\_baselines.json}. Macro held-out accuracy is 96.52\% for \textsc{none}, 94.37\% for always-\textsc{box6}, 96.26\% for always-\textsc{arrow}, 95.59\% for always-\textsc{text-coordinate}, 93.67\% for always-\textsc{pad16}, and 92.93\% for always-\textsc{dual-view}. A geometry-only threshold rule reaches 95.67\%; the calibrated and paired-uplift policies both reach 97.93\%; the per-scene oracle is 99.19\%. All values use the same odd-scene test split.
+
+\begin{table}[t]
+\centering\scriptsize
+\input{../results/tables/table_router_baselines.tex}
+\caption{Matched held-out router comparison on the same 2,700 odd-indexed ADS-Scale scenes (macro over nine models). The oracle chooses the best candidate action after observing the outcome and is an upper bound, not a deployable policy.}
+\label{tab:router-baselines}
+\end{table}
+
+\paragraph{Confidence-only adaptive baseline.} As an adaptive baseline independent of target-size calibration, we use the pre-existing A13/A24 rows for Qwen2.5-VL-3B and Qwen3-VL-4B. Five-fold cross-fitting selects the better fixed intervention (\textsc{box} or \textsc{arrow}) on the training folds and applies it only when the unmarked first-token confidence is below a threshold. Sweeping thresholds $0.2,0.4,0.6,0.8$ gives gains of $0.00,-0.00,-0.96,-0.48$\,pp for Qwen2.5-VL-3B and $0.00,0.00,+0.48,-0.48$\,pp for Qwen3-VL-4B. This confidence-only controller is therefore not a substitute for paired uplift and geometry calibration; it is included to establish that adaptivity alone is insufficient.
+
+\paragraph{Cost frontier and leave-one-size-out.} The complete frontier and leave-one-size-out results are in \texttt{results/aggregated/router\_frontier.json}. Cost weights $\lambda\in\{0,.005,.01,.02,.05\}$ yield macro held-out accuracies of 97.93, 97.93, 97.93, 97.74, and 97.44\%, respectively, while mean normalized costs decrease from 0.211 to 0.078. With each size bin omitted from calibration and assigned the nearest remaining calibrated bin, the interpolating router reaches 97.22\% versus 96.52\% for \textsc{none} (+0.70\,pp). The omitted bin is never used for action selection; this is a stress test of size-based interpolation, not a replacement for the primary matched-bin evaluation.
+
+\begin{table}[h]
+\centering\small
+\input{../results/tables/table_fixes.tex}
+\caption{\textbf{Recovery of the box-induced loss on tiny decoys} (ADS-Scale; median over models whose box loss exceeds 10 points; ``models $>$ unmarked'' counts models whose accuracy exceeds the unmarked accuracy).}
+\label{tab:fix}
+\end{table}
