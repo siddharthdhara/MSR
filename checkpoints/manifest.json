@@ -1,0 +1,10 @@
+{
+  "checkpoints/sam_hq_vit_h.pth": {
+    "size": 2570940653,
+    "sha256": "a7ac14a085326d9fa6199c8c698c4f0e7280afdbb974d2c4660ec60877b45e35"
+  },
+  "yolov8x.pt": {
+    "size": 136890692,
+    "sha256": "3df4ada6b4dad6d657868f2fdf7faecfb34dcfccf3a25c4b82079064718524c8"
+  }
+}
