@@ -9,7 +9,7 @@ so all marker analyses use the $104$ high-contrast cases ($52$ per size). Every 
 placed $15$--$80$\,px beyond the extreme at a random cross-axis position; plain or textured background (50/50); three question paraphrases. Independent scenes are the unit of replication: all tests are paired by scene and clustered inference (GEE) is by scene.
 
 \paragraph{Real images.} \emph{V*Bench}~\cite{vstar}: 191 multiple-choice questions on high-resolution photographs with annotated target boxes (attribute and relative-position). \emph{TreeBench}~\cite{treebench}: 405 questions with annotated evidence boxes (median target area 5\%, 69\% with two or more boxes).
-\emph{COCO-SmallColor}: 600 four-way colour questions built from COCO val2017~\cite{coco} objects with box area $\le2\%$, unique category per image and a rule-based colour label (HSV rules in the released builder, no human check; 43\% of labels are ``black'').
+\emph{COCO-SmallColor}: 600 four-way colour questions built from COCO val2017~\cite{coco} objects with box area $\le2\%$, unique category per image and a rule-based colour label (HSV rules in the released builder, no human check; 43\% of labels are ``black''; see Limitations for a hand audit).
 Images are resized to a fixed long side (1792 for V*/Tree, 1024 for COCO) and markers are drawn on the annotated target box(es); a separate fixed-pixel study keeps the marker's pixel geometry constant while resizing the image to long sides $1792$--$256$.
 
 \paragraph{Markers and conditions.} Markers are magenta $(255,0,255)$ (a colour absent from every scene) and refer to the \emph{answer-bearing} object, i.e.\ a perfect detector. Conditions: \textsc{none}; \textsc{sentence-only} (marker sentence, nothing drawn); \textsc{box} outlines ($2$\,px line)

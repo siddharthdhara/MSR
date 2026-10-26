@@ -108,8 +108,8 @@ def main():
         for cat in ("correct", "stale", "marker", "other"):
             v = np.array([100 * FM[m][cnd][cat] for m in models]); ax.bar(xs + off, v, w, bottom=bottom, color=cols_fm[cat], edgecolor="white", lw=0.4, label=({"correct": "Correct", "stale": "Stale answer", "marker": "Names marker colour", "other": "Other"}[cat] if k == 0 else None)); bottom += v
     ax.set_xticks(xs); ax.set_xticklabels([NAME[m] for m in models], rotation=25, ha="right", fontsize=6.5); ax.set_ylabel("Answers on 4-px decoys (%)"); ax.set_ylim(0, 100)
-    ax.text(0, -38, "left bar: no marker, right bar: 6 px box", fontsize=6, transform=ax.get_xaxis_transform(), ha="left"); ax.legend(frameon=False, fontsize=6, ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.15))
-    fig.tight_layout(); fig.savefig(FIG / "fig_failure_modes.pdf", bbox_inches="tight"); plt.close(fig)
+    ax.legend(frameon=False, fontsize=6, ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.18))
+    fig.tight_layout(); fig.savefig(FIG / "fig_failure_modes.pdf"); plt.close(fig)
     # gap extension (tiny scenes only)
     EXT = {}; ec = ["NONE", "BOX6", "PAD32", "PAD48", "PAD64", "PAD96", "ARROW40", "CORNERS64"]
     for f in sorted(glob.glob(str(ROOT / "results/raw/adsscale_ext/*.jsonl"))):

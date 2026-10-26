@@ -7,7 +7,7 @@ on an image before asking a question, and by the visual-search and ``thinking wi
 
 We ask what the cue does to the thing it points at. Our starting point was a different question. We set out to test whether a small additive edit to a scene could produce an
 exact collision at a VLM's image processor (Section~\ref{sec:audit}); it cannot, and a real detector~\cite{sam3} plus a symbolic recompute already solves most of the benchmark we built. Handing the
-VLM those correct detections as drawn marks, however, did \emph{not} help: it made accuracy fall. Following that thread, with controls for every confound we could think of, gave the results below.
+VLM those correct detections as drawn marks, however, did \emph{not} help: it made accuracy fall (Figure~\ref{fig:teaser}). Following that thread, with controls for every confound we could think of, gave the results below.
 
 \begin{figure}[!tbp]
 \centering

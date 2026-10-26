@@ -43,7 +43,8 @@ dp = ROOT / "results/raw/marker_study/sam3_dets.json"
 if dp.exists():
     dets = json.loads(dp.read_text()); tiny = [k for k in dets if k.split("|")[2] == "yellow_high_contrast" and k.split("|")[3] == "2"]
     if tiny: put("core.sam3.recall.tiny", f0(100 * np.mean([len(dets[k]) == 4 for k in tiny])))
-    put("fig1.frac", "58\\%")  # replaced below if qualitative script output exists
+F1 = J("fig1_stats.json")
+if F1: put("fig1.frac", f"{F1['frac_pct']}\\%")
 
 # ---------------- distance curves
 D = J("marker_distance_curves.json")

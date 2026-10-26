@@ -24,7 +24,8 @@ def main():
             n_cand += 1
             if c["pred"] not in seen and len(picked) < 3: picked.append(c); seen.add(c["pred"])
     print("candidate rule satisfied by", n_cand, "of", n_total, "size-2 high-contrast cases")
-    picked = picked[:2]; fig, axs = plt.subplots(len(picked), len(SHOW), figsize=(7.2, 1.15 * len(picked) * 1.45 + 0.5))
+    (ROOT / "results" / "aggregated" / "fig1_stats.json").write_text(json.dumps({"n_cand": n_cand, "n_total": n_total, "frac_pct": round(100 * n_cand / n_total)}))
+    fig, axs = plt.subplots(len(picked), len(SHOW), figsize=(7.2, 1.15 * len(picked) * 1.45 + 0.5))
     for i, c in enumerate(picked):
         img = render(c["scene"], c["rgb"]); conds = build_conditions(c, img, dets.get(c["rid"])); dec = c["scene"].objects[-1]
         for j, (k, lab) in enumerate(SHOW):

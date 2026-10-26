@@ -4,8 +4,8 @@
 We first test the original, narrowest form of our hypothesis: can an additive decoy produce an
 \emph{exact}, byte-identical collision at a real VLM's image-processing stage? We use
 Qwen2.5-VL-3B-Instruct~\cite{qwen25vl}, a dynamic-resolution model, and capture its
-\texttt{Qwen2VLImageProcessor} output -- the \texttt{pixel\_values} tensor and \texttt{image\_grid\_thw}
-grid metadata -- for a fixed base scene (three well-separated objects on a $512\times512$ canvas) and
+\texttt{Qwen2VLImageProcessor} output (the \texttt{pixel\_values} tensor and \texttt{image\_grid\_thw}
+grid metadata) for a fixed base scene (three well-separated objects on a $512\times512$ canvas) and
 for the same scene with an additive decoy at sizes $1$--$32$\,px in the processor's default
 dynamic-resolution mode, and $1$--$128$\,px with the processor forced toward its most aggressive
 supported downscale ($\texttt{min\_pixels}=\texttt{max\_pixels}=28^2\!\times\!4$, yielding a $4\times4$
@@ -22,8 +22,8 @@ while $\ell_2$ and the fraction of nonzero elements grow monotonically with deco
 
 \paragraph{Positive control.} To rule out a broken equality check, we additionally resize the clean and
 1-pixel-decoy scenes with a naive \texttt{PIL.Image.resize} to $16\times16$ (not the real processor) and
-confirm this \emph{does} produce byte-identical images -- demonstrating the test harness correctly
-detects a genuinely information-destroying transform when one exists, and that the absence of exact
+confirm this \emph{does} produce byte-identical images. This shows the test harness correctly
+detects a genuinely information-destroying transform when one exists, so the absence of exact
 collisions above is not an artifact of the comparison itself.
 
 \begin{table}[t]
@@ -50,7 +50,7 @@ results) produces an exact collision. Source: \texttt{results/raw/pilot\_collisi
 \end{table}
 
 \paragraph{Interpretation.} For this one model's accessible preprocessing stage, on this toy scene, at
-every resolution tested, additive decoy insertion does not produce exact collisions -- including at the
+every resolution tested, additive decoy insertion does not produce exact collisions, including at the
 processor's most aggressive supported downscale. This is a narrow, negative result: we tested one model,
 one scene family, and arbitrary (not gradient- or evolutionary-optimized) decoy placement, so this does
 not establish that exact collisions are impossible in general, only that they did not occur in this

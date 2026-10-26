@@ -8,8 +8,8 @@ baselines on the original 80-case benchmark (4 layouts, the main paper's benchma
 Qwen2.5-VL-3B-Instruct: a direct prompt, an explicit ambiguity/carefulness prompt (illustrative only,
 $n{=}2$ due to session time), a VLM-enumeration-then-symbolic-recompute pipeline (ask the model to list
 every object with its approximate position, then recompute the predicate's answer in pure Python from
-the parsed list), and two \emph{real, non-VLM, open-vocabulary detector} baselines --
-Florence-2~\cite{florence2} and SAM3~\cite{sam3} -- each combined with the same symbolic recompute
+the parsed list), and two \emph{real, non-VLM, open-vocabulary detector} baselines,
+Florence-2~\cite{florence2} and SAM3~\cite{sam3}, each combined with the same symbolic recompute
 (detect all objects, map each detection to a color via deterministic nearest-palette-color pixel
 lookup at the box center, then compute the predicate's winner from box centers; no further model call).
 
@@ -28,8 +28,8 @@ that resolves the large majority of cases. Source: \texttt{scripts/aggregate.py}
 
 \paragraph{Result (Table~\ref{tab:main-baselines}): SAM3 already resolves the large majority of the
 benchmark.} The direct prompt is correct only $42.5\%$ of the time. The VLM-enumeration pipeline barely
-improves on this ($12.5\%$), and Florence-2 -- a real detector, but trained on natural photographs, far
-from this benchmark's flat-color-primitive domain -- never once detects the decoy ($0/80$). SAM3, in
+improves on this ($12.5\%$). Florence-2 is a real detector, but it is trained on natural photographs, far
+from this benchmark's flat-color-primitive domain, and never once detects the decoy ($0/80$). SAM3, in
 contrast, is correct $76.2\%$ of the time.
 
 \paragraph{Where SAM3's remaining failures are, and whether they are adversarially exploitable.} We
@@ -41,13 +41,13 @@ well-explained detection-sensitivity floor, we ran a decisive follow-up: $56$ fu
 decoy size continuously ($1$--$10$\,px, 8 levels) against contrast continuously (7 levels, linear
 interpolation from the exact background color to full saturation), at the hardest (layout, predicate)
 combination identified above (Figure~\ref{fig:sam3-boundary}). One cell (contrast $t{=}0$) is literally
-background-identical by construction -- a zero-signal, degenerate non-edit, not a detector failure -- and
+background-identical by construction, a zero-signal, degenerate non-edit rather than a detector failure, and
 is excluded from scoring. On the remaining $48$ cells, SAM3 detects the decoy $87.5\%$ of the time
 ($42/48$); every one of the $6$ misses has detection score \emph{exactly} $0.0$ (not a low-confidence
 near-threshold case) and is confined to the smallest sizes ($1$--$3$\,px) at the faintest nonzero
 contrasts. Detection scores rise smoothly and monotonically with both size and contrast (e.g.\ at
 size $8$: $0.0 \to 0.67 \to 0.78 \to 0.84 \to 0.86 \to 0.87 \to 0.87$ as contrast increases from $0.1$ to
-$1.0$) -- the signature of a well-calibrated detector approaching a genuine sensitivity floor, not a
+$1.0$). This is the signature of a well-calibrated detector approaching a genuine sensitivity floor, not a
 hidden adversarial dead zone.
 
 \begin{figure}[t]

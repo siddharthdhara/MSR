@@ -41,8 +41,12 @@
 \label{fig:attn}
 \end{figure}
 
+Figure~\ref{fig:gap} shows one scene's answers across box gaps directly, and Figure~\ref{fig:attn} checks whether markers reduce attention to the decoy's tokens (they do not).
+
 \paragraph{Decoy count and transitions (A06/A15), question types (A22).}
 \input{../results/tables/table_a06_a22.tex}
+
+Table~\ref{tab:real} gives the full real-image transfer results (unmarked accuracies and Holm tests) behind the main paper's Figure~6.
 
 \begin{table*}[!t]
 \centering\small
@@ -57,6 +61,8 @@
 \caption{Correct rate (\%) on 4-px ADS-Scale scenes with larger gaps; models that completed all 200 scenes.}
 \label{tab:gapext}
 \end{table}
+
+Figure~\ref{fig:mech-full} gives the full per-architecture activation panels behind the main paper's compact Figure~5. Table~\ref{tab:core-tiny-full} is the full ADS-Core marker-condition table (all conditions, including the SAM3 set-of-marks column) behind the main paper's Table~2, and Figure~\ref{alg:rule} is the placement-guideline algorithm referenced from the main paper's "What helps" section; Table~\ref{tab:fix} gives the recovery numbers behind that same section.
 
 \begin{figure*}[!t]
 \centering
