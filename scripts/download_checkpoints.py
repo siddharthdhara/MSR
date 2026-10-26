@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO_ID = "siddharthdhara17/msr"
+REVISION = "ef7a71a9fab6c432d2d67e179846527f766e781c"
 
 
 def sha256(path):
@@ -18,7 +19,7 @@ def sha256(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--revision", default="main", help="Hugging Face revision")
+    parser.add_argument("--revision", default=REVISION, help="Hugging Face revision (default: verified checkpoint commit)")
     args = parser.parse_args()
     from huggingface_hub import hf_hub_download
 
