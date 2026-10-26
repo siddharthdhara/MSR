@@ -55,7 +55,7 @@ def main():
         tex.append(r"\midrule")
     tex[-1] = r"\bottomrule"; tex.append(r"\end{tabular}"); (TAB / "table_realworld.tex").write_text("\n".join(tex) + "\n")
     # figure: delta by condition per dataset, models as dots
-    fig, axs = plt.subplots(1, 3, figsize=(7.4, 2.6), sharey=True); colm = {"qwen25vl_3b": BLUE, "qwen3vl_4b": ORANGE, "qwen25vl_7b": AQUA, "internvl3_8b": VIOLET, "llavaov_7b": YEL}; cs = ["BOX_ON", "BOX_PAD", "BOX_TOKENGAP", "ARROW", "TEXT_COORD", "DUAL_VIEW"]
+    fig, axs = plt.subplots(1, 3, figsize=(7.4, 2.15), sharey=True); colm = {"qwen25vl_3b": BLUE, "qwen3vl_4b": ORANGE, "qwen25vl_7b": AQUA, "internvl3_8b": VIOLET, "llavaov_7b": YEL}; cs = ["BOX_ON", "BOX_PAD", "BOX_TOKENGAP", "ARROW", "TEXT_COORD", "DUAL_VIEW"]
     for ax, ds in zip(axs, DS):
         style_axis(ax)
         for m, r in R[ds].items():
@@ -67,8 +67,8 @@ def main():
         ax.set_title(DS[ds], fontsize=8.6, fontweight="bold")
     axs[0].set_ylabel("Accuracy change vs.\\ no marker (pp)")
     axs[0].legend(frameon=False, fontsize=5.8, loc="lower right")
-    fig.suptitle("Visual markers transfer their failure mode from synthetic to real photos", fontsize=8.8, x=0.01, ha="left", fontweight="bold")
-    fig.tight_layout(rect=(0.012, 0, 1, 0.90)); fig.savefig(FIG / "fig_realworld_transfer.pdf"); plt.close(fig)
+    fig.suptitle("Visual markers transfer their failure mode from synthetic to real photos", fontsize=8.0, x=0.14, ha="left", fontweight="bold")
+    fig.tight_layout(rect=(0.012, 0, 1, 0.88)); fig.savefig(FIG / "fig_realworld_transfer.pdf"); plt.close(fig)
     # -------- fixed-pixel study: accuracy change vs target min side (px) at fixed marker geometry
     F = {}; rows = []
     for ds in DS:
@@ -84,7 +84,7 @@ def main():
                     sel = P[b == lab]
                     if len(sel) >= 15: F.setdefault(cnd, {}).setdefault(f"{ds}|{m}", {})[lab] = {"n": len(sel), "delta_pp": float(100 * (sel[cnd].mean() - sel["NONE"].mean())), "none_acc": float(sel["NONE"].mean())}
         (AGG / "realworld_fixedpx.json").write_text(json.dumps(F, indent=1, default=float))
-        fig, axs = plt.subplots(1, 3, figsize=(7.4, 2.6), sharey=True); labs = ["<8", "8-16", "16-32", "32-64", "64-128", ">128"]
+        fig, axs = plt.subplots(1, 3, figsize=(7.4, 2.15), sharey=True); labs = ["<8", "8-16", "16-32", "32-64", "64-128", ">128"]
         for ax, ds in zip(axs, DS):
             style_axis(ax)
             for m in NAME:
@@ -95,8 +95,8 @@ def main():
             ax.set_xticks(range(len(labs))); ax.set_xticklabels(labs, fontsize=6.8)
             ax.set_xlabel("Target min side (px)"); ax.set_title(DS[ds], fontsize=8.6, fontweight="bold")
         axs[0].set_ylabel("Edge box vs.\\ none, accuracy change (pp)"); axs[0].legend(frameon=False, fontsize=5.8)
-        fig.suptitle("The smallest real-world targets lose the most accuracy when boxed", fontsize=8.8, x=0.01, ha="left", fontweight="bold")
-        fig.tight_layout(rect=(0.012, 0, 1, 0.90)); fig.savefig(FIG / "fig_fixedpx_size.pdf"); plt.close(fig)
+        fig.suptitle("The smallest real-world targets lose the most accuracy when boxed", fontsize=8.0, x=0.14, ha="left", fontweight="bold")
+        fig.tight_layout(rect=(0.012, 0, 1, 0.88)); fig.savefig(FIG / "fig_fixedpx_size.pdf"); plt.close(fig)
     print({ds: list(R[ds]) for ds in DS}, list(F.get("BOX_PAD6", {}))[:6])
 
 if __name__ == "__main__": main()
