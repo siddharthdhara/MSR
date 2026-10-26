@@ -1,0 +1,38 @@
+{
+  "A13_A24_qwen25vl_3b": {
+    "0.2": {
+      "delta_pp": 0.0,
+      "intervention_rate": 0.0
+    },
+    "0.4": {
+      "delta_pp": 0.0,
+      "intervention_rate": 1.92
+    },
+    "0.6": {
+      "delta_pp": -0.96,
+      "intervention_rate": 15.87
+    },
+    "0.8": {
+      "delta_pp": -0.48,
+      "intervention_rate": 30.77
+    }
+  },
+  "A13_A24_qwen3vl_4b": {
+    "0.2": {
+      "delta_pp": 0.0,
+      "intervention_rate": 0.0
+    },
+    "0.4": {
+      "delta_pp": 0.0,
+      "intervention_rate": 0.0
+    },
+    "0.6": {
+      "delta_pp": 0.48,
+      "intervention_rate": 0.96
+    },
+    "0.8": {
+      "delta_pp": -0.48,
+      "intervention_rate": 7.21
+    }
+  }
+}

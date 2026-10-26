@@ -7,6 +7,7 @@ Conditions (decoy = the newly inserted yellow object; 'oracle' boxes come from t
   BOX_LABELED / BOX_UNLABELED / THIN_BOX / ARROW_NEARBY   marker style on the decoy only (oracle bbox)
   ARROW_ALL       non-overlapping arrows on all 4 objects
   TEXT_HINT       no pixels changed; text gives the decoy's approximate pixel coordinates
+  SAFE_MARKER     risk-aware policy: safe padded box or coordinate text hint
   SENT_ONLY       marker sentence, no drawn marker (text-only control); SENT_ONLY_ALL: '4 objects' variant
   PADk            unlabeled 2px box at gap k px around the decoy bbox (dose-response, k in PAD_SWEEP)"""
 from __future__ import annotations
@@ -14,6 +15,7 @@ import argparse, json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from PIL import ImageDraw
+from ads.marker_safe_policy import choose_marker_plan, text_hint_for_bbox
 from ads.scene_graph.generator import insert_decoy
 from ads.scene_graph.layouts import make_layout_scene, LAYOUTS
 from ads.scene_graph.predicates import PREDICATES, decoy_position_for_predicate
@@ -89,6 +91,27 @@ def build_conditions(c, img, dets):
     out["TEXT_HINT"] = (img, f"{q} Note: there is a small object near pixel ({cx:.0f}, {cy:.0f}).", {})
     out["SENT_ONLY"] = (img, q + one, {})   # control: the marker sentence without any drawn marker
     out["SENT_ONLY_ALL"] = (img, f"{q} I have marked 4 objects with magenta markers.", {})
+    plan = choose_marker_plan(
+        dec,
+        image_long_side_px=max(c["scene"].width, c["scene"].height),
+        requested_gap_px=32,
+    )
+    if plan.mode == "BOX":
+        safe_img = box(img, dec, plan.gap_px or 0)
+        safe_q = q + one
+    else:
+        safe_img = img
+        safe_q = text_hint_for_bbox(q, dec)
+    out["SAFE_MARKER"] = (
+        safe_img,
+        safe_q,
+        {
+            "policy_mode": plan.mode,
+            "target_cells": plan.target_cells,
+            "marker_distance_cells": plan.marker_distance_cells,
+            "policy_reason": plan.reason,
+        },
+    )
     for k in PAD_SWEEP: out[f"PAD{k}"] = (box(img, dec, k), q + one, {"gap_px": k})
     return out
 

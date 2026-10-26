@@ -11,12 +11,12 @@ is a smoothly bounded detection-sensitivity limit at $\le$2\,px and near-backgro
 
 \paragraph{Published visual-search and zoom methods.} We ran \num{audit.nmethods} published 2024--2026 methods on the 208 ADS-Core cases, each at official default settings, with a matched control from the same checkpoint where one exists
 (Fig.~\ref{fig:audit}; per-method details, licenses, deviations and a qualitative grid in the supplement). Of the \num{audit.nwithctl} methods that have a control, \num{audit.nsigpos} are significantly better (McNemar, $p<0.05$),
-\num{audit.nsigneg} are significantly worse, and the rest are indistinguishable. All score $0/104$ on near-background decoys. DyFo, for example, falls from \num{audit.dyfo.ctl} to \num{audit.dyfo.m} correct of 104 relative to its own control. Graph-of-Mark~\cite{gom}, a published set-of-marks-style overlay, is also significantly worse than its unmarked control (\num{audit.gom.m} vs.\ \num{audit.gom.ctl} of 104, on a weak LLaVA-1.5 backbone; its boxes overlap the decoy in 43 of 208 cases). We did not analyse why individual methods fail.
+\num{audit.nsigneg} are significantly worse, and the rest are indistinguishable after correction. All score $0/104$ on near-background decoys. DyFo, for example, falls from \num{audit.dyfo.ctl} to \num{audit.dyfo.m} correct of 104 relative to its own control. Graph-of-Mark~\cite{gom}, a published set-of-marks-style overlay, is retained as a qualitative comparison; its corrected comparison is not significant (\num{audit.gom.m} vs.\ \num{audit.gom.ctl} of 104, on a weak LLaVA-1.5 backbone; its boxes overlap the decoy in 43 of 208 cases). We did not analyse why individual methods fail.
 
 \begin{figure}[!tbp]
 \centering
 \includegraphics[width=0.78\linewidth]{figures/fig_audit_dumbbell.pdf}
-\caption{\textbf{Published methods vs.\ matched controls} on ADS-Core (104 high-contrast cases; low-contrast is $0$ for all). Each row: control (open circle) $\to$ method (filled); orange = significantly worse, blue = significantly better, grey = not significant (exact McNemar, uncorrected, $n{=}208$ pairs).
+\caption{\textbf{Published methods vs.\ matched controls} on ADS-Core (104 high-contrast cases; low-contrast is $0$ for all). Each row: control (open circle) $\to$ method (filled); orange = significantly worse, blue = significantly better, grey = not significant (exact McNemar with Holm correction over 22 matched-control comparisons, $n{=}208$ pairs).
 Backbones differ across rows. }
 \label{fig:audit}
 \end{figure}

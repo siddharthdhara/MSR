@@ -1,0 +1,1254 @@
+{
+  "protocol": {
+    "population": "standard ADS-Scale",
+    "target_size_bins": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8
+    ],
+    "fold_assignment": "fold=(scene//5)%5",
+    "grouping": "all conditions for a scene remain in one fold",
+    "confidence_constrained": "not_available: raw rows contain no confidence field"
+  },
+  "models": {
+    "internvl3_2b": {
+      "scenes": 600,
+      "bins": {
+        "1": {
+          "always_none": 19.0,
+          "always_box6": 0.0,
+          "always_arrow": 5.0,
+          "always_text_coord": 17.0,
+          "always_dual_view": 6.0,
+          "oracle": 23.0,
+          "calibrated": 19.0,
+          "paired_uplift": 19.0,
+          "none": 19.0
+        },
+        "2": {
+          "always_none": 53.0,
+          "always_box6": 0.0,
+          "always_arrow": 4.0,
+          "always_text_coord": 35.0,
+          "always_dual_view": 29.0,
+          "oracle": 63.0,
+          "calibrated": 53.0,
+          "paired_uplift": 53.0,
+          "none": 53.0
+        },
+        "3": {
+          "always_none": 56.0,
+          "always_box6": 3.0,
+          "always_arrow": 25.0,
+          "always_text_coord": 45.0,
+          "always_dual_view": 36.0,
+          "oracle": 70.0,
+          "calibrated": 56.0,
+          "paired_uplift": 56.0,
+          "none": 56.0
+        },
+        "4": {
+          "always_none": 49.0,
+          "always_box6": 21.0,
+          "always_arrow": 36.0,
+          "always_text_coord": 54.0,
+          "always_dual_view": 62.0,
+          "oracle": 75.0,
+          "calibrated": 62.0,
+          "paired_uplift": 62.0,
+          "none": 49.0
+        },
+        "6": {
+          "always_none": 71.0,
+          "always_box6": 34.0,
+          "always_arrow": 51.0,
+          "always_text_coord": 60.0,
+          "always_dual_view": 82.0,
+          "oracle": 92.0,
+          "calibrated": 82.0,
+          "paired_uplift": 82.0,
+          "none": 71.0
+        },
+        "8": {
+          "always_none": 79.0,
+          "always_box6": 68.0,
+          "always_arrow": 79.0,
+          "always_text_coord": 77.0,
+          "always_dual_view": 77.0,
+          "oracle": 91.0,
+          "calibrated": 74.0,
+          "paired_uplift": 74.0,
+          "none": 79.0
+        }
+      },
+      "folds": {
+        "0": {
+          "NONE": 47.5,
+          "calibrated": 49.17,
+          "paired_uplift": 49.17,
+          "oracle": 65.83,
+          "always_none": 47.5,
+          "always_box6": 20.0,
+          "always_arrow": 31.67,
+          "always_text_coord": 48.33,
+          "always_dual_view": 42.5,
+          "geometry_only": 47.5
+        },
+        "1": {
+          "NONE": 58.33,
+          "calibrated": 62.5,
+          "paired_uplift": 62.5,
+          "oracle": 75.0,
+          "always_none": 58.33,
+          "always_box6": 17.5,
+          "always_arrow": 39.17,
+          "always_text_coord": 48.33,
+          "always_dual_view": 54.17,
+          "geometry_only": 58.33
+        },
+        "2": {
+          "NONE": 53.33,
+          "calibrated": 59.17,
+          "paired_uplift": 59.17,
+          "oracle": 66.67,
+          "always_none": 53.33,
+          "always_box6": 23.33,
+          "always_arrow": 33.33,
+          "always_text_coord": 47.5,
+          "always_dual_view": 44.17,
+          "geometry_only": 53.33
+        },
+        "3": {
+          "NONE": 56.67,
+          "calibrated": 58.33,
+          "paired_uplift": 58.33,
+          "oracle": 68.33,
+          "always_none": 56.67,
+          "always_box6": 24.17,
+          "always_arrow": 30.83,
+          "always_text_coord": 47.5,
+          "always_dual_view": 49.17,
+          "geometry_only": 56.67
+        },
+        "4": {
+          "NONE": 56.67,
+          "calibrated": 59.17,
+          "paired_uplift": 59.17,
+          "oracle": 69.17,
+          "always_none": 56.67,
+          "always_box6": 20.0,
+          "always_arrow": 31.67,
+          "always_text_coord": 48.33,
+          "always_dual_view": 53.33,
+          "geometry_only": 56.67
+        }
+      }
+    },
+    "internvl3_8b": {
+      "scenes": 600,
+      "bins": {
+        "1": {
+          "always_none": 28.0,
+          "always_box6": 0.0,
+          "always_arrow": 1.0,
+          "always_text_coord": 18.0,
+          "always_dual_view": 1.0,
+          "oracle": 43.0,
+          "calibrated": 23.0,
+          "paired_uplift": 23.0,
+          "none": 28.0
+        },
+        "2": {
+          "always_none": 56.0,
+          "always_box6": 3.0,
+          "always_arrow": 24.0,
+          "always_text_coord": 45.0,
+          "always_dual_view": 35.0,
+          "oracle": 85.0,
+          "calibrated": 79.0,
+          "paired_uplift": 79.0,
+          "none": 56.0
+        },
+        "3": {
+          "always_none": 54.0,
+          "always_box6": 28.0,
+          "always_arrow": 43.0,
+          "always_text_coord": 61.0,
+          "always_dual_view": 58.0,
+          "oracle": 87.0,
+          "calibrated": 70.0,
+          "paired_uplift": 70.0,
+          "none": 54.0
+        },
+        "4": {
+          "always_none": 59.0,
+          "always_box6": 40.0,
+          "always_arrow": 42.0,
+          "always_text_coord": 53.0,
+          "always_dual_view": 60.0,
+          "oracle": 88.0,
+          "calibrated": 70.0,
+          "paired_uplift": 70.0,
+          "none": 59.0
+        },
+        "6": {
+          "always_none": 78.0,
+          "always_box6": 88.0,
+          "always_arrow": 71.0,
+          "always_text_coord": 68.0,
+          "always_dual_view": 75.0,
+          "oracle": 95.0,
+          "calibrated": 91.0,
+          "paired_uplift": 91.0,
+          "none": 78.0
+        },
+        "8": {
+          "always_none": 83.0,
+          "always_box6": 93.0,
+          "always_arrow": 81.0,
+          "always_text_coord": 76.0,
+          "always_dual_view": 91.0,
+          "oracle": 99.0,
+          "calibrated": 93.0,
+          "paired_uplift": 93.0,
+          "none": 83.0
+        }
+      },
+      "folds": {
+        "0": {
+          "NONE": 65.0,
+          "calibrated": 74.17,
+          "paired_uplift": 74.17,
+          "oracle": 85.0,
+          "always_none": 65.0,
+          "always_box6": 42.5,
+          "always_arrow": 41.67,
+          "always_text_coord": 52.5,
+          "always_dual_view": 54.17,
+          "geometry_only": 65.0
+        },
+        "1": {
+          "NONE": 58.33,
+          "calibrated": 70.0,
+          "paired_uplift": 70.0,
+          "oracle": 80.83,
+          "always_none": 58.33,
+          "always_box6": 43.33,
+          "always_arrow": 41.67,
+          "always_text_coord": 52.5,
+          "always_dual_view": 56.67,
+          "geometry_only": 58.33
+        },
+        "2": {
+          "NONE": 60.83,
+          "calibrated": 72.5,
+          "paired_uplift": 72.5,
+          "oracle": 83.33,
+          "always_none": 60.83,
+          "always_box6": 44.17,
+          "always_arrow": 49.17,
+          "always_text_coord": 54.17,
+          "always_dual_view": 57.5,
+          "geometry_only": 60.83
+        },
+        "3": {
+          "NONE": 55.83,
+          "calibrated": 67.5,
+          "paired_uplift": 67.5,
+          "oracle": 80.0,
+          "always_none": 55.83,
+          "always_box6": 39.17,
+          "always_arrow": 42.5,
+          "always_text_coord": 53.33,
+          "always_dual_view": 43.33,
+          "geometry_only": 55.83
+        },
+        "4": {
+          "NONE": 58.33,
+          "calibrated": 70.83,
+          "paired_uplift": 70.83,
+          "oracle": 85.0,
+          "always_none": 58.33,
+          "always_box6": 40.83,
+          "always_arrow": 43.33,
+          "always_text_coord": 55.0,
+          "always_dual_view": 55.0,
+          "geometry_only": 58.33
+        }
+      }
+    },
+    "llavaov_0.5b": {
+      "scenes": 600,
+      "bins": {
+        "1": {
+          "always_none": 1.0,
+          "always_box6": 0.0,
+          "always_arrow": 0.0,
+          "always_text_coord": 0.0,
+          "always_dual_view": 0.0,
+          "oracle": 1.0,
+          "calibrated": 1.0,
+          "paired_uplift": 1.0,
+          "none": 1.0
+        },
+        "2": {
+          "always_none": 65.0,
+          "always_box6": 0.0,
+          "always_arrow": 26.0,
+          "always_text_coord": 64.0,
+          "always_dual_view": 4.0,
+          "oracle": 70.0,
+          "calibrated": 62.0,
+          "paired_uplift": 62.0,
+          "none": 65.0
+        },
+        "3": {
+          "always_none": 62.0,
+          "always_box6": 0.0,
+          "always_arrow": 24.0,
+          "always_text_coord": 54.0,
+          "always_dual_view": 9.0,
+          "oracle": 65.0,
+          "calibrated": 62.0,
+          "paired_uplift": 62.0,
+          "none": 62.0
+        },
+        "4": {
+          "always_none": 56.0,
+          "always_box6": 0.0,
+          "always_arrow": 30.0,
+          "always_text_coord": 56.0,
+          "always_dual_view": 6.0,
+          "oracle": 64.0,
+          "calibrated": 56.0,
+          "paired_uplift": 56.0,
+          "none": 56.0
+        },
+        "6": {
+          "always_none": 92.0,
+          "always_box6": 14.0,
+          "always_arrow": 80.0,
+          "always_text_coord": 93.0,
+          "always_dual_view": 28.0,
+          "oracle": 97.0,
+          "calibrated": 92.0,
+          "paired_uplift": 92.0,
+          "none": 92.0
+        },
+        "8": {
+          "always_none": 92.0,
+          "always_box6": 26.0,
+          "always_arrow": 80.0,
+          "always_text_coord": 92.0,
+          "always_dual_view": 48.0,
+          "oracle": 96.0,
+          "calibrated": 92.0,
+          "paired_uplift": 92.0,
+          "none": 92.0
+        }
+      },
+      "folds": {
+        "0": {
+          "NONE": 71.67,
+          "calibrated": 71.67,
+          "paired_uplift": 71.67,
+          "oracle": 75.83,
+          "always_none": 71.67,
+          "always_box6": 7.5,
+          "always_arrow": 43.33,
+          "always_text_coord": 69.17,
+          "always_dual_view": 15.0,
+          "geometry_only": 71.67
+        },
+        "1": {
+          "NONE": 55.0,
+          "calibrated": 55.0,
+          "paired_uplift": 55.0,
+          "oracle": 60.83,
+          "always_none": 55.0,
+          "always_box6": 6.67,
+          "always_arrow": 36.67,
+          "always_text_coord": 54.17,
+          "always_dual_view": 17.5,
+          "geometry_only": 55.0
+        },
+        "2": {
+          "NONE": 59.17,
+          "calibrated": 59.17,
+          "paired_uplift": 59.17,
+          "oracle": 62.5,
+          "always_none": 59.17,
+          "always_box6": 4.17,
+          "always_arrow": 35.83,
+          "always_text_coord": 60.0,
+          "always_dual_view": 15.83,
+          "geometry_only": 59.17
+        },
+        "3": {
+          "NONE": 62.5,
+          "calibrated": 60.0,
+          "paired_uplift": 60.0,
+          "oracle": 65.0,
+          "always_none": 62.5,
+          "always_box6": 11.67,
+          "always_arrow": 42.5,
+          "always_text_coord": 58.33,
+          "always_dual_view": 20.0,
+          "geometry_only": 62.5
+        },
+        "4": {
+          "NONE": 58.33,
+          "calibrated": 58.33,
+          "paired_uplift": 58.33,
+          "oracle": 63.33,
+          "always_none": 58.33,
+          "always_box6": 3.33,
+          "always_arrow": 41.67,
+          "always_text_coord": 57.5,
+          "always_dual_view": 10.83,
+          "geometry_only": 58.33
+        }
+      }
+    },
+    "llavaov_7b": {
+      "scenes": 600,
+      "bins": {
+        "1": {
+          "always_none": 23.0,
+          "always_box6": 0.0,
+          "always_arrow": 9.0,
+          "always_text_coord": 64.0,
+          "always_dual_view": 2.0,
+          "oracle": 72.0,
+          "calibrated": 64.0,
+          "paired_uplift": 64.0,
+          "none": 23.0
+        },
+        "2": {
+          "always_none": 64.0,
+          "always_box6": 30.0,
+          "always_arrow": 50.0,
+          "always_text_coord": 84.0,
+          "always_dual_view": 31.0,
+          "oracle": 95.0,
+          "calibrated": 84.0,
+          "paired_uplift": 84.0,
+          "none": 64.0
+        },
+        "3": {
+          "always_none": 74.0,
+          "always_box6": 77.0,
+          "always_arrow": 69.0,
+          "always_text_coord": 85.0,
+          "always_dual_view": 38.0,
+          "oracle": 94.0,
+          "calibrated": 82.0,
+          "paired_uplift": 82.0,
+          "none": 74.0
+        },
+        "4": {
+          "always_none": 76.0,
+          "always_box6": 84.0,
+          "always_arrow": 81.0,
+          "always_text_coord": 94.0,
+          "always_dual_view": 65.0,
+          "oracle": 96.0,
+          "calibrated": 94.0,
+          "paired_uplift": 94.0,
+          "none": 76.0
+        },
+        "6": {
+          "always_none": 92.0,
+          "always_box6": 98.0,
+          "always_arrow": 88.0,
+          "always_text_coord": 88.0,
+          "always_dual_view": 84.0,
+          "oracle": 99.0,
+          "calibrated": 98.0,
+          "paired_uplift": 98.0,
+          "none": 92.0
+        },
+        "8": {
+          "always_none": 96.0,
+          "always_box6": 98.0,
+          "always_arrow": 92.0,
+          "always_text_coord": 94.0,
+          "always_dual_view": 85.0,
+          "oracle": 100.0,
+          "calibrated": 94.0,
+          "paired_uplift": 94.0,
+          "none": 96.0
+        }
+      },
+      "folds": {
+        "0": {
+          "NONE": 78.33,
+          "calibrated": 90.83,
+          "paired_uplift": 90.83,
+          "oracle": 97.5,
+          "always_none": 78.33,
+          "always_box6": 66.67,
+          "always_arrow": 67.5,
+          "always_text_coord": 90.83,
+          "always_dual_view": 49.17,
+          "geometry_only": 78.33
+        },
+        "1": {
+          "NONE": 62.5,
+          "calibrated": 84.17,
+          "paired_uplift": 84.17,
+          "oracle": 93.33,
+          "always_none": 62.5,
+          "always_box6": 60.83,
+          "always_arrow": 58.33,
+          "always_text_coord": 82.5,
+          "always_dual_view": 46.67,
+          "geometry_only": 62.5
+        },
+        "2": {
+          "NONE": 72.5,
+          "calibrated": 82.5,
+          "paired_uplift": 82.5,
+          "oracle": 87.5,
+          "always_none": 72.5,
+          "always_box6": 65.83,
+          "always_arrow": 68.33,
+          "always_text_coord": 81.67,
+          "always_dual_view": 51.67,
+          "geometry_only": 72.5
+        },
+        "3": {
+          "NONE": 73.33,
+          "calibrated": 85.0,
+          "paired_uplift": 85.0,
+          "oracle": 90.0,
+          "always_none": 73.33,
+          "always_box6": 65.0,
+          "always_arrow": 65.0,
+          "always_text_coord": 82.5,
+          "always_dual_view": 53.33,
+          "geometry_only": 73.33
+        },
+        "4": {
+          "NONE": 67.5,
+          "calibrated": 87.5,
+          "paired_uplift": 87.5,
+          "oracle": 95.0,
+          "always_none": 67.5,
+          "always_box6": 64.17,
+          "always_arrow": 65.0,
+          "always_text_coord": 86.67,
+          "always_dual_view": 53.33,
+          "geometry_only": 67.5
+        }
+      }
+    },
+    "qwen25vl_3b": {
+      "scenes": 600,
+      "bins": {
+        "1": {
+          "always_none": 9.0,
+          "always_box6": 0.0,
+          "always_arrow": 3.0,
+          "always_text_coord": 36.0,
+          "always_dual_view": 0.0,
+          "oracle": 38.0,
+          "calibrated": 36.0,
+          "paired_uplift": 36.0,
+          "none": 9.0
+        },
+        "2": {
+          "always_none": 55.0,
+          "always_box6": 3.0,
+          "always_arrow": 43.0,
+          "always_text_coord": 98.0,
+          "always_dual_view": 37.0,
+          "oracle": 99.0,
+          "calibrated": 98.0,
+          "paired_uplift": 98.0,
+          "none": 55.0
+        },
+        "3": {
+          "always_none": 63.0,
+          "always_box6": 17.0,
+          "always_arrow": 55.0,
+          "always_text_coord": 96.0,
+          "always_dual_view": 44.0,
+          "oracle": 97.0,
+          "calibrated": 96.0,
+          "paired_uplift": 96.0,
+          "none": 63.0
+        },
+        "4": {
+          "always_none": 84.0,
+          "always_box6": 43.0,
+          "always_arrow": 73.0,
+          "always_text_coord": 98.0,
+          "always_dual_view": 71.0,
+          "oracle": 98.0,
+          "calibrated": 98.0,
+          "paired_uplift": 98.0,
+          "none": 84.0
+        },
+        "6": {
+          "always_none": 95.0,
+          "always_box6": 74.0,
+          "always_arrow": 85.0,
+          "always_text_coord": 99.0,
+          "always_dual_view": 82.0,
+          "oracle": 100.0,
+          "calibrated": 96.0,
+          "paired_uplift": 96.0,
+          "none": 95.0
+        },
+        "8": {
+          "always_none": 89.0,
+          "always_box6": 72.0,
+          "always_arrow": 93.0,
+          "always_text_coord": 100.0,
+          "always_dual_view": 84.0,
+          "oracle": 100.0,
+          "calibrated": 100.0,
+          "paired_uplift": 100.0,
+          "none": 89.0
+        }
+      },
+      "folds": {
+        "0": {
+          "NONE": 73.33,
+          "calibrated": 86.67,
+          "paired_uplift": 86.67,
+          "oracle": 87.5,
+          "always_none": 73.33,
+          "always_box6": 35.0,
+          "always_arrow": 60.0,
+          "always_text_coord": 86.67,
+          "always_dual_view": 60.0,
+          "geometry_only": 73.33
+        },
+        "1": {
+          "NONE": 66.67,
+          "calibrated": 91.67,
+          "paired_uplift": 91.67,
+          "oracle": 91.67,
+          "always_none": 66.67,
+          "always_box6": 38.33,
+          "always_arrow": 57.5,
+          "always_text_coord": 91.67,
+          "always_dual_view": 49.17,
+          "geometry_only": 66.67
+        },
+        "2": {
+          "NONE": 60.83,
+          "calibrated": 85.0,
+          "paired_uplift": 85.0,
+          "oracle": 89.17,
+          "always_none": 60.83,
+          "always_box6": 34.17,
+          "always_arrow": 61.67,
+          "always_text_coord": 87.5,
+          "always_dual_view": 53.33,
+          "geometry_only": 60.83
+        },
+        "3": {
+          "NONE": 65.83,
+          "calibrated": 87.5,
+          "paired_uplift": 87.5,
+          "oracle": 88.33,
+          "always_none": 65.83,
+          "always_box6": 34.17,
+          "always_arrow": 60.83,
+          "always_text_coord": 87.5,
+          "always_dual_view": 55.0,
+          "geometry_only": 65.83
+        },
+        "4": {
+          "NONE": 62.5,
+          "calibrated": 85.83,
+          "paired_uplift": 85.83,
+          "oracle": 86.67,
+          "always_none": 62.5,
+          "always_box6": 32.5,
+          "always_arrow": 53.33,
+          "always_text_coord": 85.83,
+          "always_dual_view": 47.5,
+          "geometry_only": 62.5
+        }
+      }
+    },
+    "qwen25vl_7b": {
+      "scenes": 600,
+      "bins": {
+        "1": {
+          "always_none": 0.0,
+          "always_box6": 0.0,
+          "always_arrow": 8.0,
+          "always_text_coord": 23.0,
+          "always_dual_view": 9.0,
+          "oracle": 33.0,
+          "calibrated": 23.0,
+          "paired_uplift": 23.0,
+          "none": 0.0
+        },
+        "2": {
+          "always_none": 59.0,
+          "always_box6": 24.0,
+          "always_arrow": 54.0,
+          "always_text_coord": 97.0,
+          "always_dual_view": 71.0,
+          "oracle": 100.0,
+          "calibrated": 97.0,
+          "paired_uplift": 97.0,
+          "none": 59.0
+        },
+        "3": {
+          "always_none": 70.0,
+          "always_box6": 31.0,
+          "always_arrow": 60.0,
+          "always_text_coord": 93.0,
+          "always_dual_view": 78.0,
+          "oracle": 98.0,
+          "calibrated": 93.0,
+          "paired_uplift": 93.0,
+          "none": 70.0
+        },
+        "4": {
+          "always_none": 67.0,
+          "always_box6": 52.0,
+          "always_arrow": 66.0,
+          "always_text_coord": 96.0,
+          "always_dual_view": 95.0,
+          "oracle": 98.0,
+          "calibrated": 96.0,
+          "paired_uplift": 96.0,
+          "none": 67.0
+        },
+        "6": {
+          "always_none": 96.0,
+          "always_box6": 85.0,
+          "always_arrow": 94.0,
+          "always_text_coord": 100.0,
+          "always_dual_view": 91.0,
+          "oracle": 100.0,
+          "calibrated": 100.0,
+          "paired_uplift": 100.0,
+          "none": 96.0
+        },
+        "8": {
+          "always_none": 93.0,
+          "always_box6": 88.0,
+          "always_arrow": 92.0,
+          "always_text_coord": 100.0,
+          "always_dual_view": 95.0,
+          "oracle": 100.0,
+          "calibrated": 100.0,
+          "paired_uplift": 100.0,
+          "none": 93.0
+        }
+      },
+      "folds": {
+        "0": {
+          "NONE": 69.17,
+          "calibrated": 86.67,
+          "paired_uplift": 86.67,
+          "oracle": 89.17,
+          "always_none": 69.17,
+          "always_box6": 45.0,
+          "always_arrow": 65.83,
+          "always_text_coord": 86.67,
+          "always_dual_view": 76.67,
+          "geometry_only": 69.17
+        },
+        "1": {
+          "NONE": 64.17,
+          "calibrated": 84.17,
+          "paired_uplift": 84.17,
+          "oracle": 85.83,
+          "always_none": 64.17,
+          "always_box6": 50.0,
+          "always_arrow": 60.83,
+          "always_text_coord": 84.17,
+          "always_dual_view": 71.67,
+          "geometry_only": 64.17
+        },
+        "2": {
+          "NONE": 60.0,
+          "calibrated": 84.17,
+          "paired_uplift": 84.17,
+          "oracle": 90.0,
+          "always_none": 60.0,
+          "always_box6": 42.5,
+          "always_arrow": 59.17,
+          "always_text_coord": 84.17,
+          "always_dual_view": 74.17,
+          "geometry_only": 60.0
+        },
+        "3": {
+          "NONE": 67.5,
+          "calibrated": 85.83,
+          "paired_uplift": 85.83,
+          "oracle": 87.5,
+          "always_none": 67.5,
+          "always_box6": 51.67,
+          "always_arrow": 69.17,
+          "always_text_coord": 85.83,
+          "always_dual_view": 70.83,
+          "geometry_only": 67.5
+        },
+        "4": {
+          "NONE": 60.0,
+          "calibrated": 83.33,
+          "paired_uplift": 83.33,
+          "oracle": 88.33,
+          "always_none": 60.0,
+          "always_box6": 44.17,
+          "always_arrow": 56.67,
+          "always_text_coord": 83.33,
+          "always_dual_view": 72.5,
+          "geometry_only": 60.0
+        }
+      }
+    },
+    "qwen3vl_4b": {
+      "scenes": 600,
+      "bins": {
+        "1": {
+          "always_none": 14.0,
+          "always_box6": 0.0,
+          "always_arrow": 13.0,
+          "always_text_coord": 37.0,
+          "always_dual_view": 2.0,
+          "oracle": 48.0,
+          "calibrated": 37.0,
+          "paired_uplift": 37.0,
+          "none": 14.0
+        },
+        "2": {
+          "always_none": 57.0,
+          "always_box6": 8.0,
+          "always_arrow": 64.0,
+          "always_text_coord": 71.0,
+          "always_dual_view": 47.0,
+          "oracle": 89.0,
+          "calibrated": 71.0,
+          "paired_uplift": 71.0,
+          "none": 57.0
+        },
+        "3": {
+          "always_none": 72.0,
+          "always_box6": 21.0,
+          "always_arrow": 68.0,
+          "always_text_coord": 77.0,
+          "always_dual_view": 60.0,
+          "oracle": 87.0,
+          "calibrated": 77.0,
+          "paired_uplift": 77.0,
+          "none": 72.0
+        },
+        "4": {
+          "always_none": 80.0,
+          "always_box6": 37.0,
+          "always_arrow": 81.0,
+          "always_text_coord": 88.0,
+          "always_dual_view": 78.0,
+          "oracle": 93.0,
+          "calibrated": 88.0,
+          "paired_uplift": 88.0,
+          "none": 80.0
+        },
+        "6": {
+          "always_none": 92.0,
+          "always_box6": 65.0,
+          "always_arrow": 97.0,
+          "always_text_coord": 94.0,
+          "always_dual_view": 84.0,
+          "oracle": 98.0,
+          "calibrated": 97.0,
+          "paired_uplift": 97.0,
+          "none": 92.0
+        },
+        "8": {
+          "always_none": 88.0,
+          "always_box6": 75.0,
+          "always_arrow": 90.0,
+          "always_text_coord": 84.0,
+          "always_dual_view": 94.0,
+          "oracle": 98.0,
+          "calibrated": 90.0,
+          "paired_uplift": 90.0,
+          "none": 88.0
+        }
+      },
+      "folds": {
+        "0": {
+          "NONE": 66.67,
+          "calibrated": 79.17,
+          "paired_uplift": 79.17,
+          "oracle": 90.83,
+          "always_none": 66.67,
+          "always_box6": 36.67,
+          "always_arrow": 71.67,
+          "always_text_coord": 77.5,
+          "always_dual_view": 61.67,
+          "geometry_only": 66.67
+        },
+        "1": {
+          "NONE": 63.33,
+          "calibrated": 74.17,
+          "paired_uplift": 74.17,
+          "oracle": 85.0,
+          "always_none": 63.33,
+          "always_box6": 35.83,
+          "always_arrow": 65.83,
+          "always_text_coord": 70.83,
+          "always_dual_view": 60.0,
+          "geometry_only": 63.33
+        },
+        "2": {
+          "NONE": 64.17,
+          "calibrated": 75.0,
+          "paired_uplift": 75.0,
+          "oracle": 81.67,
+          "always_none": 64.17,
+          "always_box6": 35.0,
+          "always_arrow": 67.5,
+          "always_text_coord": 75.0,
+          "always_dual_view": 60.83,
+          "geometry_only": 64.17
+        },
+        "3": {
+          "NONE": 75.83,
+          "calibrated": 79.17,
+          "paired_uplift": 79.17,
+          "oracle": 85.83,
+          "always_none": 75.83,
+          "always_box6": 27.5,
+          "always_arrow": 70.0,
+          "always_text_coord": 76.67,
+          "always_dual_view": 59.17,
+          "geometry_only": 75.83
+        },
+        "4": {
+          "NONE": 65.83,
+          "calibrated": 75.83,
+          "paired_uplift": 75.83,
+          "oracle": 84.17,
+          "always_none": 65.83,
+          "always_box6": 36.67,
+          "always_arrow": 69.17,
+          "always_text_coord": 75.83,
+          "always_dual_view": 62.5,
+          "geometry_only": 65.83
+        }
+      }
+    },
+    "qwen3vl_8b": {
+      "scenes": 600,
+      "bins": {
+        "1": {
+          "always_none": 29.0,
+          "always_box6": 0.0,
+          "always_arrow": 1.0,
+          "always_text_coord": 42.0,
+          "always_dual_view": 2.0,
+          "oracle": 44.0,
+          "calibrated": 42.0,
+          "paired_uplift": 42.0,
+          "none": 29.0
+        },
+        "2": {
+          "always_none": 83.0,
+          "always_box6": 21.0,
+          "always_arrow": 60.0,
+          "always_text_coord": 92.0,
+          "always_dual_view": 57.0,
+          "oracle": 97.0,
+          "calibrated": 92.0,
+          "paired_uplift": 92.0,
+          "none": 83.0
+        },
+        "3": {
+          "always_none": 92.0,
+          "always_box6": 46.0,
+          "always_arrow": 80.0,
+          "always_text_coord": 93.0,
+          "always_dual_view": 88.0,
+          "oracle": 97.0,
+          "calibrated": 92.0,
+          "paired_uplift": 92.0,
+          "none": 92.0
+        },
+        "4": {
+          "always_none": 92.0,
+          "always_box6": 75.0,
+          "always_arrow": 88.0,
+          "always_text_coord": 96.0,
+          "always_dual_view": 86.0,
+          "oracle": 99.0,
+          "calibrated": 96.0,
+          "paired_uplift": 96.0,
+          "none": 92.0
+        },
+        "6": {
+          "always_none": 98.0,
+          "always_box6": 84.0,
+          "always_arrow": 94.0,
+          "always_text_coord": 98.0,
+          "always_dual_view": 98.0,
+          "oracle": 98.0,
+          "calibrated": 98.0,
+          "paired_uplift": 98.0,
+          "none": 98.0
+        },
+        "8": {
+          "always_none": 100.0,
+          "always_box6": 93.0,
+          "always_arrow": 100.0,
+          "always_text_coord": 99.0,
+          "always_dual_view": 98.0,
+          "oracle": 100.0,
+          "calibrated": 100.0,
+          "paired_uplift": 100.0,
+          "none": 100.0
+        }
+      },
+      "folds": {
+        "0": {
+          "NONE": 86.67,
+          "calibrated": 90.0,
+          "paired_uplift": 90.0,
+          "oracle": 92.5,
+          "always_none": 86.67,
+          "always_box6": 55.0,
+          "always_arrow": 71.67,
+          "always_text_coord": 90.0,
+          "always_dual_view": 77.5,
+          "geometry_only": 86.67
+        },
+        "1": {
+          "NONE": 81.67,
+          "calibrated": 85.83,
+          "paired_uplift": 85.83,
+          "oracle": 88.33,
+          "always_none": 81.67,
+          "always_box6": 54.17,
+          "always_arrow": 67.5,
+          "always_text_coord": 85.83,
+          "always_dual_view": 67.5,
+          "geometry_only": 81.67
+        },
+        "2": {
+          "NONE": 80.83,
+          "calibrated": 86.67,
+          "paired_uplift": 86.67,
+          "oracle": 88.33,
+          "always_none": 80.83,
+          "always_box6": 51.67,
+          "always_arrow": 70.83,
+          "always_text_coord": 85.83,
+          "always_dual_view": 70.83,
+          "geometry_only": 80.83
+        },
+        "3": {
+          "NONE": 81.67,
+          "calibrated": 85.0,
+          "paired_uplift": 85.0,
+          "oracle": 87.5,
+          "always_none": 81.67,
+          "always_box6": 54.17,
+          "always_arrow": 72.5,
+          "always_text_coord": 85.83,
+          "always_dual_view": 70.0,
+          "geometry_only": 81.67
+        },
+        "4": {
+          "NONE": 80.83,
+          "calibrated": 85.83,
+          "paired_uplift": 85.83,
+          "oracle": 89.17,
+          "always_none": 80.83,
+          "always_box6": 50.83,
+          "always_arrow": 70.0,
+          "always_text_coord": 85.83,
+          "always_dual_view": 71.67,
+          "geometry_only": 80.83
+        }
+      }
+    },
+    "smolvlm2_2b": {
+      "scenes": 600,
+      "bins": {
+        "1": {
+          "always_none": 15.0,
+          "always_box6": 0.0,
+          "always_arrow": 0.0,
+          "always_text_coord": 13.0,
+          "always_dual_view": 1.0,
+          "oracle": 18.0,
+          "calibrated": 15.0,
+          "paired_uplift": 15.0,
+          "none": 15.0
+        },
+        "2": {
+          "always_none": 22.0,
+          "always_box6": 1.0,
+          "always_arrow": 9.0,
+          "always_text_coord": 26.0,
+          "always_dual_view": 4.0,
+          "oracle": 29.0,
+          "calibrated": 26.0,
+          "paired_uplift": 26.0,
+          "none": 22.0
+        },
+        "3": {
+          "always_none": 45.0,
+          "always_box6": 1.0,
+          "always_arrow": 15.0,
+          "always_text_coord": 45.0,
+          "always_dual_view": 10.0,
+          "oracle": 48.0,
+          "calibrated": 45.0,
+          "paired_uplift": 45.0,
+          "none": 45.0
+        },
+        "4": {
+          "always_none": 72.0,
+          "always_box6": 8.0,
+          "always_arrow": 32.0,
+          "always_text_coord": 75.0,
+          "always_dual_view": 33.0,
+          "oracle": 81.0,
+          "calibrated": 75.0,
+          "paired_uplift": 75.0,
+          "none": 72.0
+        },
+        "6": {
+          "always_none": 59.0,
+          "always_box6": 18.0,
+          "always_arrow": 38.0,
+          "always_text_coord": 67.0,
+          "always_dual_view": 25.0,
+          "oracle": 74.0,
+          "calibrated": 67.0,
+          "paired_uplift": 67.0,
+          "none": 59.0
+        },
+        "8": {
+          "always_none": 80.0,
+          "always_box6": 32.0,
+          "always_arrow": 58.0,
+          "always_text_coord": 81.0,
+          "always_dual_view": 31.0,
+          "oracle": 86.0,
+          "calibrated": 80.0,
+          "paired_uplift": 80.0,
+          "none": 80.0
+        }
+      },
+      "folds": {
+        "0": {
+          "NONE": 60.83,
+          "calibrated": 64.17,
+          "paired_uplift": 64.17,
+          "oracle": 65.83,
+          "always_none": 60.83,
+          "always_box6": 9.17,
+          "always_arrow": 26.67,
+          "always_text_coord": 63.33,
+          "always_dual_view": 17.5,
+          "geometry_only": 60.83
+        },
+        "1": {
+          "NONE": 50.83,
+          "calibrated": 54.17,
+          "paired_uplift": 54.17,
+          "oracle": 57.5,
+          "always_none": 50.83,
+          "always_box6": 9.17,
+          "always_arrow": 25.0,
+          "always_text_coord": 54.17,
+          "always_dual_view": 21.67,
+          "geometry_only": 50.83
+        },
+        "2": {
+          "NONE": 40.0,
+          "calibrated": 41.67,
+          "paired_uplift": 41.67,
+          "oracle": 50.0,
+          "always_none": 40.0,
+          "always_box6": 10.0,
+          "always_arrow": 19.17,
+          "always_text_coord": 42.5,
+          "always_dual_view": 14.17,
+          "geometry_only": 40.0
+        },
+        "3": {
+          "NONE": 49.17,
+          "calibrated": 51.67,
+          "paired_uplift": 51.67,
+          "oracle": 56.67,
+          "always_none": 49.17,
+          "always_box6": 12.5,
+          "always_arrow": 28.33,
+          "always_text_coord": 52.5,
+          "always_dual_view": 20.0,
+          "geometry_only": 49.17
+        },
+        "4": {
+          "NONE": 43.33,
+          "calibrated": 45.0,
+          "paired_uplift": 45.0,
+          "oracle": 50.0,
+          "always_none": 43.33,
+          "always_box6": 9.17,
+          "always_arrow": 27.5,
+          "always_text_coord": 43.33,
+          "always_dual_view": 13.33,
+          "geometry_only": 43.33
+        }
+      }
+    }
+  },
+  "macro_cross_fitted": {
+    "NONE": 63.85,
+    "always_arrow": 51.94,
+    "always_box6": 34.8,
+    "always_dual_view": 49.39,
+    "always_none": 63.85,
+    "always_text_coord": 70.2,
+    "calibrated": 73.59,
+    "geometry_only": 63.85,
+    "oracle": 79.72,
+    "paired_uplift": 73.59
+  },
+  "matched_population_comparison": {
+    "standard_tiny_1_to_8px": {
+      "NONE": 63.85,
+      "always_arrow": 51.94,
+      "always_box6": 34.8,
+      "always_dual_view": 49.39,
+      "always_none": 63.85,
+      "always_text_coord": 70.2,
+      "calibrated": 73.59,
+      "geometry_only": 63.85,
+      "oracle": 79.72,
+      "paired_uplift": 73.59
+    },
+    "large_target_16_to_80px": {
+      "always_none": 96.52,
+      "always_box6": 94.37,
+      "always_arrow": 96.26,
+      "always_text_coord": 95.59,
+      "always_pad16": 93.67,
+      "always_dual_view": 92.93,
+      "calibrated": 97.93,
+      "paired_uplift": 97.93,
+      "geometry_only": 95.67,
+      "oracle": 99.19
+    },
+    "interpretation": "Both populations use the same candidate-action definitions and scene-paired evaluation, but are separate experiments."
+  }
+}

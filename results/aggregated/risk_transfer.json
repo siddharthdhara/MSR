@@ -1,0 +1,234 @@
+{
+  "internvl3_2b": {
+    "lookup": {
+      "16": "NONE",
+      "48": "NONE",
+      "80": "NONE",
+      "32": "NONE",
+      "64": "NONE"
+    },
+    "datasets": {}
+  },
+  "internvl3_8b": {
+    "lookup": {
+      "16": "PAD16",
+      "48": "NONE",
+      "80": "NONE",
+      "32": "NONE",
+      "64": "NONE"
+    },
+    "datasets": {
+      "coco_smallcolor": {
+        "questions": 600,
+        "selected": {
+          "NONE": 600
+        },
+        "policy_accuracy": 70.0,
+        "none_accuracy": 70.0,
+        "delta_pp": 0.0
+      },
+      "treebench": {
+        "questions": 405,
+        "selected": {
+          "NONE": 405
+        },
+        "policy_accuracy": 43.46,
+        "none_accuracy": 43.46,
+        "delta_pp": 0.0
+      },
+      "vstarbench": {
+        "questions": 191,
+        "selected": {
+          "NONE": 191
+        },
+        "policy_accuracy": 69.63,
+        "none_accuracy": 69.63,
+        "delta_pp": 0.0
+      }
+    }
+  },
+  "llavaov_0.5b": {
+    "lookup": {
+      "16": "NONE",
+      "48": "ARROW",
+      "80": "ARROW",
+      "32": "TEXT_COORD",
+      "64": "NONE"
+    },
+    "datasets": {}
+  },
+  "llavaov_7b": {
+    "lookup": {
+      "16": "NONE",
+      "48": "BOX6",
+      "80": "BOX6",
+      "32": "BOX6",
+      "64": "BOX6"
+    },
+    "datasets": {
+      "coco_smallcolor": {
+        "questions": 600,
+        "selected": {
+          "NONE": 600
+        },
+        "policy_accuracy": 70.0,
+        "none_accuracy": 70.0,
+        "delta_pp": 0.0
+      },
+      "treebench": {
+        "questions": 405,
+        "selected": {
+          "NONE": 405
+        },
+        "policy_accuracy": 39.26,
+        "none_accuracy": 39.26,
+        "delta_pp": 0.0
+      },
+      "vstarbench": {
+        "questions": 191,
+        "selected": {
+          "NONE": 191
+        },
+        "policy_accuracy": 70.68,
+        "none_accuracy": 70.68,
+        "delta_pp": 0.0
+      }
+    }
+  },
+  "qwen25vl_3b": {
+    "lookup": {
+      "16": "NONE",
+      "48": "NONE",
+      "80": "NONE",
+      "32": "NONE",
+      "64": "NONE"
+    },
+    "datasets": {
+      "coco_smallcolor": {
+        "questions": 600,
+        "selected": {
+          "NONE": 600
+        },
+        "policy_accuracy": 69.83,
+        "none_accuracy": 69.83,
+        "delta_pp": 0.0
+      },
+      "treebench": {
+        "questions": 405,
+        "selected": {
+          "NONE": 405
+        },
+        "policy_accuracy": 40.0,
+        "none_accuracy": 40.0,
+        "delta_pp": 0.0
+      },
+      "vstarbench": {
+        "questions": 191,
+        "selected": {
+          "NONE": 191
+        },
+        "policy_accuracy": 71.2,
+        "none_accuracy": 71.2,
+        "delta_pp": 0.0
+      }
+    }
+  },
+  "qwen25vl_7b": {
+    "lookup": {
+      "16": "NONE",
+      "48": "NONE",
+      "80": "NONE",
+      "32": "NONE",
+      "64": "NONE"
+    },
+    "datasets": {
+      "coco_smallcolor": {
+        "questions": 600,
+        "selected": {
+          "NONE": 600
+        },
+        "policy_accuracy": 72.83,
+        "none_accuracy": 72.83,
+        "delta_pp": 0.0
+      },
+      "treebench": {
+        "questions": 405,
+        "selected": {
+          "NONE": 405
+        },
+        "policy_accuracy": 40.99,
+        "none_accuracy": 40.99,
+        "delta_pp": 0.0
+      },
+      "vstarbench": {
+        "questions": 191,
+        "selected": {
+          "NONE": 191
+        },
+        "policy_accuracy": 72.25,
+        "none_accuracy": 72.25,
+        "delta_pp": 0.0
+      }
+    }
+  },
+  "qwen3vl_4b": {
+    "lookup": {
+      "16": "ARROW",
+      "48": "NONE",
+      "80": "NONE",
+      "32": "NONE",
+      "64": "NONE"
+    },
+    "datasets": {
+      "coco_smallcolor": {
+        "questions": 600,
+        "selected": {
+          "ARROW": 567,
+          "NONE": 33
+        },
+        "policy_accuracy": 74.5,
+        "none_accuracy": 74.17,
+        "delta_pp": 0.33
+      },
+      "treebench": {
+        "questions": 405,
+        "selected": {
+          "ARROW": 312,
+          "NONE": 93
+        },
+        "policy_accuracy": 44.94,
+        "none_accuracy": 43.21,
+        "delta_pp": 1.73
+      },
+      "vstarbench": {
+        "questions": 191,
+        "selected": {
+          "ARROW": 191
+        },
+        "policy_accuracy": 81.68,
+        "none_accuracy": 76.44,
+        "delta_pp": 5.24
+      }
+    }
+  },
+  "qwen3vl_8b": {
+    "lookup": {
+      "16": "NONE",
+      "48": "NONE",
+      "80": "NONE",
+      "32": "NONE",
+      "64": "NONE"
+    },
+    "datasets": {}
+  },
+  "smolvlm2_2b": {
+    "lookup": {
+      "16": "NONE",
+      "48": "ARROW",
+      "80": "NONE",
+      "32": "NONE",
+      "64": "NONE"
+    },
+    "datasets": {}
+  }
+}

@@ -20,8 +20,9 @@ def question(pred: str, seed: int) -> str:
     q, q2 = QS[pred]; k = seed % 3
     return q if k == 0 else (f"Look at the image. {q2} Answer with a single color word." if k == 1 else f"{q2} Reply with one colour word.")
 
-def make(seed: int):
+def make(seed: int, size_choices: list[int] | None = None):
     rng = random.Random(10_000 + seed)
+    sizes = SIZES if size_choices is None else size_choices
     for _ in range(500):
         n = rng.choice([3, 3, 4, 5]); objs = []; cols = [rng.choice(COLS) for _ in range(n)]
         for k in range(n):
@@ -33,7 +34,7 @@ def make(seed: int):
         base = Scene(f"rand-{seed}", 512, 512, objs); pred = rng.choice(list(PREDICATES)); p = PREDICATES[pred]
         w = p.unique_object(base)
         if w is None: continue
-        size = SIZES[seed % len(SIZES)]; margin = rng.randint(15, 80)
+        size = sizes[seed % len(sizes)]; margin = rng.randint(15, 80)
         ext = {"leftmost": min(o.cx - o.size for o in objs), "rightmost": max(o.cx + o.size for o in objs), "topmost": min(o.cy - o.size for o in objs), "bottommost": max(o.cy + o.size for o in objs)}[pred]
         pos_main = {"leftmost": ext - margin - size, "rightmost": ext + margin + size, "topmost": ext - margin - size, "bottommost": ext + margin + size}[pred]
         if not (size + 6 <= pos_main <= 512 - size - 6): continue

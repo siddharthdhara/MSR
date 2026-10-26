@@ -20,9 +20,9 @@ Scenes are the first three in file order with a distinct predicate where Qwen2.5
 
 \paragraph{Contributions.}
 \begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
-\item \textbf{A controlled characterization of marker-induced erasure} on \num{abs.nmodels} VLMs and two synthetic benchmarks (ADS-Core, 208 matched cases; ADS-Scale, \num{adsscale.nscenes} random scenes, clustered inference by scene), with sentence-only, text-coordinate, arrow, dual-view and gap controls.
-\item \textbf{A token-geometry account}: held-out prediction of which marked answers break from size and distance in vision-token cells, plus activation patching and probing on Qwen2.5-VL, Qwen3-VL and InternVL3.
+\item \textbf{A controlled characterization of marker-induced answer disruption} on \num{abs.nmodels} VLMs and two synthetic benchmarks (ADS-Core, 208 matched cases; ADS-Scale, \num{adsscale.nscenes} random scenes, clustered inference by scene), with sentence-only, text-coordinate, arrow, dual-view and gap controls.
+\item \textbf{A qualified token-geometry account}: held-out prediction of which marked answers break from size and distance in vision-token cells, plus activation patching and probing on Qwen2.5-VL, Qwen3-VL and InternVL3. The probe result and mixed-token limit argue against claiming literal visual erasure.
 \item \textbf{Real-image evidence} on V*Bench, TreeBench~\cite{treebench} and a COCO-based small-object colour set, including a fixed-marker resizing study that isolates the size effect.
 \item \textbf{Mitigations and a placement rule}, evaluated by how much of the lost accuracy each recovers, with a candid account of where they fail.
-\item \textbf{The largest same-benchmark audit of 2024--2026 visual-search methods we are aware of} (\num{audit.nmethods} methods, matched controls, 0 errors), a falsified collision hypothesis, and a reproducible artifact.
+\item \textbf{A same-benchmark audit} of \num{audit.nmethods} published 2024--2026 visual-search methods with matched controls, together with a reproducible artifact; we make no claim that generic marker fragility or routing is first.
 \end{itemize}

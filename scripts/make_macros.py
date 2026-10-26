@@ -162,7 +162,7 @@ AM = J("audit_methods.json")
 if AM:
     rows = AM["rows"]; meth = [r for r in rows if r["method"] != "V*/SEAL (search forced)"]; put("audit.nmethods", str(len(meth)))
     wc = [r for r in meth if "control" in r]; put("audit.nwithctl", str(len(wc)))
-    put("audit.nsigpos", str(sum(r["p"] < 0.05 and r["only_method"] > r["only_control"] for r in wc))); put("audit.nsigneg", str(sum(r["p"] < 0.05 and r["only_method"] < r["only_control"] for r in wc)))
+    put("audit.nsigpos", str(sum(r.get("p_holm", 1) < 0.05 and r["only_method"] > r["only_control"] for r in wc))); put("audit.nsigneg", str(sum(r.get("p_holm", 1) < 0.05 and r["only_method"] < r["only_control"] for r in wc)))
     byname = {r["method"]: r for r in rows}
     if "DyFo" in byname: put("audit.dyfo.ctl", str(byname["DyFo"]["k_hc_ctl"])); put("audit.dyfo.m", str(byname["DyFo"]["k_hc"]))
     put("audit.minio3.n", str(byname["Mini-o3"]["n_rows"])) if "Mini-o3" in byname else None

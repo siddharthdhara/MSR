@@ -7,8 +7,10 @@ The drop is Holm-significant for \num{core.nsig.tiny} of \num{abs.nmodels} model
 For the 16-pixel decoys (supplement) a gap box leaves accuracy essentially unchanged for the seven larger models (median \num{core.none.large.med7}\% $\to$ \num{core.box.large.med7}\%); a box \emph{on} the edge hurts them (median \num{core.thin.large.med7}\%), and the two smallest models drop under any box.
 
 \begin{table}[!tbp]
-\centering\scriptsize
-\input{../results/tables/table_marker_size_small_compact.tex}
+\centering
+\resizebox{\linewidth}{!}{%
+\input{../results/tables/table_marker_size_small_compact.tex}%
+}
 \caption{\textbf{ADS-Core, 4-pixel decoys:} correct rate (\%) of nine VLMs by marker condition ($n{=}52$ cases each; $^{*}$ Holm-significant vs.\ no marker, exact McNemar). All markers refer to the answer-bearing object.
 \emph{Sent.} keeps the marker sentence and draws nothing; \emph{Box 6/32} are $2$\,px outlines at that gap in px; SAM3-mark results are in the supplement; \emph{Text hint} states the object's approximate pixel position. Source: \texttt{results/aggregated/marker\_study\_by\_size.json}.}
 \label{tab:core-tiny}
@@ -16,7 +18,7 @@ For the 16-pixel decoys (supplement) a gap box leaves accuracy essentially uncha
 
 \paragraph{Two failure modes.} Fig.~\ref{fig:fm} classifies the answers on the 4-pixel ADS-Scale scenes. The 6\,px box turns correct answers into two different errors. Some models revert to the \emph{stale} answer, as if the decoy were not there
 (LLaVA-OV-0.5B \num{fm.stale.llava05}\%, Qwen2.5-VL-3B \num{fm.stale.q25}\%). Others answer with the \emph{marker's colour}: the Qwen3-VL models name magenta, pink or purple in \num{fm.marker.q3.lo}--\num{fm.marker.q3.hi}\% of box-marked answers, so the marker, not the decoy, becomes the object the question picks out
-(for \num{fm.nmajority.marker} of \num{fm.n} models this is the commonest error). We therefore speak of the marker \emph{erasing or capturing} the referent; both lose the correct answer.
+(for \num{fm.nmajority.marker} of \num{fm.n} models this is the commonest error). We therefore distinguish stale-evidence and marker-capture failures; both lose the correct answer without implying that the underlying object representation is literally erased.
 
 \paragraph{Controls.} The marker sentence alone moves accuracy by a median of \num{core.sent.tiny.delta} points (individual models \num{core.sent.tiny.dmin} to \num{core.sent.tiny.dmax}), far less than the drawing itself. A text hint with the object's coordinates helps several models (largest: LLaVA-OV-7B \num{core.text.llavaov7}\% vs.\ \num{core.none.llavaov7}\%) but not InternVL3-8B (\num{core.text.ivl8}\% vs.\ \num{core.none.ivl8}\%), a model-dependence we revisit in Section~\ref{sec:fixes}.
 

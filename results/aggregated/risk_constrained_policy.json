@@ -1,0 +1,495 @@
+{
+  "internvl3_2b": {
+    "folds": [
+      {
+        "fold": 0,
+        "accuracy": 96.67,
+        "none_accuracy": 96.67,
+        "intervention_rate": 20.0,
+        "selected": {
+          "NONE": 96,
+          "DUAL_VIEW": 24
+        }
+      },
+      {
+        "fold": 1,
+        "accuracy": 95.83,
+        "none_accuracy": 97.5,
+        "intervention_rate": 40.0,
+        "selected": {
+          "NONE": 72,
+          "BOX6": 24,
+          "DUAL_VIEW": 24
+        }
+      },
+      {
+        "fold": 2,
+        "accuracy": 99.17,
+        "none_accuracy": 98.33,
+        "intervention_rate": 20.0,
+        "selected": {
+          "NONE": 96,
+          "DUAL_VIEW": 24
+        }
+      },
+      {
+        "fold": 3,
+        "accuracy": 95.83,
+        "none_accuracy": 96.67,
+        "intervention_rate": 40.0,
+        "selected": {
+          "NONE": 72,
+          "BOX6": 24,
+          "DUAL_VIEW": 24
+        }
+      },
+      {
+        "fold": 4,
+        "accuracy": 98.33,
+        "none_accuracy": 99.17,
+        "intervention_rate": 60.0,
+        "selected": {
+          "NONE": 48,
+          "BOX6": 48,
+          "DUAL_VIEW": 24
+        }
+      }
+    ]
+  },
+  "internvl3_8b": {
+    "folds": [
+      {
+        "fold": 0,
+        "accuracy": 99.17,
+        "none_accuracy": 99.17,
+        "intervention_rate": 40.0,
+        "selected": {
+          "NONE": 72,
+          "BOX6": 24,
+          "PAD16": 24
+        }
+      },
+      {
+        "fold": 1,
+        "accuracy": 100.0,
+        "none_accuracy": 98.33,
+        "intervention_rate": 40.0,
+        "selected": {
+          "NONE": 72,
+          "BOX6": 24,
+          "PAD16": 24
+        }
+      },
+      {
+        "fold": 2,
+        "accuracy": 100.0,
+        "none_accuracy": 100.0,
+        "intervention_rate": 40.0,
+        "selected": {
+          "NONE": 72,
+          "BOX6": 24,
+          "PAD16": 24
+        }
+      },
+      {
+        "fold": 3,
+        "accuracy": 99.17,
+        "none_accuracy": 98.33,
+        "intervention_rate": 20.0,
+        "selected": {
+          "NONE": 96,
+          "PAD16": 24
+        }
+      },
+      {
+        "fold": 4,
+        "accuracy": 99.17,
+        "none_accuracy": 95.83,
+        "intervention_rate": 20.0,
+        "selected": {
+          "NONE": 96,
+          "PAD16": 24
+        }
+      }
+    ]
+  },
+  "llavaov_0.5b": {
+    "folds": [
+      {
+        "fold": 0,
+        "accuracy": 91.67,
+        "none_accuracy": 90.0,
+        "intervention_rate": 60.0,
+        "selected": {
+          "NONE": 48,
+          "ARROW": 48,
+          "TEXT_COORD": 24
+        }
+      },
+      {
+        "fold": 1,
+        "accuracy": 92.5,
+        "none_accuracy": 90.83,
+        "intervention_rate": 80.0,
+        "selected": {
+          "NONE": 24,
+          "ARROW": 48,
+          "TEXT_COORD": 48
+        }
+      },
+      {
+        "fold": 2,
+        "accuracy": 92.5,
+        "none_accuracy": 90.83,
+        "intervention_rate": 40.0,
+        "selected": {
+          "NONE": 72,
+          "ARROW": 48
+        }
+      },
+      {
+        "fold": 3,
+        "accuracy": 92.5,
+        "none_accuracy": 92.5,
+        "intervention_rate": 60.0,
+        "selected": {
+          "NONE": 48,
+          "ARROW": 48,
+          "TEXT_COORD": 24
+        }
+      },
+      {
+        "fold": 4,
+        "accuracy": 94.17,
+        "none_accuracy": 90.83,
+        "intervention_rate": 60.0,
+        "selected": {
+          "NONE": 48,
+          "ARROW": 48,
+          "TEXT_COORD": 24
+        }
+      }
+    ]
+  },
+  "llavaov_7b": {
+    "folds": [
+      {
+        "fold": 0,
+        "accuracy": 96.67,
+        "none_accuracy": 87.5,
+        "intervention_rate": 80.0,
+        "selected": {
+          "NONE": 24,
+          "BOX6": 96
+        }
+      },
+      {
+        "fold": 1,
+        "accuracy": 98.33,
+        "none_accuracy": 92.5,
+        "intervention_rate": 80.0,
+        "selected": {
+          "NONE": 24,
+          "BOX6": 96
+        }
+      },
+      {
+        "fold": 2,
+        "accuracy": 97.5,
+        "none_accuracy": 85.83,
+        "intervention_rate": 80.0,
+        "selected": {
+          "NONE": 24,
+          "BOX6": 96
+        }
+      },
+      {
+        "fold": 3,
+        "accuracy": 96.67,
+        "none_accuracy": 87.5,
+        "intervention_rate": 80.0,
+        "selected": {
+          "NONE": 24,
+          "BOX6": 96
+        }
+      },
+      {
+        "fold": 4,
+        "accuracy": 97.5,
+        "none_accuracy": 85.83,
+        "intervention_rate": 80.0,
+        "selected": {
+          "NONE": 24,
+          "BOX6": 72,
+          "PAD16": 24
+        }
+      }
+    ]
+  },
+  "qwen25vl_3b": {
+    "folds": [
+      {
+        "fold": 0,
+        "accuracy": 100.0,
+        "none_accuracy": 100.0,
+        "intervention_rate": 0.0,
+        "selected": {
+          "NONE": 120
+        }
+      },
+      {
+        "fold": 1,
+        "accuracy": 100.0,
+        "none_accuracy": 100.0,
+        "intervention_rate": 0.0,
+        "selected": {
+          "NONE": 120
+        }
+      },
+      {
+        "fold": 2,
+        "accuracy": 99.17,
+        "none_accuracy": 99.17,
+        "intervention_rate": 0.0,
+        "selected": {
+          "NONE": 120
+        }
+      },
+      {
+        "fold": 3,
+        "accuracy": 100.0,
+        "none_accuracy": 100.0,
+        "intervention_rate": 0.0,
+        "selected": {
+          "NONE": 120
+        }
+      },
+      {
+        "fold": 4,
+        "accuracy": 100.0,
+        "none_accuracy": 100.0,
+        "intervention_rate": 0.0,
+        "selected": {
+          "NONE": 120
+        }
+      }
+    ]
+  },
+  "qwen25vl_7b": {
+    "folds": [
+      {
+        "fold": 0,
+        "accuracy": 98.33,
+        "none_accuracy": 98.33,
+        "intervention_rate": 0.0,
+        "selected": {
+          "NONE": 120
+        }
+      },
+      {
+        "fold": 1,
+        "accuracy": 100.0,
+        "none_accuracy": 100.0,
+        "intervention_rate": 20.0,
+        "selected": {
+          "NONE": 96,
+          "TEXT_COORD": 24
+        }
+      },
+      {
+        "fold": 2,
+        "accuracy": 100.0,
+        "none_accuracy": 100.0,
+        "intervention_rate": 20.0,
+        "selected": {
+          "NONE": 96,
+          "TEXT_COORD": 24
+        }
+      },
+      {
+        "fold": 3,
+        "accuracy": 100.0,
+        "none_accuracy": 100.0,
+        "intervention_rate": 20.0,
+        "selected": {
+          "NONE": 96,
+          "TEXT_COORD": 24
+        }
+      },
+      {
+        "fold": 4,
+        "accuracy": 99.17,
+        "none_accuracy": 99.17,
+        "intervention_rate": 20.0,
+        "selected": {
+          "NONE": 96,
+          "TEXT_COORD": 24
+        }
+      }
+    ]
+  },
+  "qwen3vl_4b": {
+    "folds": [
+      {
+        "fold": 0,
+        "accuracy": 99.17,
+        "none_accuracy": 98.33,
+        "intervention_rate": 20.0,
+        "selected": {
+          "NONE": 96,
+          "ARROW": 24
+        }
+      },
+      {
+        "fold": 1,
+        "accuracy": 100.0,
+        "none_accuracy": 99.17,
+        "intervention_rate": 20.0,
+        "selected": {
+          "NONE": 96,
+          "ARROW": 24
+        }
+      },
+      {
+        "fold": 2,
+        "accuracy": 99.17,
+        "none_accuracy": 100.0,
+        "intervention_rate": 20.0,
+        "selected": {
+          "NONE": 96,
+          "BOX6": 24
+        }
+      },
+      {
+        "fold": 3,
+        "accuracy": 98.33,
+        "none_accuracy": 100.0,
+        "intervention_rate": 20.0,
+        "selected": {
+          "NONE": 96,
+          "PAD16": 24
+        }
+      },
+      {
+        "fold": 4,
+        "accuracy": 99.17,
+        "none_accuracy": 98.33,
+        "intervention_rate": 20.0,
+        "selected": {
+          "NONE": 96,
+          "ARROW": 24
+        }
+      }
+    ]
+  },
+  "qwen3vl_8b": {
+    "folds": [
+      {
+        "fold": 0,
+        "accuracy": 99.17,
+        "none_accuracy": 99.17,
+        "intervention_rate": 0.0,
+        "selected": {
+          "NONE": 120
+        }
+      },
+      {
+        "fold": 1,
+        "accuracy": 100.0,
+        "none_accuracy": 100.0,
+        "intervention_rate": 0.0,
+        "selected": {
+          "NONE": 120
+        }
+      },
+      {
+        "fold": 2,
+        "accuracy": 100.0,
+        "none_accuracy": 100.0,
+        "intervention_rate": 0.0,
+        "selected": {
+          "NONE": 120
+        }
+      },
+      {
+        "fold": 3,
+        "accuracy": 100.0,
+        "none_accuracy": 100.0,
+        "intervention_rate": 0.0,
+        "selected": {
+          "NONE": 120
+        }
+      },
+      {
+        "fold": 4,
+        "accuracy": 100.0,
+        "none_accuracy": 100.0,
+        "intervention_rate": 0.0,
+        "selected": {
+          "NONE": 120
+        }
+      }
+    ]
+  },
+  "smolvlm2_2b": {
+    "folds": [
+      {
+        "fold": 0,
+        "accuracy": 96.67,
+        "none_accuracy": 96.67,
+        "intervention_rate": 20.0,
+        "selected": {
+          "NONE": 96,
+          "ARROW": 24
+        }
+      },
+      {
+        "fold": 1,
+        "accuracy": 95.83,
+        "none_accuracy": 95.83,
+        "intervention_rate": 20.0,
+        "selected": {
+          "NONE": 96,
+          "ARROW": 24
+        }
+      },
+      {
+        "fold": 2,
+        "accuracy": 95.83,
+        "none_accuracy": 95.83,
+        "intervention_rate": 0.0,
+        "selected": {
+          "NONE": 120
+        }
+      },
+      {
+        "fold": 3,
+        "accuracy": 98.33,
+        "none_accuracy": 98.33,
+        "intervention_rate": 0.0,
+        "selected": {
+          "NONE": 120
+        }
+      },
+      {
+        "fold": 4,
+        "accuracy": 96.67,
+        "none_accuracy": 96.67,
+        "intervention_rate": 20.0,
+        "selected": {
+          "NONE": 96,
+          "ARROW": 24
+        }
+      }
+    ]
+  },
+  "_summary": {
+    "scenes": 5400,
+    "delta_pp": 1.31,
+    "paired_bootstrap_95_ci_pp": [
+      0.96,
+      1.69
+    ],
+    "positive_delta_fraction": 0.0159
+  }
+}

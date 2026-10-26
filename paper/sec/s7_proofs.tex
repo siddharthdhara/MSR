@@ -11,3 +11,14 @@ By construction $o_\delta$ is the unique $R_q$-extremal object of $G'$. If $o_\d
 answer is $a^{\star}$. If $o_\delta\notin D$, the extremum over $D\subseteq G$ is a pre-edit object, whose colour is $a_{\mathrm{stale}}$ whenever it is the pre-edit winner, so the answer is \textsc{stale}
 (or \textsc{other} if some other object is returned).
 
+\paragraph{Selective routing utility.}
+For each fixed $(m,s)$, first form
+$\mathcal F_{m,s}=\{a\in A_{\rm int}:\hat\tau_{m,s}(a)\ge\delta\}$.
+If this set is nonempty, the finite-set $\arg\max$ over $\mathcal F_{m,s}$ selects
+an action with utility
+$u(a)=\hat\tau_{m,s}(a)-\lambda C(a)$ at least that of every other feasible
+intervention. If it is empty, the explicit abstention action \textsc{none} is
+returned. Therefore the rule is optimal for the stated empirical constrained
+utility; it does not first select an infeasible utility maximizer and then reject
+it. This finite-sample bookkeeping result makes no claim that $\hat\tau$ equals
+population uplift.

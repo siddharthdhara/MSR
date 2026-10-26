@@ -3,9 +3,10 @@
 
 All methods were run on the 208 ADS-Core cases at their official default settings, with greedy decoding where the method allows a choice. The question text is the benchmark question; where a method's own prompt requires a multiple-choice letter, the answer format was changed to a single colour word.
 Controls come from the same checkpoint without the method's search stage where the released code allows it (column \emph{Control}); for the 7B RL-trained systems with no such switch we use the unmarked Qwen2.5-VL-7B answer on the same case (the base model they start from).
-The table lists correct answers on the 104 high-contrast cases (all methods score $0/104$ on near-background cases), the control's count, the discordant pairs (method-only / control-only correct, over all 208 cases) and the exact two-sided McNemar $p$ (uncorrected).
+The table lists correct answers on the 104 high-contrast cases (all methods score $0/104$ on near-background cases), the control's count, the discordant pairs (method-only / control-only correct, over all 208 cases), the exact two-sided McNemar $p$, and its Holm-adjusted value. The correction family contains the 22 matched-control comparisons; the forced-search V*/SEAL configuration is shown but excluded from the headline family because it is a separate configuration comparison.
 
 \input{../results/tables/table_audit_longtable.tex}
+\label{tab:audit-all}
 
 \paragraph{Deviations from the official pipelines (all listed in the released \texttt{LOCAL\_PATCHES.md} files).} Several methods were served with Hugging Face generation instead of the official vLLM or verl rollout (DeepEyes, AdaptVision, Mini-o3, Pixel Reasoner, VisionThink, Chain-of-Focus, DyFo's LMM). Thyme's sandbox runs with a write guard and a patched network call but not a network jail (no \texttt{unshare} privilege), and Thyme emitted no code on any of our prompts.
 DyFo's final multiple-choice answer was replaced by weighted voting over answer strings with the official reward weights. HiDe's attention extraction under sdpa was not verified to match the flash-attention mask. V*'s own pipeline never triggered its search stage on our images; forcing a search for ``\texttt{<predicate> object}'' gave $5/104$.
@@ -13,6 +14,7 @@ ViCrop and GRIT needed eager attention or an explicit \texttt{use\_cache} flag. 
 
 \paragraph{Candidates not run.} Table~\ref{tab:registry} lists every 2024--2026 candidate we found and its status. \emph{Not applicable} means the method is a dataset or diagnostic, needs a closed API, targets a different modality, or does not answer single-image questions.
 \input{../results/tables/table_registry.tex}
+\label{tab:registry}
 
 Figure~\ref{fig:qual-methods} shows these methods' answers on four representative scenes.
 

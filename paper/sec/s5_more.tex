@@ -44,13 +44,22 @@
 Figure~\ref{fig:gap} shows one scene's answers across box gaps directly, and Figure~\ref{fig:attn} checks whether markers reduce attention to the decoy's tokens (they do not).
 
 \paragraph{Decoy count and transitions (A06/A15), question types (A22).}
+\begin{table}[t]
+\centering
+\resizebox{\linewidth}{!}{%
 \input{../results/tables/table_a06_a22.tex}
+}
+\caption{Decoy-count transitions (A06/A15) and question-type accuracy (A22) for Qwen2.5-VL-3B and Qwen3-VL-4B.}
+\label{tab:a06-a22}
+\end{table}
 
 Table~\ref{tab:real} gives the full real-image transfer results (unmarked accuracies and Holm tests) behind the main paper's Figure~6.
 
 \begin{table*}[!t]
-\centering\small
-\input{../results/tables/table_realworld.tex}
+\centering
+\resizebox{\linewidth}{!}{%
+\input{../results/tables/table_realworld.tex}%
+}
 \caption{\textbf{Real-image transfer:} accuracy change (percentage points) versus no marker; first numeric column is the unmarked accuracy (\%). $^{*}$ Holm-significant (exact McNemar over the dataset's questions). Models that did not finish are omitted.}
 \label{tab:real}
 \end{table*}
@@ -91,6 +100,53 @@ Figure~\ref{fig:mech-full} gives the full per-architecture activation panels beh
 \caption{Placement guideline. Thresholds are approximate and come from the fixed-pixel study (the main paper's "Real images" section).}
 \label{alg:rule}
 \end{figure}
+
+\begin{figure}[t]
+\centering\small
+\fbox{\begin{minipage}{0.95\linewidth}
+\textbf{Algorithm 2: Leakage-controlled calibrated router.}\\[2pt]
+\textit{Input:} model $\pi$, target-size bin $s$, calibration scenes $D_{\rm cal}$.\\[1pt]
+1.\ Evaluate each candidate action on $D_{\rm cal}$, recording paired correctness and intervention cost.\\
+2.\ Form $\mathcal F_s=\{a:\hat\tau_s(a)\ge\delta\}$, excluding \textsc{none}; select the highest-scoring action in $\mathcal F_s$ after cost adjustment.\\
+3.\ Freeze this lookup table before evaluating the odd-indexed test scenes.\\
+4.\ If $\mathcal F_s$ is empty, abstain to \textsc{none}; otherwise apply the selected action. For high marker-risk geometry, replace a box with text coordinates.\\
+5.\ Report paired accuracy, intervention count, and the exact paired test against \textsc{none}.
+\end{minipage}}
+\caption{Model-specific routing procedure used for the held-out ADS-Scale result in the main paper. Calibration and evaluation scenes are disjoint.}
+\label{alg:router}
+\end{figure}
+
+\paragraph{Routing ablation.} The primary lookup uses the cost-adjusted empirical accuracy above. On the same fixed split, an uncertainty-aware lower-confidence-bound variant gives $+1.37$\,pp at $z{=}0.5$, $+1.19$\,pp at $z{=}1.0$, and $+1.04$\,pp at $z{=}1.5$, while the conservative $z{=}1.96$ version gives $0.00$\,pp. These variants are evaluated without changing the split or action costs; the point-estimate router remains the reported primary method.
+
+\paragraph{Paired-uplift safety layer.} The cross-fitted risk-constrained implementation is in \texttt{ads/risk\_constrained\_policy.py}, with results in \texttt{results/aggregated/risk\_constrained\_policy.json}. It fits on four folds and evaluates on the fifth, with fold assignment independent of the scene-size cycle. Across 5,400 held-out scenes and nine models it reaches 97.96\% versus 96.65\% for \textsc{none} (+1.31\,pp; paired bootstrap 95\% CI $[+0.96,+1.69]$), intervening on 28.44\% of scenes on average. Unlike the primary lookup, it selects an action from paired action-minus-\textsc{none} outcomes and abstains when the estimated uplift does not clear the safety margin.
+
+\paragraph{Tiny-object routing.} To test the router on the paper's actual 1--8\,px population, we reran the same candidate-action analysis on the standard ADS-Scale raw rows. Every model has all seven candidate actions for all 600 scenes. Five grouped folds keep every condition for a scene together; calibration never uses the held-out fold. The macro comparison is in Table~\ref{tab:tiny-large-router}: \textsc{none} reaches 63.85\%, text coordinates 70.20\%, calibrated routing 73.59\%, paired-uplift routing 73.59\%, and the per-scene oracle 79.72\%. The gain is therefore not confined to the large-target population, although it is model- and size-dependent. The raw rows do not contain confidence estimates, so a confidence-constrained policy is not reported for this population.
+
+\input{../results/tables/table_tiny_large_router.tex}
+
+\paragraph{Tiny-router uncertainty and policy identity.} The scene-clustered 95\% bootstrap interval for the calibrated router versus \textsc{none} is $[+8.83,+10.67]$\,pp; versus always text coordinates it is $[+2.69,+4.09]$\,pp. The corresponding model-only and size-only held-out policies reach 72.11\% and 73.11\%, compared with 73.59\% for model-and-size routing. In the prespecified three-comparison family, model-and-size versus size-only is $+0.48$\,pp (CI $[+0.07,+0.89]$\,pp; Holm-adjusted exact McNemar $p=0.0221$), versus model-only is $+1.48$\,pp (CI $[+0.94,+2.02]$\,pp), and model-only versus size-only is $-1.00$\,pp (CI $[-1.41,-0.59]$\,pp). These intervals resample the 600 shared scene clusters and condition on the cross-fitted policies; they do not include refitting uncertainty. The calibrated and paired-uplift policies select the same action on 99.6\% of model--fold--size lookups and have the same macro accuracy; this is expected because paired uplift subtracts the same \textsc{none} outcome from each candidate action. We therefore interpret paired uplift as a safety-oriented formulation, not as an independent accuracy gain.
+
+\paragraph{Risk--coverage frontier.} The complete margin sweep is in \texttt{results/aggregated/risk\_coverage.json}. Margins $\delta=0,.01,.02,.05,.10$ give macro gains of $+1.41,+1.41,+1.32,+1.13,$ and $+0.80$\,pp, with intervention rates of 41.33, 41.33, 28.44, 11.11, and 5.78\%, respectively. The corresponding bootstrap intervals are $[+0.59,+2.22]$, $[+0.61,+2.24]$, $[+0.54,+2.11]$, $[+0.65,+1.63]$, and $[+0.57,+1.04]$\,pp. Thus the method supports explicit safety--coverage selection rather than hiding a single threshold.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_router_risk_coverage.pdf}
+\caption{Risk--coverage frontier for paired-uplift routing. Points vary the minimum uplift $\delta$; the shaded band is the mean paired bootstrap 95\% interval across models.}
+\label{fig:router-frontier}
+\end{figure}
+
+\paragraph{Matched baseline comparison.} The complete comparison is in \texttt{results/aggregated/router\_baselines.json}. Macro held-out accuracy is 96.52\% for \textsc{none}, 94.37\% for always-\textsc{box6}, 96.26\% for always-\textsc{arrow}, 95.59\% for always-\textsc{text-coordinate}, 93.67\% for always-\textsc{pad16}, and 92.93\% for always-\textsc{dual-view}. A geometry-only threshold rule reaches 95.67\%; the calibrated and paired-uplift policies both reach 97.93\%; the per-scene oracle is 99.19\%. All values use the same odd-scene test split.
+
+\begin{table}[t]
+\centering\scriptsize
+\input{../results/tables/table_router_baselines.tex}
+\caption{Matched held-out router comparison on the same 2,700 odd-indexed ADS-Scale scenes (macro over nine models). The oracle chooses the best candidate action after observing the outcome and is an upper bound, not a deployable policy.}
+\label{tab:router-baselines}
+\end{table}
+
+\paragraph{Confidence-only adaptive baseline.} As an adaptive baseline independent of target-size calibration, we use the pre-existing A13/A24 rows for Qwen2.5-VL-3B and Qwen3-VL-4B. Five-fold cross-fitting selects the better fixed intervention (\textsc{box} or \textsc{arrow}) on the training folds and applies it only when the unmarked first-token confidence is below a threshold. Sweeping thresholds $0.2,0.4,0.6,0.8$ gives gains of $0.00,-0.00,-0.96,-0.48$\,pp for Qwen2.5-VL-3B and $0.00,0.00,+0.48,-0.48$\,pp for Qwen3-VL-4B. This confidence-only controller is therefore not a substitute for paired uplift and geometry calibration; it is included to establish that adaptivity alone is insufficient.
+
+\paragraph{Cost frontier and leave-one-size-out.} The complete frontier and leave-one-size-out results are in \texttt{results/aggregated/router\_frontier.json}. Cost weights $\lambda\in\{0,.005,.01,.02,.05\}$ yield macro held-out accuracies of 97.93, 97.93, 97.93, 97.74, and 97.44\%, respectively, while mean normalized costs decrease from 0.211 to 0.078. With each size bin omitted from calibration and assigned the nearest remaining calibrated bin, the interpolating router reaches 97.22\% versus 96.52\% for \textsc{none} (+0.70\,pp). The omitted bin is never used for action selection; this is a stress test of size-based interpolation, not a replacement for the primary matched-bin evaluation.
 
 \begin{table}[h]
 \centering\small

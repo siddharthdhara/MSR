@@ -48,7 +48,8 @@
    "k_hc_ctl": 88,
    "only_method": 1,
    "only_control": 14,
-   "p": 0.0009765625
+   "p": 0.0009765625,
+   "p_holm": 0.017578125
   },
   {
    "method": "ActiveScope",
@@ -66,7 +67,8 @@
    "k_hc_ctl": 87,
    "only_method": 8,
    "only_control": 21,
-   "p": 0.0241195447742939
+   "p": 0.0241195447742939,
+   "p_holm": 0.3135540820658207
   },
   {
    "method": "DeepEyes-7B",
@@ -84,7 +86,8 @@
    "k_hc_ctl": 70,
    "only_method": 21,
    "only_control": 0,
-   "p": 9.5367431640625e-07
+   "p": 9.5367431640625e-07,
+   "p_holm": 1.9073486328125e-05
   },
   {
    "method": "AdaptVision-7B",
@@ -102,7 +105,8 @@
    "k_hc_ctl": 70,
    "only_method": 8,
    "only_control": 18,
-   "p": 0.07551869750022888
+   "p": 0.07551869750022888,
+   "p_holm": 0.9062243700027466
   },
   {
    "method": "Q-Zoom",
@@ -120,7 +124,8 @@
    "k_hc_ctl": 86,
    "only_method": 7,
    "only_control": 3,
-   "p": 0.34375
+   "p": 0.34375,
+   "p_holm": 1.0
   },
   {
    "method": "Visual Funnel",
@@ -138,7 +143,8 @@
    "k_hc_ctl": 83,
    "only_method": 0,
    "only_control": 9,
-   "p": 0.00390625
+   "p": 0.00390625,
+   "p_holm": 0.0625
   },
   {
    "method": "Entropy-Gradient Grounding",
@@ -156,7 +162,8 @@
    "k_hc_ctl": 26,
    "only_method": 47,
    "only_control": 1,
-   "p": 3.481659405224491e-13
+   "p": 3.481659405224491e-13,
+   "p_holm": 7.311484750971431e-12
   },
   {
    "method": "HiDe",
@@ -174,7 +181,8 @@
    "k_hc_ctl": 70,
    "only_method": 20,
    "only_control": 1,
-   "p": 2.09808349609375e-05
+   "p": 2.09808349609375e-05,
+   "p_holm": 0.0003986358642578125
   },
   {
    "method": "Zoom-Refine",
@@ -192,7 +200,8 @@
    "k_hc_ctl": 57,
    "only_method": 6,
    "only_control": 12,
-   "p": 0.237884521484375
+   "p": 0.237884521484375,
+   "p_holm": 1.0
   },
   {
    "method": "ViCrop",
@@ -210,7 +219,8 @@
    "k_hc_ctl": 83,
    "only_method": 1,
    "only_control": 2,
-   "p": 1.0
+   "p": 1.0,
+   "p_holm": 1.0
   },
   {
    "method": "GRIT",
@@ -228,7 +238,8 @@
    "k_hc_ctl": 89,
    "only_method": 4,
    "only_control": 5,
-   "p": 1.0
+   "p": 1.0,
+   "p_holm": 1.0
   },
   {
    "method": "DyFo",
@@ -246,7 +257,8 @@
    "k_hc_ctl": 69,
    "only_method": 1,
    "only_control": 56,
-   "p": 8.049116928532385e-16
+   "p": 8.049116928532385e-16,
+   "p_holm": 1.7708057242771247e-14
   },
   {
    "method": "Chain-of-Focus",
@@ -264,7 +276,8 @@
    "k_hc_ctl": 70,
    "only_method": 11,
    "only_control": 12,
-   "p": 1.0
+   "p": 1.0,
+   "p_holm": 1.0
   },
   {
    "method": "Pixel Reasoner",
@@ -282,7 +295,8 @@
    "k_hc_ctl": 86,
    "only_method": 6,
    "only_control": 12,
-   "p": 0.237884521484375
+   "p": 0.237884521484375,
+   "p_holm": 1.0
   },
   {
    "method": "VisionThink",
@@ -300,7 +314,8 @@
    "k_hc_ctl": 62,
    "only_method": 6,
    "only_control": 1,
-   "p": 0.125
+   "p": 0.125,
+   "p_holm": 1.0
   },
   {
    "method": "Thyme",
@@ -318,7 +333,8 @@
    "k_hc_ctl": 89,
    "only_method": 4,
    "only_control": 10,
-   "p": 0.1795654296875
+   "p": 0.1795654296875,
+   "p_holm": 1.0
   },
   {
    "method": "Mini-o3",
@@ -336,7 +352,8 @@
    "k_hc_ctl": 84,
    "only_method": 7,
    "only_control": 22,
-   "p": 0.008130058646202087
+   "p": 0.008130058646202087,
+   "p_holm": 0.11382082104682922
   },
   {
    "method": "Visual CoT",
@@ -354,7 +371,8 @@
    "k_hc_ctl": 38,
    "only_method": 5,
    "only_control": 10,
-   "p": 0.30175781249999994
+   "p": 0.30175781249999994,
+   "p_holm": 1.0
   },
   {
    "method": "DeepEyesV2",
@@ -372,7 +390,8 @@
    "k_hc_ctl": 97,
    "only_method": 5,
    "only_control": 7,
-   "p": 0.7744140625
+   "p": 0.7744140625,
+   "p_holm": 1.0
   },
   {
    "method": "Chain-of-Spot",
@@ -390,7 +409,8 @@
    "k_hc_ctl": 48,
    "only_method": 18,
    "only_control": 3,
-   "p": 0.0014896392822265625
+   "p": 0.0014896392822265625,
+   "p_holm": 0.025323867797851562
   },
   {
    "method": "RAP",
@@ -408,7 +428,8 @@
    "k_hc_ctl": 12,
    "only_method": 3,
    "only_control": 9,
-   "p": 0.14599609375
+   "p": 0.14599609375,
+   "p_holm": 1.0
   },
   {
    "method": "Graph-of-Mark",
@@ -426,7 +447,8 @@
    "k_hc_ctl": 11,
    "only_method": 0,
    "only_control": 9,
-   "p": 0.00390625
+   "p": 0.00390625,
+   "p_holm": 0.0625
   }
  ]
 }

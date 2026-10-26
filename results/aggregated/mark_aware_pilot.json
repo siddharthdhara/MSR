@@ -1,0 +1,69 @@
+{
+  "protocol": "30 shared ADS-Scale scenes, six conditions, greedy decoding",
+  "models": {
+    "zzxslp/som-llava-v1.5-13b-hf": {
+      "BOX6": {
+        "n": 30,
+        "accuracy": 0.2,
+        "mean_size": 4.0
+      },
+      "NATIVE_MARK": {
+        "n": 30,
+        "accuracy": 0.0,
+        "mean_size": 4.0
+      },
+      "NONE": {
+        "n": 30,
+        "accuracy": 0.5333333333333333,
+        "mean_size": 4.0
+      },
+      "PAD32": {
+        "n": 30,
+        "accuracy": 0.26666666666666666,
+        "mean_size": 4.0
+      },
+      "SENT_ONLY": {
+        "n": 30,
+        "accuracy": 0.5666666666666667,
+        "mean_size": 4.0
+      },
+      "TEXT_COORD": {
+        "n": 30,
+        "accuracy": 0.5666666666666667,
+        "mean_size": 4.0
+      }
+    },
+    "llava-hf/vip-llava-7b-hf": {
+      "BOX6": {
+        "n": 30,
+        "accuracy": 0.23333333333333334,
+        "mean_size": 4.0
+      },
+      "NATIVE_MARK": {
+        "n": 30,
+        "accuracy": 0.0,
+        "mean_size": 4.0
+      },
+      "NONE": {
+        "n": 30,
+        "accuracy": 0.03333333333333333,
+        "mean_size": 4.0
+      },
+      "PAD32": {
+        "n": 30,
+        "accuracy": 0.26666666666666666,
+        "mean_size": 4.0
+      },
+      "SENT_ONLY": {
+        "n": 30,
+        "accuracy": 0.06666666666666667,
+        "mean_size": 4.0
+      },
+      "TEXT_COORD": {
+        "n": 30,
+        "accuracy": 0.06666666666666667,
+        "mean_size": 4.0
+      }
+    }
+  }
+}

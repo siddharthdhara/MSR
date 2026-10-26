@@ -1,0 +1,4621 @@
+{
+  "protocol": {
+    "primary_unit": "scene within model",
+    "fold": "fold=(scene//5)%5",
+    "bootstrap": "10,000 scene-cluster resamples within model",
+    "primary_comparisons": [
+      "model_and_size_vs_NONE",
+      "model_and_size_vs_TEXT_COORD"
+    ],
+    "secondary_comparisons": [
+      "model_only",
+      "size_only",
+      "global_action",
+      "lcb"
+    ],
+    "lcb": "paired scene bootstrap 2.5th percentile, safety levels 0, .01, .02, .05",
+    "cross_model": "models treated as fixed evaluation systems; macro is an unweighted mean over model-scene rows"
+  },
+  "models": {
+    "internvl3_2b": {
+      "integrity_errors": [],
+      "folds": {
+        "0": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "DUAL_VIEW",
+            "model_only": "DUAL_VIEW",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "DUAL_VIEW",
+              "6": "DUAL_VIEW",
+              "8": "ARROW"
+            },
+            "model_and_size": {
+              "8": "ARROW",
+              "1": "NONE",
+              "2": "NONE",
+              "3": "NONE",
+              "4": "DUAL_VIEW",
+              "6": "DUAL_VIEW"
+            },
+            "paired_uplift": {
+              "8": "ARROW",
+              "1": "NONE",
+              "2": "NONE",
+              "3": "NONE",
+              "4": "DUAL_VIEW",
+              "6": "DUAL_VIEW"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 47.5,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 48.33,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 42.5,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 42.5,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 48.33,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 49.17,
+              "intervention_rate": 50.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 49.17,
+              "intervention_rate": 50.0
+            },
+            "paired_uplift": {
+              "accuracy": 49.17,
+              "intervention_rate": 50.0
+            },
+            "oracle": {
+              "accuracy": 65.83,
+              "intervention_rate": 18.33
+            }
+          }
+        },
+        "1": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "DUAL_VIEW",
+              "6": "DUAL_VIEW",
+              "8": "PAD16"
+            },
+            "model_and_size": {
+              "1": "NONE",
+              "2": "NONE",
+              "3": "NONE",
+              "4": "DUAL_VIEW",
+              "6": "DUAL_VIEW",
+              "8": "PAD16"
+            },
+            "paired_uplift": {
+              "1": "NONE",
+              "2": "NONE",
+              "3": "NONE",
+              "4": "DUAL_VIEW",
+              "6": "DUAL_VIEW",
+              "8": "PAD16"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 58.33,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 48.33,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 48.33,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 48.33,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 54.17,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 62.5,
+              "intervention_rate": 50.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 62.5,
+              "intervention_rate": 50.0
+            },
+            "paired_uplift": {
+              "accuracy": 62.5,
+              "intervention_rate": 50.0
+            },
+            "oracle": {
+              "accuracy": 75.0,
+              "intervention_rate": 16.67
+            }
+          }
+        },
+        "2": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "DUAL_VIEW",
+            "model_only": "DUAL_VIEW",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "PAD16",
+              "4": "DUAL_VIEW",
+              "6": "DUAL_VIEW",
+              "8": "PAD16"
+            },
+            "model_and_size": {
+              "1": "NONE",
+              "2": "NONE",
+              "3": "NONE",
+              "4": "DUAL_VIEW",
+              "6": "DUAL_VIEW",
+              "8": "NONE"
+            },
+            "paired_uplift": {
+              "1": "NONE",
+              "2": "NONE",
+              "3": "NONE",
+              "4": "DUAL_VIEW",
+              "6": "DUAL_VIEW",
+              "8": "NONE"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 53.33,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 47.5,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 44.17,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 44.17,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 52.5,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 59.17,
+              "intervention_rate": 33.33
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 59.17,
+              "intervention_rate": 33.33
+            },
+            "paired_uplift": {
+              "accuracy": 59.17,
+              "intervention_rate": 33.33
+            },
+            "oracle": {
+              "accuracy": 66.67,
+              "intervention_rate": 13.33
+            }
+          }
+        },
+        "3": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "DUAL_VIEW",
+            "model_only": "DUAL_VIEW",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "DUAL_VIEW",
+              "6": "DUAL_VIEW",
+              "8": "PAD32"
+            },
+            "model_and_size": {
+              "1": "NONE",
+              "2": "NONE",
+              "3": "NONE",
+              "4": "DUAL_VIEW",
+              "6": "DUAL_VIEW",
+              "8": "PAD32"
+            },
+            "paired_uplift": {
+              "1": "NONE",
+              "2": "NONE",
+              "3": "NONE",
+              "4": "DUAL_VIEW",
+              "6": "DUAL_VIEW",
+              "8": "PAD32"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 56.67,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 47.5,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 49.17,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 49.17,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 52.5,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 58.33,
+              "intervention_rate": 50.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 58.33,
+              "intervention_rate": 50.0
+            },
+            "paired_uplift": {
+              "accuracy": 58.33,
+              "intervention_rate": 50.0
+            },
+            "oracle": {
+              "accuracy": 68.33,
+              "intervention_rate": 11.67
+            }
+          }
+        },
+        "4": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "DUAL_VIEW",
+              "6": "DUAL_VIEW",
+              "8": "PAD32"
+            },
+            "model_and_size": {
+              "1": "NONE",
+              "2": "NONE",
+              "3": "NONE",
+              "4": "DUAL_VIEW",
+              "6": "DUAL_VIEW",
+              "8": "PAD32"
+            },
+            "paired_uplift": {
+              "1": "NONE",
+              "2": "NONE",
+              "3": "NONE",
+              "4": "DUAL_VIEW",
+              "6": "DUAL_VIEW",
+              "8": "PAD32"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 56.67,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 48.33,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 48.33,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 48.33,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 52.5,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 59.17,
+              "intervention_rate": 50.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 59.17,
+              "intervention_rate": 50.0
+            },
+            "paired_uplift": {
+              "accuracy": 59.17,
+              "intervention_rate": 50.0
+            },
+            "oracle": {
+              "accuracy": 69.17,
+              "intervention_rate": 12.5
+            }
+          }
+        }
+      },
+      "bins": {
+        "1": {
+          "NONE": 19.0,
+          "always_text_coord": 17.0,
+          "model_and_size": 19.0,
+          "paired_uplift": 19.0,
+          "oracle": 23.0
+        },
+        "2": {
+          "NONE": 53.0,
+          "always_text_coord": 35.0,
+          "model_and_size": 53.0,
+          "paired_uplift": 53.0,
+          "oracle": 63.0
+        },
+        "3": {
+          "NONE": 56.0,
+          "always_text_coord": 45.0,
+          "model_and_size": 56.0,
+          "paired_uplift": 56.0,
+          "oracle": 70.0
+        },
+        "4": {
+          "NONE": 49.0,
+          "always_text_coord": 54.0,
+          "model_and_size": 62.0,
+          "paired_uplift": 62.0,
+          "oracle": 75.0
+        },
+        "6": {
+          "NONE": 71.0,
+          "always_text_coord": 60.0,
+          "model_and_size": 82.0,
+          "paired_uplift": 82.0,
+          "oracle": 92.0
+        },
+        "8": {
+          "NONE": 79.0,
+          "always_text_coord": 77.0,
+          "model_and_size": 74.0,
+          "paired_uplift": 74.0,
+          "oracle": 91.0
+        }
+      },
+      "lcb": {
+        "0.0": {
+          "accuracy": 57.67,
+          "delta_vs_none_pp": 3.17,
+          "intervention_rate": 26.67
+        },
+        "0.01": {
+          "accuracy": 57.67,
+          "delta_vs_none_pp": 3.17,
+          "intervention_rate": 26.67
+        },
+        "0.02": {
+          "accuracy": 57.67,
+          "delta_vs_none_pp": 3.17,
+          "intervention_rate": 26.67
+        },
+        "0.05": {
+          "accuracy": 54.5,
+          "delta_vs_none_pp": 0.0,
+          "intervention_rate": 3.33
+        }
+      },
+      "action_agreement": {
+        "same": 30,
+        "total": 30,
+        "matrix": {
+          "NONE->NONE": 16,
+          "DUAL_VIEW->DUAL_VIEW": 10,
+          "ARROW->ARROW": 1,
+          "PAD16->PAD16": 1,
+          "PAD32->PAD32": 2
+        },
+        "agreement_rate": 1.0
+      },
+      "comparisons": {
+        "model_only": {
+          "accuracy": 46.5,
+          "delta_vs_none_pp": -8.0,
+          "bootstrap_ci_delta_pp": [
+            -11.33,
+            -4.67
+          ],
+          "only_policy": 29,
+          "only_none": 77,
+          "mcnemar_p": 3.4525612188472383e-06
+        },
+        "size_only": {
+          "accuracy": 52.0,
+          "delta_vs_none_pp": -2.5,
+          "bootstrap_ci_delta_pp": [
+            -5.67,
+            0.67
+          ],
+          "only_policy": 39,
+          "only_none": 54,
+          "mcnemar_p": 0.14617702864715262
+        },
+        "model_and_size": {
+          "accuracy": 57.67,
+          "delta_vs_none_pp": 3.17,
+          "bootstrap_ci_delta_pp": [
+            0.83,
+            5.5
+          ],
+          "only_policy": 36,
+          "only_none": 17,
+          "mcnemar_p": 0.012660335802414213
+        },
+        "cost_adjusted_model_and_size": {
+          "accuracy": 57.67,
+          "delta_vs_none_pp": 3.17,
+          "bootstrap_ci_delta_pp": [
+            0.83,
+            5.5
+          ],
+          "only_policy": 36,
+          "only_none": 17,
+          "mcnemar_p": 0.012660335802414213
+        },
+        "paired_uplift": {
+          "accuracy": 57.67,
+          "delta_vs_none_pp": 3.17,
+          "bootstrap_ci_delta_pp": [
+            0.83,
+            5.5
+          ],
+          "only_policy": 36,
+          "only_none": 17,
+          "mcnemar_p": 0.012660335802414213
+        },
+        "oracle": {
+          "accuracy": 69.0,
+          "delta_vs_none_pp": 14.5,
+          "bootstrap_ci_delta_pp": [
+            11.67,
+            17.33
+          ],
+          "only_policy": 87,
+          "only_none": 0,
+          "mcnemar_p": 1.2924697071141057e-26
+        }
+      }
+    },
+    "internvl3_8b": {
+      "integrity_errors": [],
+      "folds": {
+        "0": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "PAD16",
+            "model_only": "PAD16",
+            "size_only": {
+              "1": "PAD16",
+              "2": "PAD16",
+              "3": "PAD16",
+              "4": "PAD16",
+              "6": "PAD16",
+              "8": "BOX6"
+            },
+            "model_and_size": {
+              "8": "BOX6",
+              "1": "NONE",
+              "2": "PAD16",
+              "3": "PAD16",
+              "4": "PAD16",
+              "6": "PAD16"
+            },
+            "paired_uplift": {
+              "8": "BOX6",
+              "1": "NONE",
+              "2": "PAD16",
+              "3": "PAD16",
+              "4": "PAD16",
+              "6": "PAD16"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 65.0,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 52.5,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 75.83,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 75.83,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 75.83,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 74.17,
+              "intervention_rate": 83.33
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 74.17,
+              "intervention_rate": 83.33
+            },
+            "paired_uplift": {
+              "accuracy": 74.17,
+              "intervention_rate": 83.33
+            },
+            "oracle": {
+              "accuracy": 85.0,
+              "intervention_rate": 20.0
+            }
+          }
+        },
+        "1": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "PAD16",
+            "model_only": "PAD16",
+            "size_only": {
+              "1": "PAD16",
+              "2": "PAD16",
+              "3": "PAD16",
+              "4": "PAD16",
+              "6": "PAD16",
+              "8": "BOX6"
+            },
+            "model_and_size": {
+              "1": "PAD16",
+              "2": "PAD16",
+              "3": "PAD16",
+              "4": "PAD16",
+              "6": "PAD16",
+              "8": "BOX6"
+            },
+            "paired_uplift": {
+              "1": "PAD16",
+              "2": "PAD16",
+              "3": "PAD16",
+              "4": "PAD16",
+              "6": "PAD16",
+              "8": "BOX6"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 58.33,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 52.5,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 70.0,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 70.0,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 70.0,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 70.0,
+              "intervention_rate": 100.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 70.0,
+              "intervention_rate": 100.0
+            },
+            "paired_uplift": {
+              "accuracy": 70.0,
+              "intervention_rate": 100.0
+            },
+            "oracle": {
+              "accuracy": 80.83,
+              "intervention_rate": 22.5
+            }
+          }
+        },
+        "2": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "PAD16",
+            "model_only": "PAD16",
+            "size_only": {
+              "1": "PAD16",
+              "2": "PAD16",
+              "3": "PAD16",
+              "4": "PAD16",
+              "6": "PAD16",
+              "8": "BOX6"
+            },
+            "model_and_size": {
+              "1": "NONE",
+              "2": "PAD16",
+              "3": "PAD16",
+              "4": "PAD16",
+              "6": "PAD16",
+              "8": "BOX6"
+            },
+            "paired_uplift": {
+              "1": "NONE",
+              "2": "PAD16",
+              "3": "PAD16",
+              "4": "PAD16",
+              "6": "PAD16",
+              "8": "BOX6"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 60.83,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 54.17,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 73.33,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 73.33,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 73.33,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 72.5,
+              "intervention_rate": 83.33
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 72.5,
+              "intervention_rate": 83.33
+            },
+            "paired_uplift": {
+              "accuracy": 72.5,
+              "intervention_rate": 83.33
+            },
+            "oracle": {
+              "accuracy": 83.33,
+              "intervention_rate": 22.5
+            }
+          }
+        },
+        "3": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "PAD16",
+            "model_only": "PAD16",
+            "size_only": {
+              "1": "PAD16",
+              "2": "PAD16",
+              "3": "PAD16",
+              "4": "PAD16",
+              "6": "PAD16",
+              "8": "BOX6"
+            },
+            "model_and_size": {
+              "1": "NONE",
+              "2": "PAD16",
+              "3": "PAD16",
+              "4": "PAD16",
+              "6": "PAD16",
+              "8": "BOX6"
+            },
+            "paired_uplift": {
+              "1": "NONE",
+              "2": "PAD16",
+              "3": "PAD16",
+              "4": "PAD16",
+              "6": "PAD16",
+              "8": "BOX6"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 55.83,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 53.33,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 70.83,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 70.83,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 70.83,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 67.5,
+              "intervention_rate": 83.33
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 67.5,
+              "intervention_rate": 83.33
+            },
+            "paired_uplift": {
+              "accuracy": 67.5,
+              "intervention_rate": 83.33
+            },
+            "oracle": {
+              "accuracy": 80.0,
+              "intervention_rate": 24.17
+            }
+          }
+        },
+        "4": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "PAD16",
+            "model_only": "PAD16",
+            "size_only": {
+              "1": "PAD16",
+              "2": "PAD16",
+              "3": "PAD16",
+              "4": "PAD16",
+              "6": "PAD16",
+              "8": "BOX6"
+            },
+            "model_and_size": {
+              "1": "PAD16",
+              "2": "PAD16",
+              "3": "PAD16",
+              "4": "PAD16",
+              "6": "PAD16",
+              "8": "BOX6"
+            },
+            "paired_uplift": {
+              "1": "PAD16",
+              "2": "PAD16",
+              "3": "PAD16",
+              "4": "PAD16",
+              "6": "PAD16",
+              "8": "BOX6"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 58.33,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 55.0,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 70.83,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 70.83,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 70.83,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 70.83,
+              "intervention_rate": 100.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 70.83,
+              "intervention_rate": 100.0
+            },
+            "paired_uplift": {
+              "accuracy": 70.83,
+              "intervention_rate": 100.0
+            },
+            "oracle": {
+              "accuracy": 85.0,
+              "intervention_rate": 26.67
+            }
+          }
+        }
+      },
+      "bins": {
+        "1": {
+          "NONE": 28.0,
+          "always_text_coord": 18.0,
+          "model_and_size": 23.0,
+          "paired_uplift": 23.0,
+          "oracle": 43.0
+        },
+        "2": {
+          "NONE": 56.0,
+          "always_text_coord": 45.0,
+          "model_and_size": 79.0,
+          "paired_uplift": 79.0,
+          "oracle": 85.0
+        },
+        "3": {
+          "NONE": 54.0,
+          "always_text_coord": 61.0,
+          "model_and_size": 70.0,
+          "paired_uplift": 70.0,
+          "oracle": 87.0
+        },
+        "4": {
+          "NONE": 59.0,
+          "always_text_coord": 53.0,
+          "model_and_size": 70.0,
+          "paired_uplift": 70.0,
+          "oracle": 88.0
+        },
+        "6": {
+          "NONE": 78.0,
+          "always_text_coord": 68.0,
+          "model_and_size": 91.0,
+          "paired_uplift": 91.0,
+          "oracle": 95.0
+        },
+        "8": {
+          "NONE": 83.0,
+          "always_text_coord": 76.0,
+          "model_and_size": 93.0,
+          "paired_uplift": 93.0,
+          "oracle": 99.0
+        }
+      },
+      "lcb": {
+        "0.0": {
+          "accuracy": 69.83,
+          "delta_vs_none_pp": 10.17,
+          "intervention_rate": 70.0
+        },
+        "0.01": {
+          "accuracy": 69.83,
+          "delta_vs_none_pp": 10.17,
+          "intervention_rate": 70.0
+        },
+        "0.02": {
+          "accuracy": 70.0,
+          "delta_vs_none_pp": 10.33,
+          "intervention_rate": 66.67
+        },
+        "0.05": {
+          "accuracy": 66.5,
+          "delta_vs_none_pp": 6.83,
+          "intervention_rate": 43.33
+        }
+      },
+      "action_agreement": {
+        "same": 30,
+        "total": 30,
+        "matrix": {
+          "NONE->NONE": 3,
+          "PAD16->PAD16": 22,
+          "BOX6->BOX6": 5
+        },
+        "agreement_rate": 1.0
+      },
+      "comparisons": {
+        "model_only": {
+          "accuracy": 72.17,
+          "delta_vs_none_pp": 12.5,
+          "bootstrap_ci_delta_pp": [
+            8.67,
+            16.33
+          ],
+          "only_policy": 111,
+          "only_none": 36,
+          "mcnemar_p": 4.317770275281865e-10
+        },
+        "size_only": {
+          "accuracy": 72.17,
+          "delta_vs_none_pp": 12.5,
+          "bootstrap_ci_delta_pp": [
+            8.67,
+            16.33
+          ],
+          "only_policy": 110,
+          "only_none": 35,
+          "mcnemar_p": 3.1877570240121074e-10
+        },
+        "model_and_size": {
+          "accuracy": 71.0,
+          "delta_vs_none_pp": 11.33,
+          "bootstrap_ci_delta_pp": [
+            7.67,
+            15.0
+          ],
+          "only_policy": 98,
+          "only_none": 30,
+          "mcnemar_p": 1.2905872820555464e-09
+        },
+        "cost_adjusted_model_and_size": {
+          "accuracy": 71.0,
+          "delta_vs_none_pp": 11.33,
+          "bootstrap_ci_delta_pp": [
+            7.67,
+            15.0
+          ],
+          "only_policy": 98,
+          "only_none": 30,
+          "mcnemar_p": 1.2905872820555464e-09
+        },
+        "paired_uplift": {
+          "accuracy": 71.0,
+          "delta_vs_none_pp": 11.33,
+          "bootstrap_ci_delta_pp": [
+            7.67,
+            15.0
+          ],
+          "only_policy": 98,
+          "only_none": 30,
+          "mcnemar_p": 1.2905872820555464e-09
+        },
+        "oracle": {
+          "accuracy": 82.83,
+          "delta_vs_none_pp": 23.17,
+          "bootstrap_ci_delta_pp": [
+            19.83,
+            26.5
+          ],
+          "only_policy": 139,
+          "only_none": 0,
+          "mcnemar_p": 2.8698592549372254e-42
+        }
+      }
+    },
+    "llavaov_0.5b": {
+      "integrity_errors": [],
+      "folds": {
+        "0": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "BOX6",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "model_and_size": {
+              "8": "NONE",
+              "1": "NONE",
+              "2": "NONE",
+              "3": "NONE",
+              "4": "NONE",
+              "6": "NONE"
+            },
+            "paired_uplift": {
+              "8": "NONE",
+              "1": "NONE",
+              "2": "NONE",
+              "3": "NONE",
+              "4": "NONE",
+              "6": "NONE"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 71.67,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 69.17,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 69.17,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 69.17,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 69.17,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 71.67,
+              "intervention_rate": 0.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 71.67,
+              "intervention_rate": 0.0
+            },
+            "paired_uplift": {
+              "accuracy": 71.67,
+              "intervention_rate": 0.0
+            },
+            "oracle": {
+              "accuracy": 75.83,
+              "intervention_rate": 4.17
+            }
+          }
+        },
+        "1": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "BOX6",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "model_and_size": {
+              "1": "NONE",
+              "2": "NONE",
+              "3": "NONE",
+              "4": "NONE",
+              "6": "NONE",
+              "8": "NONE"
+            },
+            "paired_uplift": {
+              "1": "NONE",
+              "2": "NONE",
+              "3": "NONE",
+              "4": "NONE",
+              "6": "NONE",
+              "8": "NONE"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 55.0,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 54.17,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 54.17,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 54.17,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 54.17,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 55.0,
+              "intervention_rate": 0.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 55.0,
+              "intervention_rate": 0.0
+            },
+            "paired_uplift": {
+              "accuracy": 55.0,
+              "intervention_rate": 0.0
+            },
+            "oracle": {
+              "accuracy": 60.83,
+              "intervention_rate": 5.83
+            }
+          }
+        },
+        "2": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "BOX6",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "model_and_size": {
+              "1": "NONE",
+              "2": "NONE",
+              "3": "NONE",
+              "4": "NONE",
+              "6": "NONE",
+              "8": "NONE"
+            },
+            "paired_uplift": {
+              "1": "NONE",
+              "2": "NONE",
+              "3": "NONE",
+              "4": "NONE",
+              "6": "NONE",
+              "8": "NONE"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 59.17,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 60.0,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 60.0,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 60.0,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 60.0,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 59.17,
+              "intervention_rate": 0.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 59.17,
+              "intervention_rate": 0.0
+            },
+            "paired_uplift": {
+              "accuracy": 59.17,
+              "intervention_rate": 0.0
+            },
+            "oracle": {
+              "accuracy": 62.5,
+              "intervention_rate": 3.33
+            }
+          }
+        },
+        "3": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "BOX6",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "model_and_size": {
+              "1": "NONE",
+              "2": "TEXT_COORD",
+              "3": "NONE",
+              "4": "NONE",
+              "6": "NONE",
+              "8": "NONE"
+            },
+            "paired_uplift": {
+              "1": "NONE",
+              "2": "TEXT_COORD",
+              "3": "NONE",
+              "4": "NONE",
+              "6": "NONE",
+              "8": "NONE"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 62.5,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 58.33,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 58.33,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 58.33,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 58.33,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 60.0,
+              "intervention_rate": 16.67
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 60.0,
+              "intervention_rate": 16.67
+            },
+            "paired_uplift": {
+              "accuracy": 60.0,
+              "intervention_rate": 16.67
+            },
+            "oracle": {
+              "accuracy": 65.0,
+              "intervention_rate": 2.5
+            }
+          }
+        },
+        "4": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "BOX6",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "model_and_size": {
+              "1": "NONE",
+              "2": "NONE",
+              "3": "NONE",
+              "4": "NONE",
+              "6": "NONE",
+              "8": "NONE"
+            },
+            "paired_uplift": {
+              "1": "NONE",
+              "2": "NONE",
+              "3": "NONE",
+              "4": "NONE",
+              "6": "NONE",
+              "8": "NONE"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 58.33,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 57.5,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 57.5,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 57.5,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 57.5,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 58.33,
+              "intervention_rate": 0.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 58.33,
+              "intervention_rate": 0.0
+            },
+            "paired_uplift": {
+              "accuracy": 58.33,
+              "intervention_rate": 0.0
+            },
+            "oracle": {
+              "accuracy": 63.33,
+              "intervention_rate": 5.0
+            }
+          }
+        }
+      },
+      "bins": {
+        "1": {
+          "NONE": 1.0,
+          "always_text_coord": 0.0,
+          "model_and_size": 1.0,
+          "paired_uplift": 1.0,
+          "oracle": 1.0
+        },
+        "2": {
+          "NONE": 65.0,
+          "always_text_coord": 64.0,
+          "model_and_size": 62.0,
+          "paired_uplift": 62.0,
+          "oracle": 70.0
+        },
+        "3": {
+          "NONE": 62.0,
+          "always_text_coord": 54.0,
+          "model_and_size": 62.0,
+          "paired_uplift": 62.0,
+          "oracle": 65.0
+        },
+        "4": {
+          "NONE": 56.0,
+          "always_text_coord": 56.0,
+          "model_and_size": 56.0,
+          "paired_uplift": 56.0,
+          "oracle": 64.0
+        },
+        "6": {
+          "NONE": 92.0,
+          "always_text_coord": 93.0,
+          "model_and_size": 92.0,
+          "paired_uplift": 92.0,
+          "oracle": 97.0
+        },
+        "8": {
+          "NONE": 92.0,
+          "always_text_coord": 92.0,
+          "model_and_size": 92.0,
+          "paired_uplift": 92.0,
+          "oracle": 96.0
+        }
+      },
+      "lcb": {
+        "0.0": {
+          "accuracy": 61.33,
+          "delta_vs_none_pp": 0.0,
+          "intervention_rate": 0.0
+        },
+        "0.01": {
+          "accuracy": 61.33,
+          "delta_vs_none_pp": 0.0,
+          "intervention_rate": 0.0
+        },
+        "0.02": {
+          "accuracy": 61.33,
+          "delta_vs_none_pp": 0.0,
+          "intervention_rate": 0.0
+        },
+        "0.05": {
+          "accuracy": 61.33,
+          "delta_vs_none_pp": 0.0,
+          "intervention_rate": 0.0
+        }
+      },
+      "action_agreement": {
+        "same": 30,
+        "total": 30,
+        "matrix": {
+          "NONE->NONE": 29,
+          "TEXT_COORD->TEXT_COORD": 1
+        },
+        "agreement_rate": 1.0
+      },
+      "comparisons": {
+        "model_only": {
+          "accuracy": 59.83,
+          "delta_vs_none_pp": -1.5,
+          "bootstrap_ci_delta_pp": [
+            -3.5,
+            0.5
+          ],
+          "only_policy": 15,
+          "only_none": 24,
+          "mcnemar_p": 0.19959086691960698
+        },
+        "size_only": {
+          "accuracy": 59.83,
+          "delta_vs_none_pp": -1.5,
+          "bootstrap_ci_delta_pp": [
+            -3.5,
+            0.5
+          ],
+          "only_policy": 15,
+          "only_none": 24,
+          "mcnemar_p": 0.19959086691960698
+        },
+        "model_and_size": {
+          "accuracy": 60.83,
+          "delta_vs_none_pp": -0.5,
+          "bootstrap_ci_delta_pp": [
+            -1.17,
+            0.0
+          ],
+          "only_policy": 0,
+          "only_none": 3,
+          "mcnemar_p": 0.25
+        },
+        "cost_adjusted_model_and_size": {
+          "accuracy": 60.83,
+          "delta_vs_none_pp": -0.5,
+          "bootstrap_ci_delta_pp": [
+            -1.17,
+            0.0
+          ],
+          "only_policy": 0,
+          "only_none": 3,
+          "mcnemar_p": 0.25
+        },
+        "paired_uplift": {
+          "accuracy": 60.83,
+          "delta_vs_none_pp": -0.5,
+          "bootstrap_ci_delta_pp": [
+            -1.17,
+            0.0
+          ],
+          "only_policy": 0,
+          "only_none": 3,
+          "mcnemar_p": 0.25
+        },
+        "oracle": {
+          "accuracy": 65.5,
+          "delta_vs_none_pp": 4.17,
+          "bootstrap_ci_delta_pp": [
+            2.67,
+            5.83
+          ],
+          "only_policy": 25,
+          "only_none": 0,
+          "mcnemar_p": 5.960464477539063e-08
+        }
+      }
+    },
+    "llavaov_7b": {
+      "integrity_errors": [],
+      "folds": {
+        "0": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "PAD16",
+              "4": "TEXT_COORD",
+              "6": "BOX6",
+              "8": "BOX6"
+            },
+            "model_and_size": {
+              "8": "BOX6",
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "PAD16",
+              "4": "TEXT_COORD",
+              "6": "BOX6"
+            },
+            "paired_uplift": {
+              "8": "BOX6",
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "PAD16",
+              "4": "TEXT_COORD",
+              "6": "BOX6"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 78.33,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 90.83,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 90.83,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 90.83,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 90.83,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 90.83,
+              "intervention_rate": 100.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 90.83,
+              "intervention_rate": 100.0
+            },
+            "paired_uplift": {
+              "accuracy": 90.83,
+              "intervention_rate": 100.0
+            },
+            "oracle": {
+              "accuracy": 97.5,
+              "intervention_rate": 19.17
+            }
+          }
+        },
+        "1": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "BOX6",
+              "8": "BOX6"
+            },
+            "model_and_size": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "BOX6",
+              "8": "NONE"
+            },
+            "paired_uplift": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "BOX6",
+              "8": "NONE"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 62.5,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 82.5,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 82.5,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 82.5,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 84.17,
+              "intervention_rate": 83.33
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 84.17,
+              "intervention_rate": 83.33
+            },
+            "paired_uplift": {
+              "accuracy": 84.17,
+              "intervention_rate": 83.33
+            },
+            "oracle": {
+              "accuracy": 93.33,
+              "intervention_rate": 30.83
+            }
+          }
+        },
+        "2": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "PAD16",
+              "4": "TEXT_COORD",
+              "6": "BOX6",
+              "8": "BOX6"
+            },
+            "model_and_size": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "PAD16",
+              "4": "TEXT_COORD",
+              "6": "BOX6",
+              "8": "BOX6"
+            },
+            "paired_uplift": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "PAD16",
+              "4": "TEXT_COORD",
+              "6": "BOX6",
+              "8": "BOX6"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 72.5,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 81.67,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 81.67,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 81.67,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 82.5,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 82.5,
+              "intervention_rate": 100.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 82.5,
+              "intervention_rate": 100.0
+            },
+            "paired_uplift": {
+              "accuracy": 82.5,
+              "intervention_rate": 100.0
+            },
+            "oracle": {
+              "accuracy": 87.5,
+              "intervention_rate": 15.0
+            }
+          }
+        },
+        "3": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "BOX6",
+              "8": "BOX6"
+            },
+            "model_and_size": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "BOX6",
+              "8": "BOX6"
+            },
+            "paired_uplift": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "BOX6",
+              "8": "BOX6"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 73.33,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 82.5,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 82.5,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 82.5,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 85.0,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 85.0,
+              "intervention_rate": 100.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 85.0,
+              "intervention_rate": 100.0
+            },
+            "paired_uplift": {
+              "accuracy": 85.0,
+              "intervention_rate": 100.0
+            },
+            "oracle": {
+              "accuracy": 90.0,
+              "intervention_rate": 16.67
+            }
+          }
+        },
+        "4": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "PAD16",
+              "4": "TEXT_COORD",
+              "6": "BOX6",
+              "8": "BOX6"
+            },
+            "model_and_size": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "PAD16",
+              "4": "TEXT_COORD",
+              "6": "BOX6",
+              "8": "NONE"
+            },
+            "paired_uplift": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "BOX6",
+              "8": "NONE"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 67.5,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 86.67,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 86.67,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 86.67,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 89.17,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 87.5,
+              "intervention_rate": 83.33
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 87.5,
+              "intervention_rate": 83.33
+            },
+            "paired_uplift": {
+              "accuracy": 87.5,
+              "intervention_rate": 83.33
+            },
+            "oracle": {
+              "accuracy": 95.0,
+              "intervention_rate": 27.5
+            }
+          }
+        }
+      },
+      "bins": {
+        "1": {
+          "NONE": 23.0,
+          "always_text_coord": 64.0,
+          "model_and_size": 64.0,
+          "paired_uplift": 64.0,
+          "oracle": 72.0
+        },
+        "2": {
+          "NONE": 64.0,
+          "always_text_coord": 84.0,
+          "model_and_size": 84.0,
+          "paired_uplift": 84.0,
+          "oracle": 95.0
+        },
+        "3": {
+          "NONE": 74.0,
+          "always_text_coord": 85.0,
+          "model_and_size": 82.0,
+          "paired_uplift": 82.0,
+          "oracle": 94.0
+        },
+        "4": {
+          "NONE": 76.0,
+          "always_text_coord": 94.0,
+          "model_and_size": 94.0,
+          "paired_uplift": 94.0,
+          "oracle": 96.0
+        },
+        "6": {
+          "NONE": 92.0,
+          "always_text_coord": 88.0,
+          "model_and_size": 98.0,
+          "paired_uplift": 98.0,
+          "oracle": 99.0
+        },
+        "8": {
+          "NONE": 96.0,
+          "always_text_coord": 94.0,
+          "model_and_size": 94.0,
+          "paired_uplift": 94.0,
+          "oracle": 100.0
+        }
+      },
+      "lcb": {
+        "0.0": {
+          "accuracy": 86.0,
+          "delta_vs_none_pp": 15.17,
+          "intervention_rate": 70.0
+        },
+        "0.01": {
+          "accuracy": 86.0,
+          "delta_vs_none_pp": 15.17,
+          "intervention_rate": 70.0
+        },
+        "0.02": {
+          "accuracy": 85.0,
+          "delta_vs_none_pp": 14.17,
+          "intervention_rate": 63.33
+        },
+        "0.05": {
+          "accuracy": 84.5,
+          "delta_vs_none_pp": 13.67,
+          "intervention_rate": 60.0
+        }
+      },
+      "action_agreement": {
+        "same": 29,
+        "total": 30,
+        "matrix": {
+          "TEXT_COORD->TEXT_COORD": 17,
+          "PAD16->PAD16": 2,
+          "BOX6->BOX6": 8,
+          "NONE->NONE": 2,
+          "PAD16->TEXT_COORD": 1
+        },
+        "agreement_rate": 0.9667
+      },
+      "comparisons": {
+        "model_only": {
+          "accuracy": 84.83,
+          "delta_vs_none_pp": 14.0,
+          "bootstrap_ci_delta_pp": [
+            10.67,
+            17.33
+          ],
+          "only_policy": 98,
+          "only_none": 14,
+          "mcnemar_p": 1.0755959672248345e-16
+        },
+        "size_only": {
+          "accuracy": 86.67,
+          "delta_vs_none_pp": 15.83,
+          "bootstrap_ci_delta_pp": [
+            12.5,
+            19.17
+          ],
+          "only_policy": 107,
+          "only_none": 12,
+          "mcnemar_p": 3.207808350413538e-20
+        },
+        "model_and_size": {
+          "accuracy": 86.0,
+          "delta_vs_none_pp": 15.17,
+          "bootstrap_ci_delta_pp": [
+            11.83,
+            18.5
+          ],
+          "only_policy": 103,
+          "only_none": 12,
+          "mcnemar_p": 3.3512414822437303e-19
+        },
+        "cost_adjusted_model_and_size": {
+          "accuracy": 86.0,
+          "delta_vs_none_pp": 15.17,
+          "bootstrap_ci_delta_pp": [
+            11.83,
+            18.5
+          ],
+          "only_policy": 102,
+          "only_none": 11,
+          "mcnemar_p": 1.2518282545755144e-19
+        },
+        "paired_uplift": {
+          "accuracy": 86.0,
+          "delta_vs_none_pp": 15.17,
+          "bootstrap_ci_delta_pp": [
+            11.83,
+            18.5
+          ],
+          "only_policy": 102,
+          "only_none": 11,
+          "mcnemar_p": 1.2518282545755144e-19
+        },
+        "oracle": {
+          "accuracy": 92.67,
+          "delta_vs_none_pp": 21.83,
+          "bootstrap_ci_delta_pp": [
+            18.5,
+            25.17
+          ],
+          "only_policy": 131,
+          "only_none": 0,
+          "mcnemar_p": 7.346839692639297e-40
+        }
+      }
+    },
+    "qwen25vl_3b": {
+      "integrity_errors": [],
+      "folds": {
+        "0": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "model_and_size": {
+              "8": "TEXT_COORD",
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD"
+            },
+            "paired_uplift": {
+              "8": "TEXT_COORD",
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 73.33,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 86.67,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 86.67,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 86.67,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 86.67,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 86.67,
+              "intervention_rate": 100.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 86.67,
+              "intervention_rate": 100.0
+            },
+            "paired_uplift": {
+              "accuracy": 86.67,
+              "intervention_rate": 100.0
+            },
+            "oracle": {
+              "accuracy": 87.5,
+              "intervention_rate": 14.17
+            }
+          }
+        },
+        "1": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "model_and_size": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "paired_uplift": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 66.67,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 91.67,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 91.67,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 91.67,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 91.67,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 91.67,
+              "intervention_rate": 100.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 91.67,
+              "intervention_rate": 100.0
+            },
+            "paired_uplift": {
+              "accuracy": 91.67,
+              "intervention_rate": 100.0
+            },
+            "oracle": {
+              "accuracy": 91.67,
+              "intervention_rate": 25.0
+            }
+          }
+        },
+        "2": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "model_and_size": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "NONE",
+              "8": "TEXT_COORD"
+            },
+            "paired_uplift": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "NONE",
+              "8": "TEXT_COORD"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 60.83,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 87.5,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 87.5,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 87.5,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 87.5,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 85.0,
+              "intervention_rate": 83.33
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 85.0,
+              "intervention_rate": 83.33
+            },
+            "paired_uplift": {
+              "accuracy": 85.0,
+              "intervention_rate": 83.33
+            },
+            "oracle": {
+              "accuracy": 89.17,
+              "intervention_rate": 28.33
+            }
+          }
+        },
+        "3": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "model_and_size": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "paired_uplift": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 65.83,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 87.5,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 87.5,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 87.5,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 87.5,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 87.5,
+              "intervention_rate": 100.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 87.5,
+              "intervention_rate": 100.0
+            },
+            "paired_uplift": {
+              "accuracy": 87.5,
+              "intervention_rate": 100.0
+            },
+            "oracle": {
+              "accuracy": 88.33,
+              "intervention_rate": 22.5
+            }
+          }
+        },
+        "4": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "model_and_size": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "paired_uplift": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 62.5,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "paired_uplift": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "oracle": {
+              "accuracy": 86.67,
+              "intervention_rate": 24.17
+            }
+          }
+        }
+      },
+      "bins": {
+        "1": {
+          "NONE": 9.0,
+          "always_text_coord": 36.0,
+          "model_and_size": 36.0,
+          "paired_uplift": 36.0,
+          "oracle": 38.0
+        },
+        "2": {
+          "NONE": 55.0,
+          "always_text_coord": 98.0,
+          "model_and_size": 98.0,
+          "paired_uplift": 98.0,
+          "oracle": 99.0
+        },
+        "3": {
+          "NONE": 63.0,
+          "always_text_coord": 96.0,
+          "model_and_size": 96.0,
+          "paired_uplift": 96.0,
+          "oracle": 97.0
+        },
+        "4": {
+          "NONE": 84.0,
+          "always_text_coord": 98.0,
+          "model_and_size": 98.0,
+          "paired_uplift": 98.0,
+          "oracle": 98.0
+        },
+        "6": {
+          "NONE": 95.0,
+          "always_text_coord": 99.0,
+          "model_and_size": 96.0,
+          "paired_uplift": 96.0,
+          "oracle": 100.0
+        },
+        "8": {
+          "NONE": 89.0,
+          "always_text_coord": 100.0,
+          "model_and_size": 100.0,
+          "paired_uplift": 100.0,
+          "oracle": 100.0
+        }
+      },
+      "lcb": {
+        "0.0": {
+          "accuracy": 87.0,
+          "delta_vs_none_pp": 21.17,
+          "intervention_rate": 86.67
+        },
+        "0.01": {
+          "accuracy": 87.0,
+          "delta_vs_none_pp": 21.17,
+          "intervention_rate": 86.67
+        },
+        "0.02": {
+          "accuracy": 87.17,
+          "delta_vs_none_pp": 21.33,
+          "intervention_rate": 83.33
+        },
+        "0.05": {
+          "accuracy": 86.0,
+          "delta_vs_none_pp": 20.17,
+          "intervention_rate": 76.67
+        }
+      },
+      "action_agreement": {
+        "same": 30,
+        "total": 30,
+        "matrix": {
+          "TEXT_COORD->TEXT_COORD": 29,
+          "NONE->NONE": 1
+        },
+        "agreement_rate": 1.0
+      },
+      "comparisons": {
+        "model_only": {
+          "accuracy": 87.83,
+          "delta_vs_none_pp": 22.0,
+          "bootstrap_ci_delta_pp": [
+            18.5,
+            25.33
+          ],
+          "only_policy": 135,
+          "only_none": 3,
+          "mcnemar_p": 2.5147313912942733e-36
+        },
+        "size_only": {
+          "accuracy": 87.83,
+          "delta_vs_none_pp": 22.0,
+          "bootstrap_ci_delta_pp": [
+            18.5,
+            25.33
+          ],
+          "only_policy": 135,
+          "only_none": 3,
+          "mcnemar_p": 2.5147313912942733e-36
+        },
+        "model_and_size": {
+          "accuracy": 87.33,
+          "delta_vs_none_pp": 21.5,
+          "bootstrap_ci_delta_pp": [
+            18.0,
+            24.83
+          ],
+          "only_policy": 132,
+          "only_none": 3,
+          "mcnemar_p": 1.8834358236050102e-35
+        },
+        "cost_adjusted_model_and_size": {
+          "accuracy": 87.33,
+          "delta_vs_none_pp": 21.5,
+          "bootstrap_ci_delta_pp": [
+            18.0,
+            24.83
+          ],
+          "only_policy": 132,
+          "only_none": 3,
+          "mcnemar_p": 1.8834358236050102e-35
+        },
+        "paired_uplift": {
+          "accuracy": 87.33,
+          "delta_vs_none_pp": 21.5,
+          "bootstrap_ci_delta_pp": [
+            18.0,
+            24.83
+          ],
+          "only_policy": 132,
+          "only_none": 3,
+          "mcnemar_p": 1.8834358236050102e-35
+        },
+        "oracle": {
+          "accuracy": 88.67,
+          "delta_vs_none_pp": 22.83,
+          "bootstrap_ci_delta_pp": [
+            19.33,
+            26.17
+          ],
+          "only_policy": 137,
+          "only_none": 0,
+          "mcnemar_p": 1.1479437019748901e-41
+        }
+      }
+    },
+    "qwen25vl_7b": {
+      "integrity_errors": [],
+      "folds": {
+        "0": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "model_and_size": {
+              "8": "TEXT_COORD",
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD"
+            },
+            "paired_uplift": {
+              "8": "TEXT_COORD",
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 69.17,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 86.67,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 86.67,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 86.67,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 86.67,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 86.67,
+              "intervention_rate": 100.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 86.67,
+              "intervention_rate": 100.0
+            },
+            "paired_uplift": {
+              "accuracy": 86.67,
+              "intervention_rate": 100.0
+            },
+            "oracle": {
+              "accuracy": 89.17,
+              "intervention_rate": 20.0
+            }
+          }
+        },
+        "1": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "model_and_size": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "paired_uplift": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 64.17,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 84.17,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 84.17,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 84.17,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 84.17,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 84.17,
+              "intervention_rate": 100.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 84.17,
+              "intervention_rate": 100.0
+            },
+            "paired_uplift": {
+              "accuracy": 84.17,
+              "intervention_rate": 100.0
+            },
+            "oracle": {
+              "accuracy": 85.83,
+              "intervention_rate": 21.67
+            }
+          }
+        },
+        "2": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "model_and_size": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "paired_uplift": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 60.0,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 84.17,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 84.17,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 84.17,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 84.17,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 84.17,
+              "intervention_rate": 100.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 84.17,
+              "intervention_rate": 100.0
+            },
+            "paired_uplift": {
+              "accuracy": 84.17,
+              "intervention_rate": 100.0
+            },
+            "oracle": {
+              "accuracy": 90.0,
+              "intervention_rate": 30.0
+            }
+          }
+        },
+        "3": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "model_and_size": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "paired_uplift": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 67.5,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "paired_uplift": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "oracle": {
+              "accuracy": 87.5,
+              "intervention_rate": 20.0
+            }
+          }
+        },
+        "4": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "model_and_size": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "paired_uplift": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 60.0,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 83.33,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 83.33,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 83.33,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 83.33,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 83.33,
+              "intervention_rate": 100.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 83.33,
+              "intervention_rate": 100.0
+            },
+            "paired_uplift": {
+              "accuracy": 83.33,
+              "intervention_rate": 100.0
+            },
+            "oracle": {
+              "accuracy": 88.33,
+              "intervention_rate": 28.33
+            }
+          }
+        }
+      },
+      "bins": {
+        "1": {
+          "NONE": 0.0,
+          "always_text_coord": 23.0,
+          "model_and_size": 23.0,
+          "paired_uplift": 23.0,
+          "oracle": 33.0
+        },
+        "2": {
+          "NONE": 59.0,
+          "always_text_coord": 97.0,
+          "model_and_size": 97.0,
+          "paired_uplift": 97.0,
+          "oracle": 100.0
+        },
+        "3": {
+          "NONE": 70.0,
+          "always_text_coord": 93.0,
+          "model_and_size": 93.0,
+          "paired_uplift": 93.0,
+          "oracle": 98.0
+        },
+        "4": {
+          "NONE": 67.0,
+          "always_text_coord": 96.0,
+          "model_and_size": 96.0,
+          "paired_uplift": 96.0,
+          "oracle": 98.0
+        },
+        "6": {
+          "NONE": 96.0,
+          "always_text_coord": 100.0,
+          "model_and_size": 100.0,
+          "paired_uplift": 100.0,
+          "oracle": 100.0
+        },
+        "8": {
+          "NONE": 93.0,
+          "always_text_coord": 100.0,
+          "model_and_size": 100.0,
+          "paired_uplift": 100.0,
+          "oracle": 100.0
+        }
+      },
+      "lcb": {
+        "0.0": {
+          "accuracy": 84.17,
+          "delta_vs_none_pp": 20.0,
+          "intervention_rate": 90.0
+        },
+        "0.01": {
+          "accuracy": 84.17,
+          "delta_vs_none_pp": 20.0,
+          "intervention_rate": 90.0
+        },
+        "0.02": {
+          "accuracy": 83.0,
+          "delta_vs_none_pp": 18.83,
+          "intervention_rate": 73.33
+        },
+        "0.05": {
+          "accuracy": 83.0,
+          "delta_vs_none_pp": 18.83,
+          "intervention_rate": 66.67
+        }
+      },
+      "action_agreement": {
+        "same": 30,
+        "total": 30,
+        "matrix": {
+          "TEXT_COORD->TEXT_COORD": 30
+        },
+        "agreement_rate": 1.0
+      },
+      "comparisons": {
+        "model_only": {
+          "accuracy": 84.83,
+          "delta_vs_none_pp": 20.67,
+          "bootstrap_ci_delta_pp": [
+            17.5,
+            23.84
+          ],
+          "only_policy": 124,
+          "only_none": 0,
+          "mcnemar_p": 9.4039548065783e-38
+        },
+        "size_only": {
+          "accuracy": 84.83,
+          "delta_vs_none_pp": 20.67,
+          "bootstrap_ci_delta_pp": [
+            17.5,
+            23.84
+          ],
+          "only_policy": 124,
+          "only_none": 0,
+          "mcnemar_p": 9.4039548065783e-38
+        },
+        "model_and_size": {
+          "accuracy": 84.83,
+          "delta_vs_none_pp": 20.67,
+          "bootstrap_ci_delta_pp": [
+            17.5,
+            23.84
+          ],
+          "only_policy": 124,
+          "only_none": 0,
+          "mcnemar_p": 9.4039548065783e-38
+        },
+        "cost_adjusted_model_and_size": {
+          "accuracy": 84.83,
+          "delta_vs_none_pp": 20.67,
+          "bootstrap_ci_delta_pp": [
+            17.5,
+            23.84
+          ],
+          "only_policy": 124,
+          "only_none": 0,
+          "mcnemar_p": 9.4039548065783e-38
+        },
+        "paired_uplift": {
+          "accuracy": 84.83,
+          "delta_vs_none_pp": 20.67,
+          "bootstrap_ci_delta_pp": [
+            17.5,
+            23.84
+          ],
+          "only_policy": 124,
+          "only_none": 0,
+          "mcnemar_p": 9.4039548065783e-38
+        },
+        "oracle": {
+          "accuracy": 88.17,
+          "delta_vs_none_pp": 24.0,
+          "bootstrap_ci_delta_pp": [
+            20.67,
+            27.33
+          ],
+          "only_policy": 144,
+          "only_none": 0,
+          "mcnemar_p": 8.96831017167883e-44
+        }
+      }
+    },
+    "qwen3vl_4b": {
+      "integrity_errors": [],
+      "folds": {
+        "0": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "ARROW",
+              "8": "ARROW"
+            },
+            "model_and_size": {
+              "8": "ARROW",
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "ARROW"
+            },
+            "paired_uplift": {
+              "8": "ARROW",
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "ARROW"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 66.67,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 77.5,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 77.5,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 77.5,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 79.17,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 79.17,
+              "intervention_rate": 100.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 79.17,
+              "intervention_rate": 100.0
+            },
+            "paired_uplift": {
+              "accuracy": 79.17,
+              "intervention_rate": 100.0
+            },
+            "oracle": {
+              "accuracy": 90.83,
+              "intervention_rate": 24.17
+            }
+          }
+        },
+        "1": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "ARROW",
+              "8": "DUAL_VIEW"
+            },
+            "model_and_size": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "ARROW",
+              "8": "DUAL_VIEW"
+            },
+            "paired_uplift": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "ARROW",
+              "8": "DUAL_VIEW"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 63.33,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 70.83,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 70.83,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 70.83,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 74.17,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 74.17,
+              "intervention_rate": 100.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 74.17,
+              "intervention_rate": 100.0
+            },
+            "paired_uplift": {
+              "accuracy": 74.17,
+              "intervention_rate": 100.0
+            },
+            "oracle": {
+              "accuracy": 85.0,
+              "intervention_rate": 21.67
+            }
+          }
+        },
+        "2": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "ARROW",
+              "8": "DUAL_VIEW"
+            },
+            "model_and_size": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "ARROW",
+              "8": "DUAL_VIEW"
+            },
+            "paired_uplift": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "ARROW",
+              "8": "DUAL_VIEW"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 64.17,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 75.0,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 75.0,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 75.0,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 75.0,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 75.0,
+              "intervention_rate": 100.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 75.0,
+              "intervention_rate": 100.0
+            },
+            "paired_uplift": {
+              "accuracy": 75.0,
+              "intervention_rate": 100.0
+            },
+            "oracle": {
+              "accuracy": 81.67,
+              "intervention_rate": 17.5
+            }
+          }
+        },
+        "3": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "ARROW",
+              "8": "DUAL_VIEW"
+            },
+            "model_and_size": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "ARROW",
+              "8": "DUAL_VIEW"
+            },
+            "paired_uplift": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "ARROW",
+              "8": "DUAL_VIEW"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 75.83,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 76.67,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 76.67,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 76.67,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 79.17,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 79.17,
+              "intervention_rate": 100.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 79.17,
+              "intervention_rate": 100.0
+            },
+            "paired_uplift": {
+              "accuracy": 79.17,
+              "intervention_rate": 100.0
+            },
+            "oracle": {
+              "accuracy": 85.83,
+              "intervention_rate": 10.0
+            }
+          }
+        },
+        "4": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "ARROW",
+              "8": "DUAL_VIEW"
+            },
+            "model_and_size": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "ARROW",
+              "8": "DUAL_VIEW"
+            },
+            "paired_uplift": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "ARROW",
+              "8": "DUAL_VIEW"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 65.83,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 75.83,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 75.83,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 75.83,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 75.83,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 75.83,
+              "intervention_rate": 100.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 75.83,
+              "intervention_rate": 100.0
+            },
+            "paired_uplift": {
+              "accuracy": 75.83,
+              "intervention_rate": 100.0
+            },
+            "oracle": {
+              "accuracy": 84.17,
+              "intervention_rate": 18.33
+            }
+          }
+        }
+      },
+      "bins": {
+        "1": {
+          "NONE": 14.0,
+          "always_text_coord": 37.0,
+          "model_and_size": 37.0,
+          "paired_uplift": 37.0,
+          "oracle": 48.0
+        },
+        "2": {
+          "NONE": 57.0,
+          "always_text_coord": 71.0,
+          "model_and_size": 71.0,
+          "paired_uplift": 71.0,
+          "oracle": 89.0
+        },
+        "3": {
+          "NONE": 72.0,
+          "always_text_coord": 77.0,
+          "model_and_size": 77.0,
+          "paired_uplift": 77.0,
+          "oracle": 87.0
+        },
+        "4": {
+          "NONE": 80.0,
+          "always_text_coord": 88.0,
+          "model_and_size": 88.0,
+          "paired_uplift": 88.0,
+          "oracle": 93.0
+        },
+        "6": {
+          "NONE": 92.0,
+          "always_text_coord": 94.0,
+          "model_and_size": 97.0,
+          "paired_uplift": 97.0,
+          "oracle": 98.0
+        },
+        "8": {
+          "NONE": 88.0,
+          "always_text_coord": 84.0,
+          "model_and_size": 90.0,
+          "paired_uplift": 90.0,
+          "oracle": 98.0
+        }
+      },
+      "lcb": {
+        "0.0": {
+          "accuracy": 74.67,
+          "delta_vs_none_pp": 7.5,
+          "intervention_rate": 63.33
+        },
+        "0.01": {
+          "accuracy": 74.67,
+          "delta_vs_none_pp": 7.5,
+          "intervention_rate": 63.33
+        },
+        "0.02": {
+          "accuracy": 73.17,
+          "delta_vs_none_pp": 6.0,
+          "intervention_rate": 43.33
+        },
+        "0.05": {
+          "accuracy": 71.67,
+          "delta_vs_none_pp": 4.5,
+          "intervention_rate": 26.67
+        }
+      },
+      "action_agreement": {
+        "same": 30,
+        "total": 30,
+        "matrix": {
+          "TEXT_COORD->TEXT_COORD": 20,
+          "ARROW->ARROW": 6,
+          "DUAL_VIEW->DUAL_VIEW": 4
+        },
+        "agreement_rate": 1.0
+      },
+      "comparisons": {
+        "model_only": {
+          "accuracy": 75.17,
+          "delta_vs_none_pp": 8.0,
+          "bootstrap_ci_delta_pp": [
+            5.33,
+            10.83
+          ],
+          "only_policy": 61,
+          "only_none": 13,
+          "mcnemar_p": 1.3936467518320873e-08
+        },
+        "size_only": {
+          "accuracy": 76.67,
+          "delta_vs_none_pp": 9.5,
+          "bootstrap_ci_delta_pp": [
+            6.67,
+            12.5
+          ],
+          "only_policy": 70,
+          "only_none": 13,
+          "mcnemar_p": 1.3333193226298718e-10
+        },
+        "model_and_size": {
+          "accuracy": 76.67,
+          "delta_vs_none_pp": 9.5,
+          "bootstrap_ci_delta_pp": [
+            6.67,
+            12.5
+          ],
+          "only_policy": 70,
+          "only_none": 13,
+          "mcnemar_p": 1.3333193226298718e-10
+        },
+        "cost_adjusted_model_and_size": {
+          "accuracy": 76.67,
+          "delta_vs_none_pp": 9.5,
+          "bootstrap_ci_delta_pp": [
+            6.67,
+            12.5
+          ],
+          "only_policy": 70,
+          "only_none": 13,
+          "mcnemar_p": 1.3333193226298718e-10
+        },
+        "paired_uplift": {
+          "accuracy": 76.67,
+          "delta_vs_none_pp": 9.5,
+          "bootstrap_ci_delta_pp": [
+            6.67,
+            12.5
+          ],
+          "only_policy": 70,
+          "only_none": 13,
+          "mcnemar_p": 1.3333193226298718e-10
+        },
+        "oracle": {
+          "accuracy": 85.5,
+          "delta_vs_none_pp": 18.33,
+          "bootstrap_ci_delta_pp": [
+            15.33,
+            21.5
+          ],
+          "only_policy": 110,
+          "only_none": 0,
+          "mcnemar_p": 1.5407439555097887e-33
+        }
+      }
+    },
+    "qwen3vl_8b": {
+      "integrity_errors": [],
+      "folds": {
+        "0": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "ARROW"
+            },
+            "model_and_size": {
+              "8": "NONE",
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "NONE",
+              "4": "TEXT_COORD",
+              "6": "NONE"
+            },
+            "paired_uplift": {
+              "8": "NONE",
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "NONE",
+              "4": "TEXT_COORD",
+              "6": "NONE"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 86.67,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 90.0,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 90.0,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 90.0,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 90.0,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 90.0,
+              "intervention_rate": 50.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 90.0,
+              "intervention_rate": 50.0
+            },
+            "paired_uplift": {
+              "accuracy": 90.0,
+              "intervention_rate": 50.0
+            },
+            "oracle": {
+              "accuracy": 92.5,
+              "intervention_rate": 5.83
+            }
+          }
+        },
+        "1": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "ARROW"
+            },
+            "model_and_size": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "NONE",
+              "4": "TEXT_COORD",
+              "6": "NONE",
+              "8": "NONE"
+            },
+            "paired_uplift": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "NONE",
+              "4": "TEXT_COORD",
+              "6": "NONE",
+              "8": "NONE"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 81.67,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 85.83,
+              "intervention_rate": 50.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 85.83,
+              "intervention_rate": 50.0
+            },
+            "paired_uplift": {
+              "accuracy": 85.83,
+              "intervention_rate": 50.0
+            },
+            "oracle": {
+              "accuracy": 88.33,
+              "intervention_rate": 6.67
+            }
+          }
+        },
+        "2": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "ARROW"
+            },
+            "model_and_size": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "NONE",
+              "4": "TEXT_COORD",
+              "6": "NONE",
+              "8": "NONE"
+            },
+            "paired_uplift": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "NONE",
+              "4": "TEXT_COORD",
+              "6": "NONE",
+              "8": "NONE"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 80.83,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 86.67,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 86.67,
+              "intervention_rate": 50.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 86.67,
+              "intervention_rate": 50.0
+            },
+            "paired_uplift": {
+              "accuracy": 86.67,
+              "intervention_rate": 50.0
+            },
+            "oracle": {
+              "accuracy": 88.33,
+              "intervention_rate": 7.5
+            }
+          }
+        },
+        "3": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "ARROW"
+            },
+            "model_and_size": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "NONE",
+              "4": "TEXT_COORD",
+              "6": "NONE",
+              "8": "NONE"
+            },
+            "paired_uplift": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "NONE",
+              "4": "TEXT_COORD",
+              "6": "NONE",
+              "8": "NONE"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 81.67,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 85.0,
+              "intervention_rate": 50.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 85.0,
+              "intervention_rate": 50.0
+            },
+            "paired_uplift": {
+              "accuracy": 85.0,
+              "intervention_rate": 50.0
+            },
+            "oracle": {
+              "accuracy": 87.5,
+              "intervention_rate": 5.83
+            }
+          }
+        },
+        "4": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "ARROW"
+            },
+            "model_and_size": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "NONE",
+              "4": "TEXT_COORD",
+              "6": "NONE",
+              "8": "NONE"
+            },
+            "paired_uplift": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "NONE",
+              "4": "TEXT_COORD",
+              "6": "NONE",
+              "8": "NONE"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 80.83,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 85.83,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 85.83,
+              "intervention_rate": 50.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 85.83,
+              "intervention_rate": 50.0
+            },
+            "paired_uplift": {
+              "accuracy": 85.83,
+              "intervention_rate": 50.0
+            },
+            "oracle": {
+              "accuracy": 89.17,
+              "intervention_rate": 8.33
+            }
+          }
+        }
+      },
+      "bins": {
+        "1": {
+          "NONE": 29.0,
+          "always_text_coord": 42.0,
+          "model_and_size": 42.0,
+          "paired_uplift": 42.0,
+          "oracle": 44.0
+        },
+        "2": {
+          "NONE": 83.0,
+          "always_text_coord": 92.0,
+          "model_and_size": 92.0,
+          "paired_uplift": 92.0,
+          "oracle": 97.0
+        },
+        "3": {
+          "NONE": 92.0,
+          "always_text_coord": 93.0,
+          "model_and_size": 92.0,
+          "paired_uplift": 92.0,
+          "oracle": 97.0
+        },
+        "4": {
+          "NONE": 92.0,
+          "always_text_coord": 96.0,
+          "model_and_size": 96.0,
+          "paired_uplift": 96.0,
+          "oracle": 99.0
+        },
+        "6": {
+          "NONE": 98.0,
+          "always_text_coord": 98.0,
+          "model_and_size": 98.0,
+          "paired_uplift": 98.0,
+          "oracle": 98.0
+        },
+        "8": {
+          "NONE": 100.0,
+          "always_text_coord": 99.0,
+          "model_and_size": 100.0,
+          "paired_uplift": 100.0,
+          "oracle": 100.0
+        }
+      },
+      "lcb": {
+        "0.0": {
+          "accuracy": 86.0,
+          "delta_vs_none_pp": 3.67,
+          "intervention_rate": 40.0
+        },
+        "0.01": {
+          "accuracy": 86.0,
+          "delta_vs_none_pp": 3.67,
+          "intervention_rate": 40.0
+        },
+        "0.02": {
+          "accuracy": 86.0,
+          "delta_vs_none_pp": 3.67,
+          "intervention_rate": 33.33
+        },
+        "0.05": {
+          "accuracy": 83.17,
+          "delta_vs_none_pp": 0.83,
+          "intervention_rate": 13.33
+        }
+      },
+      "action_agreement": {
+        "same": 30,
+        "total": 30,
+        "matrix": {
+          "TEXT_COORD->TEXT_COORD": 15,
+          "NONE->NONE": 15
+        },
+        "agreement_rate": 1.0
+      },
+      "comparisons": {
+        "model_only": {
+          "accuracy": 86.67,
+          "delta_vs_none_pp": 4.33,
+          "bootstrap_ci_delta_pp": [
+            2.33,
+            6.33
+          ],
+          "only_policy": 32,
+          "only_none": 6,
+          "mcnemar_p": 2.4342560209333897e-05
+        },
+        "size_only": {
+          "accuracy": 86.83,
+          "delta_vs_none_pp": 4.5,
+          "bootstrap_ci_delta_pp": [
+            2.67,
+            6.5
+          ],
+          "only_policy": 32,
+          "only_none": 5,
+          "mcnemar_p": 7.427530363202095e-06
+        },
+        "model_and_size": {
+          "accuracy": 86.67,
+          "delta_vs_none_pp": 4.33,
+          "bootstrap_ci_delta_pp": [
+            2.67,
+            6.17
+          ],
+          "only_policy": 28,
+          "only_none": 2,
+          "mcnemar_p": 8.67992639541626e-07
+        },
+        "cost_adjusted_model_and_size": {
+          "accuracy": 86.67,
+          "delta_vs_none_pp": 4.33,
+          "bootstrap_ci_delta_pp": [
+            2.67,
+            6.17
+          ],
+          "only_policy": 28,
+          "only_none": 2,
+          "mcnemar_p": 8.67992639541626e-07
+        },
+        "paired_uplift": {
+          "accuracy": 86.67,
+          "delta_vs_none_pp": 4.33,
+          "bootstrap_ci_delta_pp": [
+            2.67,
+            6.17
+          ],
+          "only_policy": 28,
+          "only_none": 2,
+          "mcnemar_p": 8.67992639541626e-07
+        },
+        "oracle": {
+          "accuracy": 89.17,
+          "delta_vs_none_pp": 6.83,
+          "bootstrap_ci_delta_pp": [
+            4.83,
+            8.83
+          ],
+          "only_policy": 41,
+          "only_none": 0,
+          "mcnemar_p": 9.094947017729282e-13
+        }
+      }
+    },
+    "smolvlm2_2b": {
+      "integrity_errors": [],
+      "folds": {
+        "0": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "model_and_size": {
+              "8": "NONE",
+              "1": "NONE",
+              "2": "TEXT_COORD",
+              "3": "NONE",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD"
+            },
+            "paired_uplift": {
+              "8": "NONE",
+              "1": "NONE",
+              "2": "TEXT_COORD",
+              "3": "NONE",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 60.83,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 63.33,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 63.33,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 63.33,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 63.33,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 64.17,
+              "intervention_rate": 50.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 64.17,
+              "intervention_rate": 50.0
+            },
+            "paired_uplift": {
+              "accuracy": 64.17,
+              "intervention_rate": 50.0
+            },
+            "oracle": {
+              "accuracy": 65.83,
+              "intervention_rate": 5.0
+            }
+          }
+        },
+        "1": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "model_and_size": {
+              "1": "NONE",
+              "2": "TEXT_COORD",
+              "3": "NONE",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "NONE"
+            },
+            "paired_uplift": {
+              "1": "NONE",
+              "2": "TEXT_COORD",
+              "3": "NONE",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "NONE"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 50.83,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 54.17,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 54.17,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 54.17,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 54.17,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 54.17,
+              "intervention_rate": 50.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 54.17,
+              "intervention_rate": 50.0
+            },
+            "paired_uplift": {
+              "accuracy": 54.17,
+              "intervention_rate": 50.0
+            },
+            "oracle": {
+              "accuracy": 57.5,
+              "intervention_rate": 6.67
+            }
+          }
+        },
+        "2": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "model_and_size": {
+              "1": "NONE",
+              "2": "TEXT_COORD",
+              "3": "NONE",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "NONE"
+            },
+            "paired_uplift": {
+              "1": "NONE",
+              "2": "TEXT_COORD",
+              "3": "NONE",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "NONE"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 40.0,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 42.5,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 42.5,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 42.5,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 42.5,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 41.67,
+              "intervention_rate": 50.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 41.67,
+              "intervention_rate": 50.0
+            },
+            "paired_uplift": {
+              "accuracy": 41.67,
+              "intervention_rate": 50.0
+            },
+            "oracle": {
+              "accuracy": 50.0,
+              "intervention_rate": 10.0
+            }
+          }
+        },
+        "3": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "model_and_size": {
+              "1": "NONE",
+              "2": "TEXT_COORD",
+              "3": "NONE",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "NONE"
+            },
+            "paired_uplift": {
+              "1": "NONE",
+              "2": "TEXT_COORD",
+              "3": "NONE",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "NONE"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 49.17,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 52.5,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 52.5,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 52.5,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 52.5,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 51.67,
+              "intervention_rate": 50.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 51.67,
+              "intervention_rate": 50.0
+            },
+            "paired_uplift": {
+              "accuracy": 51.67,
+              "intervention_rate": 50.0
+            },
+            "oracle": {
+              "accuracy": 56.67,
+              "intervention_rate": 7.5
+            }
+          }
+        },
+        "4": {
+          "train_scenes": 480,
+          "test_scenes": 120,
+          "actions": {
+            "global": "TEXT_COORD",
+            "model_only": "TEXT_COORD",
+            "size_only": {
+              "1": "TEXT_COORD",
+              "2": "TEXT_COORD",
+              "3": "TEXT_COORD",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "TEXT_COORD"
+            },
+            "model_and_size": {
+              "1": "NONE",
+              "2": "TEXT_COORD",
+              "3": "NONE",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "NONE"
+            },
+            "paired_uplift": {
+              "1": "NONE",
+              "2": "TEXT_COORD",
+              "3": "NONE",
+              "4": "TEXT_COORD",
+              "6": "TEXT_COORD",
+              "8": "NONE"
+            }
+          },
+          "metrics": {
+            "NONE": {
+              "accuracy": 43.33,
+              "intervention_rate": 0.0
+            },
+            "always_text_coord": {
+              "accuracy": 43.33,
+              "intervention_rate": 100.0
+            },
+            "global_action": {
+              "accuracy": 43.33,
+              "intervention_rate": 100.0
+            },
+            "model_only": {
+              "accuracy": 43.33,
+              "intervention_rate": 100.0
+            },
+            "size_only": {
+              "accuracy": 43.33,
+              "intervention_rate": 100.0
+            },
+            "model_and_size": {
+              "accuracy": 45.0,
+              "intervention_rate": 50.0
+            },
+            "cost_adjusted_model_and_size": {
+              "accuracy": 45.0,
+              "intervention_rate": 50.0
+            },
+            "paired_uplift": {
+              "accuracy": 45.0,
+              "intervention_rate": 50.0
+            },
+            "oracle": {
+              "accuracy": 50.0,
+              "intervention_rate": 6.67
+            }
+          }
+        }
+      },
+      "bins": {
+        "1": {
+          "NONE": 15.0,
+          "always_text_coord": 13.0,
+          "model_and_size": 15.0,
+          "paired_uplift": 15.0,
+          "oracle": 18.0
+        },
+        "2": {
+          "NONE": 22.0,
+          "always_text_coord": 26.0,
+          "model_and_size": 26.0,
+          "paired_uplift": 26.0,
+          "oracle": 29.0
+        },
+        "3": {
+          "NONE": 45.0,
+          "always_text_coord": 45.0,
+          "model_and_size": 45.0,
+          "paired_uplift": 45.0,
+          "oracle": 48.0
+        },
+        "4": {
+          "NONE": 72.0,
+          "always_text_coord": 75.0,
+          "model_and_size": 75.0,
+          "paired_uplift": 75.0,
+          "oracle": 81.0
+        },
+        "6": {
+          "NONE": 59.0,
+          "always_text_coord": 67.0,
+          "model_and_size": 67.0,
+          "paired_uplift": 67.0,
+          "oracle": 74.0
+        },
+        "8": {
+          "NONE": 80.0,
+          "always_text_coord": 81.0,
+          "model_and_size": 80.0,
+          "paired_uplift": 80.0,
+          "oracle": 86.0
+        }
+      },
+      "lcb": {
+        "0.0": {
+          "accuracy": 49.67,
+          "delta_vs_none_pp": 0.83,
+          "intervention_rate": 16.67
+        },
+        "0.01": {
+          "accuracy": 49.67,
+          "delta_vs_none_pp": 0.83,
+          "intervention_rate": 16.67
+        },
+        "0.02": {
+          "accuracy": 49.33,
+          "delta_vs_none_pp": 0.5,
+          "intervention_rate": 10.0
+        },
+        "0.05": {
+          "accuracy": 48.83,
+          "delta_vs_none_pp": 0.0,
+          "intervention_rate": 0.0
+        }
+      },
+      "action_agreement": {
+        "same": 30,
+        "total": 30,
+        "matrix": {
+          "NONE->NONE": 15,
+          "TEXT_COORD->TEXT_COORD": 15
+        },
+        "agreement_rate": 1.0
+      },
+      "comparisons": {
+        "model_only": {
+          "accuracy": 51.17,
+          "delta_vs_none_pp": 2.33,
+          "bootstrap_ci_delta_pp": [
+            0.33,
+            4.33
+          ],
+          "only_policy": 25,
+          "only_none": 11,
+          "mcnemar_p": 0.028816719655878845
+        },
+        "size_only": {
+          "accuracy": 51.17,
+          "delta_vs_none_pp": 2.33,
+          "bootstrap_ci_delta_pp": [
+            0.33,
+            4.33
+          ],
+          "only_policy": 25,
+          "only_none": 11,
+          "mcnemar_p": 0.028816719655878845
+        },
+        "model_and_size": {
+          "accuracy": 51.33,
+          "delta_vs_none_pp": 2.5,
+          "bootstrap_ci_delta_pp": [
+            1.0,
+            4.17
+          ],
+          "only_policy": 19,
+          "only_none": 4,
+          "mcnemar_p": 0.002599477767944336
+        },
+        "cost_adjusted_model_and_size": {
+          "accuracy": 51.33,
+          "delta_vs_none_pp": 2.5,
+          "bootstrap_ci_delta_pp": [
+            1.0,
+            4.17
+          ],
+          "only_policy": 19,
+          "only_none": 4,
+          "mcnemar_p": 0.002599477767944336
+        },
+        "paired_uplift": {
+          "accuracy": 51.33,
+          "delta_vs_none_pp": 2.5,
+          "bootstrap_ci_delta_pp": [
+            1.0,
+            4.17
+          ],
+          "only_policy": 19,
+          "only_none": 4,
+          "mcnemar_p": 0.002599477767944336
+        },
+        "oracle": {
+          "accuracy": 56.0,
+          "delta_vs_none_pp": 7.17,
+          "bootstrap_ci_delta_pp": [
+            5.17,
+            9.33
+          ],
+          "only_policy": 43,
+          "only_none": 0,
+          "mcnemar_p": 2.2737367544323206e-13
+        }
+      }
+    }
+  },
+  "macro": {
+    "NONE": 63.85,
+    "always_text_coord": 70.2,
+    "global_action": 72.11,
+    "model_only": 72.11,
+    "size_only": 73.11,
+    "model_and_size": 73.59,
+    "cost_adjusted_model_and_size": 73.59,
+    "paired_uplift": 73.59,
+    "oracle": 79.72
+  },
+  "macro_comparisons": {
+    "always_text_coord": {
+      "accuracy": 70.2,
+      "delta_vs_none_pp": 6.35,
+      "bootstrap_ci_delta_pp": [
+        5.41,
+        7.33
+      ],
+      "only_policy": 535,
+      "only_none": 192,
+      "mcnemar_p": 2.7665555115603565e-38
+    },
+    "global_action": {
+      "accuracy": 72.11,
+      "delta_vs_none_pp": 8.26,
+      "bootstrap_ci_delta_pp": [
+        7.22,
+        9.3
+      ],
+      "only_policy": 630,
+      "only_none": 184,
+      "mcnemar_p": 7.464454993758379e-58
+    },
+    "model_only": {
+      "accuracy": 72.11,
+      "delta_vs_none_pp": 8.26,
+      "bootstrap_ci_delta_pp": [
+        7.22,
+        9.3
+      ],
+      "only_policy": 630,
+      "only_none": 184,
+      "mcnemar_p": 7.464454993758379e-58
+    },
+    "size_only": {
+      "accuracy": 73.11,
+      "delta_vs_none_pp": 9.26,
+      "bootstrap_ci_delta_pp": [
+        8.26,
+        10.28
+      ],
+      "only_policy": 657,
+      "only_none": 157,
+      "mcnemar_p": 1.9120061916425042e-73
+    },
+    "model_and_size": {
+      "accuracy": 73.59,
+      "delta_vs_none_pp": 9.74,
+      "bootstrap_ci_delta_pp": [
+        8.83,
+        10.67
+      ],
+      "only_policy": 610,
+      "only_none": 84,
+      "mcnemar_p": 2.1352837497627274e-99
+    },
+    "cost_adjusted_model_and_size": {
+      "accuracy": 73.59,
+      "delta_vs_none_pp": 9.74,
+      "bootstrap_ci_delta_pp": [
+        8.83,
+        10.67
+      ],
+      "only_policy": 609,
+      "only_none": 83,
+      "mcnemar_p": 9.084950644402094e-100
+    },
+    "paired_uplift": {
+      "accuracy": 73.59,
+      "delta_vs_none_pp": 9.74,
+      "bootstrap_ci_delta_pp": [
+        8.83,
+        10.67
+      ],
+      "only_policy": 609,
+      "only_none": 83,
+      "mcnemar_p": 9.084950644402094e-100
+    },
+    "oracle": {
+      "accuracy": 79.72,
+      "delta_vs_none_pp": 15.87,
+      "bootstrap_ci_delta_pp": [
+        14.91,
+        16.85
+      ],
+      "only_policy": 857,
+      "only_none": 0,
+      "mcnemar_p": 2.0812474159298974e-258
+    }
+  },
+  "macro_comparisons_holm": {
+    "oracle": 1.664997932743918e-257,
+    "cost_adjusted_model_and_size": 6.3594654510814654e-99,
+    "paired_uplift": 6.3594654510814654e-99,
+    "model_and_size": 1.0676418748813636e-98,
+    "size_only": 7.648024766570017e-73,
+    "global_action": 2.2393364981275137e-57,
+    "model_only": 2.2393364981275137e-57,
+    "always_text_coord": 2.7665555115603565e-38
+  }
+}

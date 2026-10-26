@@ -8,7 +8,7 @@ import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.stats_util import wilson, mcnemar
+from scripts.stats_util import wilson, mcnemar, holm
 ROOT = Path(__file__).resolve().parents[1]; RAW = ROOT / "results" / "raw"; AGG = ROOT / "results" / "aggregated"; FIG = ROOT / "paper" / "figures"; TAB = ROOT / "results" / "tables"
 BLUE, ORANGE, INK, GRID, GREY = "#2a78d6", "#eb6834", "#33332f", "#d9d8d2", "#8b8a84"
 plt.rcParams.update({"font.size": 7.5, "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK, "xtick.color": INK, "ytick.color": INK, "axes.linewidth": 0.6, "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42})
@@ -66,21 +66,26 @@ def main():
             oa, ob, p = mcnemar(mm, cc); r.update({"control": ctl[-1], "k_hc_ctl": int(cc[hc[ok]].sum()), "only_method": oa, "only_control": ob, "p": p})
         rows.append(r)
     methods = [r for r in rows if r["method"] != "V*/SEAL (search forced)"]
+    wc = [r for r in methods if "control" in r]
+    corrected = holm({r["method"]: r["p"] for r in wc})
+    for r in wc:
+        r["p_holm"] = corrected[r["method"]]
     (AGG / "audit_methods.json").write_text(json.dumps({"n_methods": len(methods), "rows": rows}, indent=1, default=float))
     # ---- dumbbell
-    wc = [r for r in rows if "control" in r and r["method"] != "V*/SEAL (search forced)"]; wc.sort(key=lambda r: (r["k_hc"] - r["k_hc_ctl"]))
+    wc.sort(key=lambda r: (r["k_hc"] - r["k_hc_ctl"]))
     fig, ax = plt.subplots(figsize=(3.4, 0.125 * len(wc) + 0.6)); y = np.arange(len(wc))
     for yi, r in zip(y, wc):
-        col = ORANGE if (r["p"] < 0.05 and r["only_method"] < r["only_control"]) else BLUE if (r["p"] < 0.05) else GREY
+        col = ORANGE if (r["p_holm"] < 0.05 and r["only_method"] < r["only_control"]) else BLUE if (r["p_holm"] < 0.05) else GREY
         a_, b_ = 100 * r["k_hc_ctl"] / r["n_hc"], 100 * r["k_hc"] / r["n_hc"]; ax.plot([a_, b_], [yi, yi], color=col, lw=1.4); ax.plot(a_, yi, "o", mfc="white", mec=col, ms=3.5); ax.plot(b_, yi, "o", color=col, ms=3.5)
     ax.set_yticks(y); ax.set_yticklabels([r["method"] + ("*" if not r["complete"] else "") for r in wc], fontsize=6.2); ax.set_xlabel("Correct on high-contrast cases (%)"); ax.set_xlim(0, 100); ax.grid(axis="x", color=GRID, lw=0.4)
     fig.tight_layout(); fig.savefig(FIG / "fig_audit_dumbbell.pdf"); plt.close(fig)
     # ---- supplement longtable
     def esc(s): return s.replace("&", r"\&").replace("_", r"\_").replace("%", r"\%")
-    tex = [r"\begingroup\scriptsize\begin{longtable}{@{}l l l c r r r r@{}}", r"\caption{\textbf{All published-method runs} on ADS-Core (104 high-contrast cases; every method scores $0/104$ on near-background cases). $n$ in parentheses marks a partial run. Licence refers to the vendored repository; ``none'' means no LICENSE file, so the integration code is not redistributed. Only/ctl.: cases correct only for the method / only for the control (all 208 cases); $p$: exact two-sided McNemar, uncorrected.}\label{tab:audit-all}\\", r"\toprule", r"Method & Year & Backbone & Licence & High-contrast & Control & Only m./ctl. & $p$ \\", r"\midrule", r"\endhead"]
+    tex = [r"\begingroup\scriptsize\begin{longtable}{@{}p{.19\linewidth} p{.04\linewidth} p{.13\linewidth} p{.07\linewidth} r p{.16\linewidth} r r r@{}}", r"\caption{\textbf{All published-method runs} on ADS-Core (104 high-contrast cases; every method scores $0/104$ on near-background cases). $n$ in parentheses marks a partial run. Licence refers to the vendored repository; ``none'' means no LICENSE file, so the integration code is not redistributed. Only/ctl.: cases correct only for the method / only for the control (all 208 cases); $p_{\rm raw}$ is exact two-sided McNemar and $p_{\rm Holm}$ is corrected over the 22 matched-control comparisons. The forced-search V*/SEAL configuration is retained as a separate non-headline configuration.}\\", r"\toprule", r"Method & Year & Backbone & Licence & High-contrast & Control & Only m./ctl. & $p_{\rm raw}$ & $p_{\rm Holm}$ \\", r"\midrule", r"\endhead"]
     for r in rows:
         ci = wilson(r["k_hc"], r["n_hc"]); nn = "" if r["complete"] else f" ($n{{=}}{r['n_rows']}$)"
-        tex.append(f"{esc(r['method'])}~\\cite{{{r['cite']}}}{nn} & {r['year']} & {esc(r['backbone'])} & {esc(r['license'])} & {r['k_hc']}/{r['n_hc']} & " + (f"{r['k_hc_ctl']} ({esc(r['control'])}) & {r['only_method']}/{r['only_control']} & {r['p']:.3g} \\\\" if "control" in r else r" -- & -- & -- \\"))
+        p_holm = f"{r['p_holm']:.3g}" if "p_holm" in r else "--"
+        tex.append(f"{esc(r['method'])}~\\cite{{{r['cite']}}}{nn} & {r['year']} & {esc(r['backbone'])} & {esc(r['license'])} & {r['k_hc']}/{r['n_hc']} & " + (f"{r['k_hc_ctl']} ({esc(r['control'])}) & {r['only_method']}/{r['only_control']} & {r['p']:.3g} & {p_holm} \\\\" if "control" in r else r" -- & -- & -- & -- \\"))
     tex += [r"\bottomrule", r"\end{longtable}\endgroup"]; (TAB / "table_audit_longtable.tex").write_text("\n".join(tex) + "\n")
     print(len(rows), "rows;", len(wc), "with control")
 
