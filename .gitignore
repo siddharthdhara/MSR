@@ -72,3 +72,7 @@ ads/models/vendor_rap/
 .venv_graphofmark/
 results/raw/mechanism/*.npz
 results/raw/**/*smoke*
+
+# Model weights are distributed separately through Hugging Face.
+/checkpoints/*.pth
+/yolov8x.pt
