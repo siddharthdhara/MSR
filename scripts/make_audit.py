@@ -10,8 +10,8 @@ import matplotlib.pyplot as plt
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.stats_util import wilson, mcnemar, holm
 ROOT = Path(__file__).resolve().parents[1]; RAW = ROOT / "results" / "raw"; AGG = ROOT / "results" / "aggregated"; FIG = ROOT / "paper" / "figures"; TAB = ROOT / "results" / "tables"
-BLUE, ORANGE, INK, GRID, GREY = "#2a78d6", "#eb6834", "#33332f", "#d9d8d2", "#8b8a84"
-plt.rcParams.update({"font.size": 7.5, "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK, "xtick.color": INK, "ytick.color": INK, "axes.linewidth": 0.6, "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42})
+from scripts.figstyle import BLUE, ORANGE, INK, GRID, GREY, RED, apply as _apply_style, style_axis
+_apply_style()
 # name, cite, year, backbone, license, file, method col, control (kind, arg, label)
 SPEC = [
  ("V*/SEAL (search never triggered)", "vstar", "2024", "LLaVA-1.5-7B-based", "MIT", "vstar_baseline", "outcome", None),
@@ -73,12 +73,32 @@ def main():
     (AGG / "audit_methods.json").write_text(json.dumps({"n_methods": len(methods), "rows": rows}, indent=1, default=float))
     # ---- dumbbell
     wc.sort(key=lambda r: (r["k_hc"] - r["k_hc_ctl"]))
-    fig, ax = plt.subplots(figsize=(3.4, 0.125 * len(wc) + 0.6)); y = np.arange(len(wc))
+    fig, ax = plt.subplots(figsize=(4.5, 0.145 * len(wc) + 0.7)); y = np.arange(len(wc))
+    ax.grid(axis="x", color=GRID, lw=0.5, zorder=0); ax.set_axisbelow(True)
+    n_worse = n_better = n_ns = 0
     for yi, r in zip(y, wc):
-        col = ORANGE if (r["p_holm"] < 0.05 and r["only_method"] < r["only_control"]) else BLUE if (r["p_holm"] < 0.05) else GREY
-        a_, b_ = 100 * r["k_hc_ctl"] / r["n_hc"], 100 * r["k_hc"] / r["n_hc"]; ax.plot([a_, b_], [yi, yi], color=col, lw=1.4); ax.plot(a_, yi, "o", mfc="white", mec=col, ms=3.5); ax.plot(b_, yi, "o", color=col, ms=3.5)
-    ax.set_yticks(y); ax.set_yticklabels([r["method"] + ("*" if not r["complete"] else "") for r in wc], fontsize=6.2); ax.set_xlabel("Correct on high-contrast cases (%)"); ax.set_xlim(0, 100); ax.grid(axis="x", color=GRID, lw=0.4)
-    fig.tight_layout(); fig.savefig(FIG / "fig_audit_dumbbell.pdf"); plt.close(fig)
+        worse = r["p_holm"] < 0.05 and r["only_method"] < r["only_control"]
+        better = r["p_holm"] < 0.05 and not worse
+        col = RED if worse else BLUE if better else GREY
+        n_worse += worse; n_better += better; n_ns += not (worse or better)
+        a_, b_ = 100 * r["k_hc_ctl"] / r["n_hc"], 100 * r["k_hc"] / r["n_hc"]
+        lw = 2.0 if (worse or better) else 1.1
+        ax.plot([a_, b_], [yi, yi], color=col, lw=lw, zorder=3, solid_capstyle="round")
+        ax.plot(a_, yi, "o", mfc="white", mec=col, ms=4 if (worse or better) else 3.2, mew=1.1, zorder=4)
+        ax.plot(b_, yi, "o", color=col, ms=4 if (worse or better) else 3.2, zorder=4)
+    labels = [r["method"] + ("*" if not r["complete"] else "") for r in wc]
+    ax.set_yticks(y); ax.set_yticklabels(labels, fontsize=6.4)
+    for tick, r in zip(ax.get_yticklabels(), wc):
+        worse = r["p_holm"] < 0.05 and r["only_method"] < r["only_control"]
+        if worse: tick.set_color(RED); tick.set_fontweight("bold")
+    ax.set_xlabel("Correct on high-contrast cases (%)"); ax.set_xlim(0, 100)
+    fig.suptitle(f"Most published methods don't beat their own backbone\n({n_worse}/{len(wc)} sig. worse, {n_better}/{len(wc)} sig. better)", fontsize=7.6, x=0.02, ha="left", y=0.995, fontweight="bold")
+    from matplotlib.lines import Line2D
+    handles = [Line2D([0], [0], color=RED, lw=2, marker="o", ms=4, label="Significantly worse than control"),
+               Line2D([0], [0], color=BLUE, lw=2, marker="o", ms=4, label="Significantly better"),
+               Line2D([0], [0], color=GREY, lw=1.1, marker="o", ms=3.2, label="Not significant (Holm)")]
+    ax.legend(handles=handles, frameon=False, fontsize=5.6, loc="lower right")
+    fig.tight_layout(rect=(0, 0, 1, 0.955)); fig.savefig(FIG / "fig_audit_dumbbell.pdf"); plt.close(fig)
     # ---- supplement longtable
     def esc(s): return s.replace("&", r"\&").replace("_", r"\_").replace("%", r"\%")
     tex = [r"\begingroup\scriptsize\begin{longtable}{@{}p{.19\linewidth} p{.04\linewidth} p{.13\linewidth} p{.07\linewidth} r p{.16\linewidth} r r r@{}}", r"\caption{\textbf{All published-method runs} on ADS-Core (104 high-contrast cases; every method scores $0/104$ on near-background cases). $n$ in parentheses marks a partial run. Licence refers to the vendored repository; ``none'' means no LICENSE file, so the integration code is not redistributed. Only/ctl.: cases correct only for the method / only for the control (all 208 cases); $p_{\rm raw}$ is exact two-sided McNemar and $p_{\rm Holm}$ is corrected over the 22 matched-control comparisons. The forced-search V*/SEAL configuration is retained as a separate non-headline configuration.}\\", r"\toprule", r"Method & Year & Backbone & Licence & High-contrast & Control & Only m./ctl. & $p_{\rm raw}$ & $p_{\rm Holm}$ \\", r"\midrule", r"\endhead"]

@@ -10,8 +10,8 @@ warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.stats_util import wilson, mcnemar, holm
 ROOT = Path(__file__).resolve().parents[1]; RAW = ROOT / "results" / "raw"; AGG = ROOT / "results" / "aggregated"; FIG = ROOT / "paper" / "figures"; TAB = ROOT / "results" / "tables"
-BLUE, ORANGE, AQUA, VIOLET, INK, GRID, GREY, YEL, PINK = "#2a78d6", "#eb6834", "#1baf7a", "#6250d6", "#33332f", "#d9d8d2", "#8b8a84", "#eda100", "#e87ba4"
-plt.rcParams.update({"font.size": 7.5, "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK, "xtick.color": INK, "ytick.color": INK, "axes.linewidth": 0.6, "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42})
+from scripts.figstyle import BLUE, ORANGE, AQUA, VIOLET, INK, GRID, GREY, YEL, PINK, RED, apply as _apply_style, style_axis
+_apply_style()
 NAME = {"qwen25vl_3b": "Qwen2.5-VL-3B", "qwen3vl_4b": "Qwen3-VL-4B", "qwen25vl_7b": "Qwen2.5-VL-7B", "internvl3_8b": "InternVL3-8B", "llavaov_7b": "LLaVA-OV-7B"}
 DS = {"vstarbench": "V*Bench", "treebench": "TreeBench", "coco_smallcolor": "COCO-SmallColor"}
 CONDS = ["NONE", "SENT_ONLY", "BOX_ON", "BOX_PAD", "BOX_TOKENGAP", "ARROW", "TEXT_COORD", "DUAL_VIEW", "CROP"]
@@ -55,12 +55,20 @@ def main():
         tex.append(r"\midrule")
     tex[-1] = r"\bottomrule"; tex.append(r"\end{tabular}"); (TAB / "table_realworld.tex").write_text("\n".join(tex) + "\n")
     # figure: delta by condition per dataset, models as dots
-    fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.1), sharey=True); colm = {"qwen25vl_3b": BLUE, "qwen3vl_4b": ORANGE, "qwen25vl_7b": AQUA, "internvl3_8b": VIOLET, "llavaov_7b": YEL}; cs = ["BOX_ON", "BOX_PAD", "BOX_TOKENGAP", "ARROW", "TEXT_COORD", "DUAL_VIEW"]
+    fig, axs = plt.subplots(1, 3, figsize=(7.4, 2.6), sharey=True); colm = {"qwen25vl_3b": BLUE, "qwen3vl_4b": ORANGE, "qwen25vl_7b": AQUA, "internvl3_8b": VIOLET, "llavaov_7b": YEL}; cs = ["BOX_ON", "BOX_PAD", "BOX_TOKENGAP", "ARROW", "TEXT_COORD", "DUAL_VIEW"]
     for ax, ds in zip(axs, DS):
+        style_axis(ax)
         for m, r in R[ds].items():
-            dl = [100 * (r["rates"][c]["rate"] - r["rates"]["NONE"]["rate"]) for c in cs]; ax.plot(range(len(cs)), dl, "o", ms=4, color=colm[m], label=NAME[m])
-        ax.axhline(0, color=INK, lw=0.6); ax.set_xticks(range(len(cs))); ax.set_xticklabels([LAB[c] for c in cs], rotation=40, ha="right", fontsize=6.5); ax.set_title(DS[ds], fontsize=8); ax.grid(axis="y", color=GRID, lw=0.4)
-    axs[0].set_ylabel("Accuracy change vs.\\ no marker (pp)"); axs[0].legend(frameon=False, fontsize=5.5, loc="lower right"); fig.tight_layout(); fig.savefig(FIG / "fig_realworld_transfer.pdf"); plt.close(fig)
+            dl = [100 * (r["rates"][c]["rate"] - r["rates"]["NONE"]["rate"]) for c in cs]
+            ax.plot(range(len(cs)), dl, "-o", ms=4.5, lw=0.9, alpha=0.9, color=colm[m], label=NAME[m], zorder=3, mec="white", mew=0.4)
+        ax.axhline(0, color=INK, lw=1.1, zorder=2)
+        ylo, yhi = ax.get_ylim(); ax.axhspan(ylo, 0, color=RED, alpha=0.06, lw=0, zorder=0); ax.set_ylim(ylo, yhi)
+        ax.set_xticks(range(len(cs))); ax.set_xticklabels([LAB[c] for c in cs], rotation=40, ha="right", fontsize=6.8)
+        ax.set_title(DS[ds], fontsize=8.6, fontweight="bold")
+    axs[0].set_ylabel("Accuracy change vs.\\ no marker (pp)")
+    axs[0].legend(frameon=False, fontsize=5.8, loc="lower right")
+    fig.suptitle("Visual markers transfer their failure mode from synthetic to real photos", fontsize=8.8, x=0.01, ha="left", fontweight="bold")
+    fig.tight_layout(rect=(0.012, 0, 1, 0.90)); fig.savefig(FIG / "fig_realworld_transfer.pdf"); plt.close(fig)
     # -------- fixed-pixel study: accuracy change vs target min side (px) at fixed marker geometry
     F = {}; rows = []
     for ds in DS:
@@ -76,13 +84,19 @@ def main():
                     sel = P[b == lab]
                     if len(sel) >= 15: F.setdefault(cnd, {}).setdefault(f"{ds}|{m}", {})[lab] = {"n": len(sel), "delta_pp": float(100 * (sel[cnd].mean() - sel["NONE"].mean())), "none_acc": float(sel["NONE"].mean())}
         (AGG / "realworld_fixedpx.json").write_text(json.dumps(F, indent=1, default=float))
-        fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.1), sharey=True); labs = ["<8", "8-16", "16-32", "32-64", "64-128", ">128"]
+        fig, axs = plt.subplots(1, 3, figsize=(7.4, 2.6), sharey=True); labs = ["<8", "8-16", "16-32", "32-64", "64-128", ">128"]
         for ax, ds in zip(axs, DS):
+            style_axis(ax)
             for m in NAME:
                 key = f"{ds}|{m}"; y = [F.get("BOX_ON", {}).get(key, {}).get(l, {}).get("delta_pp", np.nan) for l in labs]
-                if np.isfinite(y).any(): ax.plot(range(len(labs)), y, "-o", ms=3, lw=1, color=colm[m], label=NAME[m])
-            ax.axhline(0, color=INK, lw=0.6); ax.set_xticks(range(len(labs))); ax.set_xticklabels(labs, fontsize=6.5); ax.set_xlabel("Target min side (px)"); ax.set_title(DS[ds], fontsize=8); ax.grid(axis="y", color=GRID, lw=0.4)
-        axs[0].set_ylabel("Edge box vs.\\ none, accuracy change (pp)"); axs[0].legend(frameon=False, fontsize=5.5); fig.tight_layout(); fig.savefig(FIG / "fig_fixedpx_size.pdf"); plt.close(fig)
+                if np.isfinite(y).any(): ax.plot(range(len(labs)), y, "-o", ms=4, lw=1.3, color=colm[m], label=NAME[m], zorder=3, mec="white", mew=0.4)
+            ax.axhline(0, color=INK, lw=1.1, zorder=2)
+            ylo, yhi = ax.get_ylim(); ax.axhspan(ylo, 0, color=RED, alpha=0.06, lw=0, zorder=0); ax.set_ylim(ylo, yhi)
+            ax.set_xticks(range(len(labs))); ax.set_xticklabels(labs, fontsize=6.8)
+            ax.set_xlabel("Target min side (px)"); ax.set_title(DS[ds], fontsize=8.6, fontweight="bold")
+        axs[0].set_ylabel("Edge box vs.\\ none, accuracy change (pp)"); axs[0].legend(frameon=False, fontsize=5.8)
+        fig.suptitle("The smallest real-world targets lose the most accuracy when boxed", fontsize=8.8, x=0.01, ha="left", fontweight="bold")
+        fig.tight_layout(rect=(0.012, 0, 1, 0.90)); fig.savefig(FIG / "fig_fixedpx_size.pdf"); plt.close(fig)
     print({ds: list(R[ds]) for ds in DS}, list(F.get("BOX_PAD6", {}))[:6])
 
 if __name__ == "__main__": main()

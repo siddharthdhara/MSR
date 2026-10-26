@@ -45,3 +45,40 @@ A24 & P & Selective risk, unsafe-stale rate, error taxonomy; no calibration boun
 \caption{Ablation panels for Qwen2.5-VL-3B (A03, A04, A05/A23, A06/A15, A07, A08/A21, A13/A24, A17). Qwen3-VL-4B panels are in \texttt{results/aggregated/ablations.json}.}
 \label{fig:ablation-matrix}
 \end{figure*}
+
+\subsection{Marker style and marking density pilots}
+\label{sec:s-mark-style-density}
+
+Two small, fully paired pilots (Qwen2.5-VL-3B, $n=40$ high-contrast ADS-Core scenes each, same 40 scenes in both) probe two mechanism questions raised but not isolated by the main marker-geometry results: does the \emph{shape} of the overlay matter independently of distance, and does marking \emph{non-target} objects also cost accuracy. Both are pilots, not held-out claims, and are reported with exact McNemar tests against the shared \textsc{none} control.
+
+\textbf{Marker style.} Holding the decoy's own box geometry fixed, we compare a labelled box, an unlabelled box, a thin on-edge box, and a non-overlapping nearby arrow against no marker (Table~\ref{tab:mark-style}, Figure~\ref{fig:mark-style}). All three overlapping box variants lose 32--38\,pp against \textsc{none} ($p<0.0005$ each); the non-overlapping arrow loses only 7.5\,pp and is not significant ($p=0.38$). This is consistent with the main-paper distance-dose-response result (Figure~\ref{fig:marker-distance} in the main text): what matters is whether the overlay occludes or sits adjacent to the decoy's own pixels, not which shape is drawn.
+
+\begin{table}[t]
+\centering\scriptsize
+\input{../results/tables/table_mark_style.tex}
+\caption{Marker-style pilot: fixed decoy geometry, varying overlay shape ($n=40$ paired high-contrast scenes, Qwen2.5-VL-3B).}
+\label{tab:mark-style}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_mark_style.pdf}
+\caption{Marker-style pilot (Table~\ref{tab:mark-style}). Error bars are Wilson 95\% intervals; the dashed line is the \textsc{none} rate.}
+\label{fig:mark-style}
+\end{figure}
+
+\textbf{Marking density.} A second pilot on the same 40 scenes marks (i) only the decoy, (ii) only the other, non-target objects in the scene, or (iii) every object, each with the same labelled-box style (Table~\ref{tab:mark-density}, Figure~\ref{fig:mark-density}). Marking only the \emph{other} objects while leaving the decoy itself unmarked still costs 22.5\,pp ($p=0.0039$), comparable to marking the decoy alone (35\,pp) or marking everything (30\,pp). The failure is therefore not solely a property of occluding the decoy's own pixels: adding any salient overlay to the scene measurably degrades the model's ability to answer about the unmarked decoy, which is more consistent with a general distraction/attention-reallocation account than with occlusion alone. We do not have the statistical power at $n=40$ to rule out a smaller true gap between the three marked conditions.
+
+\begin{table}[t]
+\centering\scriptsize
+\input{../results/tables/table_mark_density.tex}
+\caption{Marking-density pilot: which objects in the scene carry a labelled box ($n=40$ paired high-contrast scenes, Qwen2.5-VL-3B).}
+\label{tab:mark-density}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_mark_density.pdf}
+\caption{Marking-density pilot (Table~\ref{tab:mark-density}). Error bars are Wilson 95\% intervals; the dashed line is the \textsc{none} rate.}
+\label{fig:mark-density}
+\end{figure}

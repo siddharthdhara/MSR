@@ -9,7 +9,8 @@ import matplotlib.pyplot as plt
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.marker_study import cases, render, build_conditions, PAD_SWEEP
 ROOT = Path(__file__).resolve().parents[1]; FIG = ROOT / "paper" / "figures"
-INK = "#33332f"; plt.rcParams.update({"font.size": 7, "pdf.fonttype": 42, "text.color": INK})
+from scripts.figstyle import INK, RED, GREEN, apply as _apply_style
+_apply_style(base=7.5)
 MODELS = ["qwen25vl_3b", "internvl3_8b", "llavaov_0.5b"]; NAME = {"qwen25vl_3b": "Qwen2.5-VL-3B", "internvl3_8b": "InternVL3-8B", "llavaov_0.5b": "LLaVA-OV-0.5B", "qwen3vl_4b": "Qwen3-VL-4B"}
 TAG = {"qwen25vl_3b": "Q", "internvl3_8b": "I", "llavaov_0.5b": "L", "qwen3vl_4b": "Q3"}; SYM = {"CORRECT": "\u2713", "STALE": "S", "OTHER": "?"}
 SHOW = [("NONE", "No marker"), ("SENT_ONLY", "Sentence only"), ("ARROW_NEARBY", "Arrow"), ("THIN_BOX", "Box on edge"), ("BOX_UNLABELED", "Box, 6px gap"), ("ALL_BOX", "SAM3 marks"), ("PAD32", "Box, 32px gap")]
@@ -35,13 +36,15 @@ def main():
             big = ImageOps.expand(conds[k][0], border=48, fill=(235, 235, 230)); ins.imshow(big.crop((dec.cx - 36 + 48, dec.cy - 36 + 48, dec.cx + 36 + 48, dec.cy + 36 + 48)).resize((216, 216), 0)); ins.set_xticks([]); ins.set_yticks([])
             for sp in ins.spines.values(): sp.set_edgecolor("#e34948"); sp.set_linewidth(0.8)
             for s in ax.spines.values(): s.set_linewidth(0.4)
-            if i == 0: ax.set_title(lab, fontsize=6.5)
+            if i == 0: ax.set_title(lab, fontsize=7.2, fontweight="bold")
             ans = {m: D[m].loc[f"{c['rid']}#{k}"] for m in D if f"{c['rid']}#{k}" in D[m].index}
-            ax.set_xlabel("  ".join(f"{TAG[m]}:{SYM[a.outcome]}" for m, a in ans.items()), fontsize=5.5, labelpad=1.5)
-        axs[i, 0].set_ylabel(f"{c['pred']}\n(truth: yellow)", fontsize=6)
+            xlab = ax.set_xlabel("  ".join(f"{TAG[m]}:{SYM[a.outcome]}" for m, a in ans.items()), fontsize=6, labelpad=2, fontweight="bold")
+            xlab.set_color(GREEN if all(a.outcome == "CORRECT" for a in ans.values()) else RED if k != "NONE" else INK)
+        axs[i, 0].set_ylabel(f"{c['pred']}\n(truth: yellow)", fontsize=6.5, fontweight="bold")
         cx, cy = dec.cx, dec.cy
         for j in range(len(SHOW)): axs[i, j].plot([cx], [cy], "none")
-    fig.tight_layout(pad=0.3, h_pad=1.0); fig.savefig(FIG / "fig_qualitative_markers.pdf"); plt.close(fig)
+    fig.suptitle("A visible marker turns a correct answer into a stale one (green = correct, red = wrong)", fontsize=8.5, x=0.01, ha="left", fontweight="bold", y=1.0)
+    fig.tight_layout(pad=0.3, h_pad=1.0, rect=(0, 0, 1, 0.95)); fig.savefig(FIG / "fig_qualitative_markers.pdf"); plt.close(fig)
     # dose-response crops
     c = picked[0]; img = render(c["scene"], c["rgb"]); conds = build_conditions(c, img, dets.get(c["rid"])); dec = c["scene"].objects[-1]
     fig, axs = plt.subplots(1, len(PAD_SWEEP) + 1, figsize=(7.2, 1.55)); half = 56

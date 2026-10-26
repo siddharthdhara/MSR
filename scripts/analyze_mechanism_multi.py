@@ -9,8 +9,8 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 ROOT = Path(__file__).resolve().parents[1]; RAW = ROOT / "results" / "raw" / "mechanism"; AGG = ROOT / "results" / "aggregated"; FIG = ROOT / "paper" / "figures"; TAB = ROOT / "results" / "tables"
-BLUE, ORANGE, VIOLET, INK, GRID = "#2a78d6", "#eb6834", "#6250d6", "#33332f", "#d9d8d2"
-plt.rcParams.update({"font.size": 7.5, "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK, "xtick.color": INK, "ytick.color": INK, "axes.linewidth": 0.6, "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42})
+from scripts.figstyle import BLUE, ORANGE, VIOLET, INK, GRID, RED, apply as _apply_style, style_axis
+_apply_style()
 MODELS = [("qwen25vl_3b", "qwen25vl_3b_mech.pkl", "vision_feats.npz", "Qwen2.5-VL-3B", 36, 504 / 512), ("qwen3vl_4b", "qwen3vl_4b_mech.pkl", "qwen3vl_4b_vision_feats.npz", "Qwen3-VL-4B", 36, 1.0), ("internvl3_8b", "internvl3_8b_mech.pkl", "internvl3_8b_vision_feats.npz", "InternVL3-8B", 28, 1.0)]
 CONDS = [("CLEAN", "No marker", INK), ("BOX", "Box (6 px gap)", ORANGE), ("THIN_BOX", "Box on edge", VIOLET), ("ARROW", "Arrow", BLUE)]
 PL35 = list(range(0, 36, 2)) + [35]; rng = np.random.default_rng(0)
@@ -63,16 +63,19 @@ def main():
         ax2[0, mi].set_title(name, fontsize=8); ax2[0, mi].set_xlabel("Layer")
     ax2[0, 0].set_ylabel("Attention to decoy tokens"); h_, l_ = ax2[0, 0].get_legend_handles_labels(); fig2.legend(h_, l_, frameon=False, fontsize=6.5, ncol=4, loc="lower center"); fig2.tight_layout(rect=(0, 0.06, 1, 1)); fig2.savefig(FIG / "fig_mechanism_attention.pdf"); plt.close(fig2)
     for k in out: out[k]["attn_last8_mean"] = ar[k]
-    fig3, ax3 = plt.subplots(1, 2, figsize=(3.45, 1.9)); mcols = {"qwen25vl_3b": BLUE, "qwen3vl_4b": ORANGE, "internvl3_8b": VIOLET}; names_ = {m[0]: m[3] for m in MODELS}
+    fig3, ax3 = plt.subplots(1, 2, figsize=(4.6, 2.3)); mcols = {"qwen25vl_3b": BLUE, "qwen3vl_4b": ORANGE, "internvl3_8b": VIOLET}; names_ = {m[0]: m[3] for m in MODELS}
+    style_axis(ax3[0]); style_axis(ax3[1])
     for key, *_ in MODELS:
         rr = out[key]["patching"].get("BOX")
-        if rr: xs_ = np.linspace(0, 1, len(rr["restore"])); ax3[0].plot(xs_, rr["restore"], color=mcols[key], lw=1.2, label=names_[key])
-    ax3[0].axhline(1, color=GRID, lw=0.6); ax3[0].axhline(0, color=GRID, lw=0.6); ax3[0].set_xlabel("Patched layer (relative depth)", fontsize=6.5); ax3[0].set_ylabel("Restoration of margin", fontsize=6.5); ax3[0].set_ylim(-0.2, 1.3); ax3[0].legend(frameon=False, fontsize=5.2, loc="lower left"); ax3[0].tick_params(labelsize=6)
+        if rr: xs_ = np.linspace(0, 1, len(rr["restore"])); ax3[0].plot(xs_, rr["restore"], color=mcols[key], lw=1.6, label=names_[key])
+    ax3[0].axhline(1, color=GRID, lw=0.7); ax3[0].axhline(0, color=GRID, lw=0.7); ax3[0].set_xlabel("Patched layer (relative depth)", fontsize=7); ax3[0].set_ylabel("Restoration of margin", fontsize=7); ax3[0].set_ylim(-0.2, 1.3); ax3[0].legend(frameon=False, fontsize=5.6, loc="lower left"); ax3[0].tick_params(labelsize=6.5)
+    ax3[0].set_title("Marker evidence injected early,\noverwritten by late layers", fontsize=6.6, loc="left")
     wd = 0.26
-    for ci, (c, lab, col) in enumerate([("CLEAN", "No marker", INK), ("BOX", "Box", ORANGE), ("ARROW", "Arrow", BLUE)]):
-        ax3[1].bar(np.arange(3) + (ci - 1) * wd, [out[k]["by_size"][2]["margin"][c][0] for k, *_ in MODELS], wd, color=col, label=lab)
-    ax3[1].set_xticks(range(3)); ax3[1].set_xticklabels(["Q2.5-3B", "Q3-4B", "IVL3-8B"], fontsize=6); ax3[1].axhline(0, color=INK, lw=0.5); ax3[1].set_ylabel("Final margin (nats)", fontsize=6.5); ax3[1].legend(frameon=False, fontsize=5.2); ax3[1].tick_params(labelsize=6)
-    fig3.tight_layout(); fig3.savefig(FIG / "fig_mechanism_compact.pdf"); plt.close(fig3)
+    for ci, (c, lab, col) in enumerate([("CLEAN", "No marker", INK), ("BOX", "Box", RED), ("ARROW", "Arrow", BLUE)]):
+        ax3[1].bar(np.arange(3) + (ci - 1) * wd, [out[k]["by_size"][2]["margin"][c][0] for k, *_ in MODELS], wd, color=col, label=lab, edgecolor="white", lw=0.4, zorder=3)
+    ax3[1].set_xticks(range(3)); ax3[1].set_xticklabels(["Q2.5-3B", "Q3-4B", "IVL3-8B"], fontsize=6.5); ax3[1].axhline(0, color=INK, lw=0.6); ax3[1].set_ylabel("Final margin (nats)", fontsize=7); ax3[1].legend(frameon=False, fontsize=5.6); ax3[1].tick_params(labelsize=6.5)
+    ax3[1].set_title("A box flips the margin negative\non tiny decoys", fontsize=6.6, loc="left")
+    fig3.tight_layout(w_pad=2.2); fig3.savefig(FIG / "fig_mechanism_compact.pdf"); plt.close(fig3)
     (AGG / "mechanism_multi.json").write_text(json.dumps(out, indent=1, default=float))
     tex = [r"\begin{tabular}{llcccc}", r"\toprule", r"Model & Decoy & No marker & Box 6\,px & Box on edge & Arrow \\", r"\midrule"]
     for key, _, _, name, _, _ in MODELS:

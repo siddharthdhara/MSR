@@ -63,6 +63,23 @@ Table~\ref{tab:real} gives the full real-image transfer results (unmarked accura
 \caption{\textbf{Real-image transfer:} accuracy change (percentage points) versus no marker; first numeric column is the unmarked accuracy (\%). $^{*}$ Holm-significant (exact McNemar over the dataset's questions). Models that did not finish are omitted.}
 \label{tab:real}
 \end{table*}
+
+\paragraph{V*Bench, per-model breakdown and the oracle-crop ceiling.} Table~\ref{tab:vstarbench} and Figure~\ref{fig:vstarbench} give the per-model V*Bench accuracy (with Wilson 95\% intervals) behind the pooled delta in Table~\ref{tab:real}'s V*Bench rows, including an oracle-crop condition that pastes in a tight ground-truth crop of the target region as a diagnostic upper bound, not a deployable policy. The on-edge box (\textsc{box\_on}) is the only condition that costs accuracy for every one of the five models (Holm-significant for four of five); the gapped box and arrow are mixed, helping some models and hurting others. The oracle crop is not uniformly beneficial either: it helps three models substantially (up to $+22$\,pp for InternVL3-8B) but hurts Qwen3-VL-4B by $7$\,pp, which we attribute to the crop changing the image's aspect ratio and losing scene context that model otherwise uses. This reinforces the main paper's claim that no fixed intervention, including a geometrically perfect one, is safe to apply unconditionally.
+
+\begin{table}[t]
+\centering\scriptsize
+\input{../results/tables/table_vstarbench_transfer.tex}
+\caption{V*Bench accuracy (\%) by condition, all categories pooled; $^{*}$ Holm-significant vs.\ \textsc{none} (exact McNemar, within-model).}
+\label{tab:vstarbench}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_vstarbench_transfer.pdf}
+\caption{Same data as Table~\ref{tab:vstarbench}, with Wilson 95\% intervals. The on-edge box (red) is the only condition that lowers accuracy for every model.}
+\label{fig:vstarbench}
+\end{figure}
+
 \paragraph{Larger gaps (supplement to the main paper's "What helps" section).} Table~\ref{tab:gapext} reports tiny-decoy scenes (200 per model; decoy diameter $\le4$\,px) with boxes at larger gaps, an arrow $40$\,px away, and four corner ticks at $64$\,px.
 \begin{table}[t]
 \centering\scriptsize
@@ -143,6 +160,13 @@ Figure~\ref{fig:mech-full} gives the full per-architecture activation panels beh
 \caption{Matched held-out router comparison on the same 2,700 odd-indexed ADS-Scale scenes (macro over nine models). The oracle chooses the best candidate action after observing the outcome and is an upper bound, not a deployable policy.}
 \label{tab:router-baselines}
 \end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_router_ladder.pdf}
+\caption{Same matched comparison as Table~\ref{tab:router-baselines}, as a policy ladder against the no-marker baseline (dashed line). Every fixed always-apply-marker policy except always-arrow lands below no marker; only a policy that is calibrated per target-size bin (green) clears it, and still falls well short of the per-scene oracle.}
+\label{fig:router-ladder}
+\end{figure}
 
 \paragraph{Confidence-only adaptive baseline.} As an adaptive baseline independent of target-size calibration, we use the pre-existing A13/A24 rows for Qwen2.5-VL-3B and Qwen3-VL-4B. Five-fold cross-fitting selects the better fixed intervention (\textsc{box} or \textsc{arrow}) on the training folds and applies it only when the unmarked first-token confidence is below a threshold. Sweeping thresholds $0.2,0.4,0.6,0.8$ gives gains of $0.00,-0.00,-0.96,-0.48$\,pp for Qwen2.5-VL-3B and $0.00,0.00,+0.48,-0.48$\,pp for Qwen3-VL-4B. This confidence-only controller is therefore not a substitute for paired uplift and geometry calibration; it is included to establish that adaptivity alone is insufficient.
 

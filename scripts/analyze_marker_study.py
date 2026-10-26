@@ -14,9 +14,8 @@ sys.path.insert(0, str(ROOT)); from ads.models.vlm_zoo import ZOO
 ORDER = ["llavaov_0.5b", "smolvlm2_2b", "internvl3_2b", "qwen25vl_3b", "qwen3vl_4b", "qwen25vl_7b", "llavaov_7b", "internvl3_8b", "qwen3vl_8b"]
 NAME = {"llavaov_0.5b": "LLaVA-OV-0.5B", "smolvlm2_2b": "SmolVLM2-2.2B", "internvl3_2b": "InternVL3-2B", "qwen25vl_3b": "Qwen2.5-VL-3B", "qwen3vl_4b": "Qwen3-VL-4B",
         "qwen25vl_7b": "Qwen2.5-VL-7B", "llavaov_7b": "LLaVA-OV-7B", "internvl3_8b": "InternVL3-8B", "qwen3vl_8b": "Qwen3-VL-8B"}
-BLUE, ORANGE, AQUA, VIOLET, INK, GRID = "#2a78d6", "#eb6834", "#1baf7a", "#6250d6", "#33332f", "#d9d8d2"
-plt.rcParams.update({"font.size": 8, "axes.edgecolor": INK, "axes.labelcolor": INK, "text.color": INK, "xtick.color": INK, "ytick.color": INK, "axes.linewidth": 0.6,
-                     "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42})
+from scripts.figstyle import BLUE, ORANGE, AQUA, VIOLET, INK, GRID, RED, apply as _apply_style, style_axis
+_apply_style()
 COND_SHOW = [("NONE", "No marker"), ("SENT_ONLY", "Sentence only"), ("TEXT_HINT", "Text coords"), ("ARROW_NEARBY", "Arrow (decoy)"), ("ARROW_ALL", "Arrows (all)"),
              ("THIN_BOX", "Thin box on edge"), ("BOX_UNLABELED", "Box, 6px gap"), ("BOX_LABELED", "Box + label"), ("OTHERS_BOX", "Boxes on others"), ("ALL_BOX", "SAM3 set-of-marks")]
 PADS = [0, 2, 4, 8, 16, 32]
@@ -73,15 +72,23 @@ def by_size():
         tex += [r"\bottomrule", r"\end{tabular}"]; (TAB / f"table_marker_size_{name}.tex").write_text("\n".join(tex) + "\n")
     # geometry dose-response: correct rate vs distance from nearest marker pixel to decoy (decoy-targeting conditions only)
     TARGET = ["BOX_LABELED", "BOX_UNLABELED", "THIN_BOX", "ARROW_NEARBY"] + [f"PAD{g}" for g in PADS]; bins = [-1, 0, 3, 6, 10, 20, 40, 400]; labs = ["0", "1-3", "4-6", "7-10", "11-20", "21-40", ">40"]
-    fig, axs = plt.subplots(1, 2, figsize=(7.0, 1.9), sharey=True); res = {}
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.3), sharey=True); res = {}
     for ax, sz in zip(axs, (2, 8)):
+        style_axis(ax)
         for i, (m, d) in enumerate(D.items()):
             h = d[(d.color == "yellow_high_contrast") & (d.decoy_size_px == sz) & d.condition.isin(TARGET)].copy(); h["dmin"] = h.row_id.map(lambda r: (geo.get(r) or {}).get("dmin")); h = h[h.dmin.notna()]
             h["b"] = pd.cut(h.dmin, bins, labels=labs); g = h.groupby("b", observed=True).apply(lambda x: (x.outcome == "CORRECT").mean()); res[f"{m}|{sz}"] = g.to_dict()
-            ax.plot([labs.index(b) for b in g.index], 100 * g.values, "-o", ms=2.5, lw=0.7, alpha=0.55, color=["#2a78d6", "#eb6834", "#1baf7a", "#6250d6", "#eda100", "#e87ba4", "#008300", "#e34948", "#6c757d"][i % 9], label=NAME[m])
-        M = np.array([[res[f"{m}|{sz}"].get(b, np.nan) for b in labs] for m in D], float); ax.plot(range(len(labs)), 100 * np.nanmean(M, 0), "-s", color=INK, lw=1.8, ms=3.5, label="Mean over models", zorder=5)
-        ax.set_xticks(range(len(labs))); ax.set_xticklabels(labs); ax.set_xlabel("Distance from nearest marker pixel to decoy (px)"); ax.set_title(f"{2*sz}-px decoys", fontsize=8); ax.grid(axis="y", color=GRID, lw=0.4); ax.set_ylim(0, 100)
-    axs[0].set_ylabel("Correct, high-contrast (%)"); axs[1].legend(frameon=False, fontsize=5.5, ncol=2, loc="lower right"); fig.tight_layout(); fig.savefig(FIG / "fig_marker_distance.pdf"); plt.close(fig)
+            ax.plot([labs.index(b) for b in g.index], 100 * g.values, "-o", ms=2.6, lw=0.7, alpha=0.4, color=["#2a78d6", "#eb6834", "#1baf7a", "#6250d6", "#eda100", "#e87ba4", "#008300", "#e34948", "#6c757d"][i % 9], label=NAME[m], zorder=2)
+        M = np.array([[res[f"{m}|{sz}"].get(b, np.nan) for b in labs] for m in D], float)
+        ax.plot(range(len(labs)), 100 * np.nanmean(M, 0), "-s", color=RED, lw=2.4, ms=5, label="Mean over models", zorder=5, mec="white", mew=0.6)
+        ax.set_xticks(range(len(labs))); ax.set_xticklabels(labs)
+        ax.set_xlabel("Distance from nearest marker pixel to decoy (px)"); ax.set_title(f"{2*sz}-px decoys", fontsize=9, fontweight="bold"); ax.set_ylim(0, 100)
+    axs[0].set_ylabel("Correct, high-contrast (%)")
+    leg = axs[1].legend(frameon=False, fontsize=5.8, ncol=2, loc="lower right")
+    for txt in leg.get_texts():
+        if txt.get_text() == "Mean over models": txt.set_color(RED); txt.set_fontweight("bold")
+    fig.suptitle("Accuracy recovers only once the marker sits far from the decoy", fontsize=9.2, x=0.01, ha="left", fontweight="bold")
+    fig.tight_layout(rect=(0.012, 0, 1, 0.90)); fig.savefig(FIG / "fig_marker_distance.pdf"); plt.close(fig)
     (AGG / "marker_distance_curves.json").write_text(json.dumps(res, default=float, indent=1))
 
 def main():
